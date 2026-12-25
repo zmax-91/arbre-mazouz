@@ -76,6 +76,7 @@ fieldset{border:0;padding:0;margin:0}legend,form label{color:var(--mute);font-si
 <div id="msg" role="status" hidden></div>
 <script src="arbre.js?v=4"></script>
 <script src="actions.js?v=4"></script>
+<script src="photos.js?v=1"></script>
 <script>
 // Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
 const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
@@ -359,7 +360,7 @@ function verifier(){
   return l;
 }
 async function vInvitations(){
-  page(`<h1>Invitations</h1><p class="mute">Pour inviter : ouvre la fiche de la personne, puis « Inviter ». Le lien est personnel.</p><div id="res" class="liste"><p>Chargement…</p></div><h2>Sauvegarde</h2><div class="bloc"><p>Télécharge tout l'arbre (sans les photos). Le fichier .ged peut aussi être relu par Ancestry ou Geneanet.</p><div class="acts"><button class="btn g" data-o="sauver">Télécharger l'arbre</button></div></div><h2>Mon accès</h2><div class="bloc" id="code"><p>Si ton code a été vu par quelqu'un, change-le : l'ancien ne marchera plus.</p><div class="acts"><button class="btn g" data-o="code">Changer mon code</button><button class="btn g" data-o="saisir">Entrer un autre code</button></div></div>`);
+  page(`<h1>Invitations</h1><p class="mute">Pour inviter : ouvre la fiche de la personne, puis « Inviter ». Le lien est personnel.</p><div id="res" class="liste"><p>Chargement…</p></div><h2>Photos Ancestry</h2><div class="bloc"><p>Ajoute d'un coup les photos téléchargées depuis Ancestry.</p><div class="acts"><button class="btn g" data-o="import">Importer les photos</button></div></div><h2>Sauvegarde</h2><div class="bloc"><p>Télécharge tout l'arbre (sans les photos). Le fichier .ged peut aussi être relu par Ancestry ou Geneanet.</p><div class="acts"><button class="btn g" data-o="sauver">Télécharger l'arbre</button></div></div><h2>Mon accès</h2><div class="bloc" id="code"><p>Si ton code a été vu par quelqu'un, change-le : l'ancien ne marchera plus.</p><div class="acts"><button class="btn g" data-o="code">Changer mon code</button><button class="btn g" data-o="saisir">Entrer un autre code</button></div></div>`);
   try{const l=await rpc("arbre_invitations",{});if(vue!=="invitations")return;
     $("#res").innerHTML=l.length?l.map(i=>`<div class="bloc inv"><span>${esc(P.has(i.personne)?nom(P.get(i.personne)):"?")}<small>${i.vu?"Dernière visite le "+new Date(i.vu).toLocaleDateString("fr-FR"):"Pas encore ouvert"}</small></span><button class="btn g" data-r="${Number(i.id)}">Retirer l'accès</button></div>`).join(""):`<p>Aucune invitation pour l'instant.</p>`;
   }catch(e){erreur(e)}
@@ -391,7 +392,7 @@ function onglets(){
   $("#nav").hidden=false;const adm=D.role==="admin";
   $("#nav div").innerHTML=ONG.filter(o=>o[0]!=="invitations"||adm).map(([v,i,t])=>`<button data-v="${v}" ${v===vue?'aria-current="page"':""}>${i}<br> ${v==="valider"&&!adm?"Mes corrections":t}${v==="valider"&&D.attente?` <span class="n">${Number(D.attente)}</span>`:""}</button>`).join("");
 }
-function rendre(){onglets();({arbre:vArbre,cherche:vCherche,completer:vCompleter,valider:vValider,invitations:vInvitations,anniv:vAnniv})[vue]();if(vue!=="arbre")app.scrollTop=0}
+function rendre(){onglets();({arbre:vArbre,cherche:vCherche,completer:vCompleter,valider:vValider,invitations:vInvitations,anniv:vAnniv,import:vImport})[vue]();if(vue!=="arbre")app.scrollTop=0}
 function aller(v,x){
   history.pushState({v,x:x||foyer},"");edite=false;
   if(v==="arbre"&&x){if(vue!=="arbre"){vue=v;if(!dessin?.pose.has(x))foyer=x;rendre()}choisir(x)}else{vue=v;rendre()}
@@ -410,7 +411,7 @@ document.addEventListener("click",async e=>{
   else if(d.t){b.disabled=true;try{await rpc("arbre_traiter",{p_id:+d.i,p_action:d.t});await recharger();majArbre();if(vue==="valider")vValider()}catch(x){b.disabled=false;erreur(x)}}
   else if(d.o==="plus")zoomer(1.3);else if(d.o==="moins")zoomer(1/1.3);
   else if(d.o==="moi"){centrerSur(D.moi);edite=false;calcul();dessiner();vFiche();amener(D.moi,true)}
-  else if(d.o==="plein")pleinEcran();else if(d.o==="anniv")aller("anniv");else if(d.o==="imprimer")imprimer();else if(d.o==="sauver")sauver();
+  else if(d.o==="plein")pleinEcran();else if(d.o==="anniv")aller("anniv");else if(d.o==="imprimer")imprimer();else if(d.o==="sauver")sauver();else if(d.o==="import")aller("import");
   else if(d.rel){relation=d.rel;vFiche()}else if(d.act)agirLien(b);
   else if(["ajout","photo","liens"].includes(d.o)){relation=null;edite=d.o;vFiche()}
   else if(d.o==="fermer"){ficheOuverte=false;vFiche()}
