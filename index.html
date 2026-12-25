@@ -44,10 +44,10 @@ main.scene.glisse{cursor:grabbing}
 #plan{position:absolute;left:0;top:0;transform-origin:0 0}
 #plan svg.tr{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;fill:none;stroke:var(--trait);stroke-width:2}
 #plan .on{stroke:var(--vert);stroke-width:3.5}#plan .ex{stroke-dasharray:6 5}
-.c{position:absolute;width:104px;height:132px;padding:6px 5px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--mute);border-radius:9px;text-align:center;font-size:12.5px;line-height:1.2;display:flex;flex-direction:column;align-items:center}
+.c{position:absolute;width:124px;padding:6px 5px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--mute);border-radius:9px;text-align:center;font-size:12.5px;line-height:1.2;display:flex;flex-direction:column;align-items:center}
 .c.M{border-top-color:var(--h)}.c.F{border-top-color:var(--f)}
 .c svg{width:46px;height:46px;border-radius:50%;background:var(--fond);color:var(--mute);flex:none;margin-bottom:4px}.c.M svg{color:var(--h)}.c.F svg{color:var(--f)}
-.c b,.c span,.c small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}.c small{color:var(--mute);font-size:11.5px;margin-top:auto}
+.c b,.c span,.c small{max-width:100%;overflow-wrap:anywhere;flex:none}.c small{color:var(--mute);font-size:12px;line-height:15px;margin-top:auto}.c b,.c span{line-height:16px}
 .c.moi{box-shadow:0 0 0 2px var(--ocre)}.c.sel{background:var(--vert);color:var(--sur);border-color:var(--vert)}.c.sel small{color:inherit}.c.dup{border-style:dashed}
 .t{position:absolute;transform:translate(-50%,-50%);min-width:28px;height:28px;padding:0 6px;border-radius:99px;border:2px solid var(--trait);background:var(--card);font-size:13px;font-weight:700;line-height:1}
 .t::after{content:"";position:absolute;inset:-7px}
@@ -70,7 +70,7 @@ fieldset{border:0;padding:0;margin:0}legend,form label{color:var(--mute);font-si
 <main id="app"><p class="page">Chargement…</p></main>
 <nav id="nav" hidden><div></div></nav>
 <div id="msg" role="status" hidden></div>
-<script src="arbre.js?v=2"></script>
+<script src="arbre.js?v=3"></script>
 <script>
 // Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
 const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
@@ -92,7 +92,8 @@ async function rpc(nom,corps){
 const nom=p=>[p.p,p.n].filter(Boolean).join(" ")||"Sans nom";
 function date(iso,brut){if(!iso)return brut||"";const[a,m,j]=iso.split("-");return(j?(+j===1?"1er":+j)+" ":"")+(m?MOIS[m-1]+" ":"")+a}
 const an=(i,b)=>(String(i||b||"").match(/\b(1[5-9]\d\d|20\d\d)\b/)||[])[1];
-function vie(p){const n=an(p.b,p.bb),d=an(p.d,p.db);return p.m?(n||"?")+" – "+(d||"décès, date inconnue"):n?(p.s==="F"?"née en ":p.s==="M"?"né en ":"naissance ")+n:p.k?"date masquée":""}
+function vie(p){const n=date(p.b,p.bb),d=date(p.d,p.db);if(p.m)return(n||"?")+" – "+(d||"décès, date inconnue");if(!n)return p.k?"date masquée":"";
+  return(p.s==="F"?"née ":p.s==="M"?"né ":"naissance ")+(p.s!=="F"&&p.s!=="M"?"":p.b?.length===10?"le ":p.b?"en ":"")+n}
 
 function indexer(){
   P=new Map(D.personnes.map(p=>[p.id,p]));FA=new Map();DE=new Map();
@@ -157,7 +158,16 @@ function deplier(x){
 }
 function centrerSur(x){racine=foyer=x;hautO=new Set();basO=new Set();autres=new Set();deplier(x);
   famsE(x).forEach(f=>FA.get(f).P.forEach(p=>famsE(p).forEach(q=>hautO.add(q))))}
-const calcul=()=>dessin=disposer({FA,DE,sexe:x=>P.get(x).s,exUnion:exU},racine,hautO,basO,autres);
+// Hauteur d'une carte : le nom complet passe à la ligne autant que nécessaire
+const regle=(()=>{try{return document.createElement("canvas").getContext("2d")}catch{return null}})();
+function lignes(t,gras){
+  if(!t)return 0;if(regle)regle.font=(gras?"700":"400")+" 12.5px "+getComputedStyle(document.body).fontFamily;
+  const l=s=>regle?regle.measureText(s).width:s.length*7,max=W-16;let n=1,c="";
+  for(const m of t.split(" ")){const e=c?c+" "+m:m;if(l(e)<=max){c=e;continue}if(c)n++;c=m;const k=Math.ceil(l(m)/max);if(k>1){n+=k-1;c=""}}
+  return n;
+}
+function hauteur(x){const p=P.get(x);return 80+16*(lignes(p.p||"prénom ?",true)+lignes(p.n||"nom ?"))+15*(p.m?2:1)}
+const calcul=()=>dessin=disposer({FA,DE,sexe:x=>P.get(x).s,exUnion:exU,haut:hauteur},racine,hautO,basO,autres);
 const SILH='<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="18" r="8.5" fill="currentColor"/><path d="M6 46c0-11 8-16 17-16s17 5 17 16z" fill="currentColor"/></svg>';
 
 function etiquettes(){
@@ -165,7 +175,7 @@ function etiquettes(){
     fr=uniq(pf.flatMap(f=>FA.get(f).E)).filter(x=>x!==foyer),on=uniq(pa.flatMap(p=>famsE(p).flatMap(f=>FA.get(f).E))).filter(x=>!pa.includes(x));
   const met=(o,l,t)=>l.forEach(f=>o[f]??=t+" "+n);
   met(haut,pf,"parents");met(bas,pf.filter(f=>FA.get(f).E.length>1),"frères et sœurs");
-  pa.forEach(p=>{met(bas,famsP(p),"demi-frères et sœurs");met(haut,famsE(p),"grands-parents");met(bas,famsE(p).filter(f=>FA.get(f).E.length>1),"oncles et tantes")});
+  pa.forEach(p=>{met(bas,famsP(p).filter(f=>!pf.includes(f)),"demi-frères et sœurs");met(haut,famsE(p),"grands-parents");met(bas,famsE(p).filter(f=>FA.get(f).E.length>1),"oncles et tantes")});
   met(bas,famsP(foyer),"enfants");enfantsDe(foyer).forEach(e=>met(bas,famsP(e),"petits-enfants"));
   fr.forEach(e=>met(bas,famsP(e),"neveux et nièces"));on.forEach(e=>met(bas,famsP(e),"cousins"));
   return{haut,bas};
@@ -174,7 +184,7 @@ function dessiner(){
   const{cartes,unions,vus}=dessin,E=etiquettes(),mien=new Set([...famsE(foyer),...famsP(foyer)]);
   let tr="",tr2="",h="";
   for(const u of unions){
-    const on=mien.has(u.f),ex=exU(u.f),cl=`class="${on?"on ":""}${ex?"ex":""}"`,yc=u.a.y+H/2,bas=u.a.y+H;let d="",depart=bas;
+    const on=mien.has(u.f),ex=exU(u.f),cl=`class="${on?"on ":""}${ex?"ex":""}"`,yc=u.a.y+u.a.h/2,bas=u.a.y+u.a.h;let d="",depart=bas;
     if(u.b){
       if(Math.abs(u.a.x-u.b.x)<=W+35){d=`M${Math.min(u.a.x,u.b.x)+W} ${yc}H${Math.max(u.a.x,u.b.x)}`;depart=yc}
       else{d=`M${u.a.x+W/2} ${bas}v9H${u.x}v-9`;depart=bas+9}
@@ -193,17 +203,17 @@ function dessiner(){
   }
   for(const c of cartes){
     const p=P.get(c.id);
-    h+=`<button class="c ${p.s==="M"||p.s==="F"?p.s:""} ${c.id===foyer?"sel":""} ${c.id===D.moi?"moi":""} ${c.dup?"dup":""}" data-c="${esc(c.id)}" style="left:${c.x}px;top:${c.y}px" title="${esc(nom(p))}">${SILH}<b>${esc(prenom(p))}</b><span>${esc(p.n||"nom ?")}</span><small>${c.dup?"↗ déjà affiché":esc(court(p))}</small></button>`;
+    h+=`<button class="c ${p.s==="M"||p.s==="F"?p.s:""} ${c.id===foyer?"sel":""} ${c.id===D.moi?"moi":""} ${c.dup?"dup":""}" data-c="${esc(c.id)}" style="left:${c.x}px;top:${c.y}px;height:${c.h}px" title="${esc(nom(p))}">${SILH}<b>${esc(p.p||"prénom ?")}</b><span>${esc(p.n||"nom ?")}</span><small>${c.dup?"↗ déjà affiché":court(p)}</small></button>`;
     if(!c.dup&&famsE(c.id).some(f=>!vus.has(f)&&FA.get(f).P.length))h+=`<button class="t" data-m="${esc(c.id)}" style="left:${c.x+W/2}px;top:${c.y-16}px" aria-label="Voir les parents ${esc(de(nom(p)))}">▲</button>`;
   }
   $("#plan").innerHTML=`<svg class="tr">${tr}${tr2}</svg>`+h;
 }
-function court(p){const n=an(p.b,p.bb),d=an(p.d,p.db);return p.m?(n||"?")+" – "+(d||"†"):n||(p.k?"masquée":"")}
+function court(p){const n=esc(date(p.b,p.bb)||(p.k?"date masquée":""));return p.m?(n||"?")+"<br>† "+esc(date(p.d,p.db)||"?"):n}
 const poserVue=()=>{const e=$("#plan");if(e)e.style.transform=`translate(${vx}px,${vy}px) scale(${vk})`};
 // Partie de l'écran non couverte par la fiche
 function libre(){const r=app.getBoundingClientRect(),f=$("#fiche");let w=r.width,h=r.height;if(f&&!f.hidden){const q=f.getBoundingClientRect();if(q.width>r.width*.9)h-=q.height;else w-=q.width}return{w,h}}
 function amener(x,force){const c=dessin.pose.get(x);if(!c)return;const{w,h}=libre(),X=vx+c.x*vk,Y=vy+c.y*vk;
-  if(force||X<60||Y<30||X+W*vk>w-20||Y+H*vk>h-20){vx=w/2-(c.x+W/2)*vk;vy=h/2-(c.y+H/2)*vk}poserVue()}
+  if(force||X<60||Y<30||X+W*vk>w-20||Y+c.h*vk>h-20){vx=w/2-(c.x+W/2)*vk;vy=h/2-(c.y+c.h/2)*vk}poserVue()}
 function refaire(x){ // garde la personne x au même endroit de l'écran
   const a=dessin?.pose.get(x),X=a&&vx+a.x*vk,Y=a&&vy+a.y*vk;calcul();const b=dessin.pose.get(x);
   if(a&&b){vx=X-b.x*vk;vy=Y-b.y*vk}dessiner();poserVue();return!!(a&&b);

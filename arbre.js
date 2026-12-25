@@ -1,7 +1,7 @@
 // Calcul des positions de l'arbre (aucune donnée ici). Chaque personne n'a qu'une fiche principale ;
 // si elle apparaît une 2e fois (mariage entre cousins...), c'est un simple renvoi.
-const W=104,H=132,GC=34,GS=16,GF=36;
-function disposer({FA,DE,sexe,exUnion},racine,hautO,basO,autres){
+const W=124,H=132,GC=34,GS=16,GF=36;
+function disposer({FA,DE,sexe,exUnion,haut=()=>H},racine,hautO,basO,autres){
   const pose=new Map(),vus=new Set(),cartes=[],unions=[];
   const bloc=()=>({c:[],L:{},R:{}});
   const met=(b,c,x)=>{c.x=x;b.c.push(c);b.L[c.g]=Math.min(b.L[c.g]??1e9,x);b.R[c.g]=Math.max(b.R[c.g]??-1e9,x+W)};
@@ -74,15 +74,16 @@ function disposer({FA,DE,sexe,exUnion},racine,hautO,basO,autres){
   const B=desc(racine,0);monte(B,B.ancre,"auto");
   for(let i=0;i<cartes.length;i++){const c=cartes[i];if(!c.dup)monte(B,c,c.x<B.ancre.x?"L":"R")}
   // Hauteurs : les traits horizontaux qui se chevauchent sont mis sur des niveaux différents
-  const gens=cartes.map(c=>c.g),g0=Math.min(...gens),g1=Math.max(...gens),Y={};let y=0;
+  const gens=cartes.map(c=>c.g),g0=Math.min(...gens),g1=Math.max(...gens),Y={},HG={};let y=0;
+  for(const c of cartes)HG[c.g]=Math.max(HG[c.g]||H,haut(c.id));
   for(const u of unions)if(u.a)u.x=chute(u);
   for(let g=g0;g<=g1;g++){
     Y[g]=y;const fins=[];
     const l=unions.filter(u=>u.a&&u.g===g&&u.enfants.length).map(u=>{const xs=[u.x,...u.enfants.map(e=>e.x+W/2)];return{u,d:Math.min(...xs),f:Math.max(...xs)}}).sort((a,b)=>a.d-b.d);
-    for(const t of l){let n=fins.findIndex(f=>f<t.d-12);if(n<0)n=fins.length;fins[n]=t.f;t.u.d=t.d;t.u.fin=t.f;t.u.yb=y+H+48+n*16}
-    y+=H+(l.length?48+fins.length*16+22:70);
+    for(const t of l){let n=fins.findIndex(f=>f<t.d-12);if(n<0)n=fins.length;fins[n]=t.f;t.u.d=t.d;t.u.fin=t.f;t.u.yb=y+HG[g]+48+n*16}
+    y+=HG[g]+(l.length?48+fins.length*16+38:76);
   }
-  for(const c of cartes)c.y=Y[c.g];
+  for(const c of cartes){c.y=Y[c.g];c.h=HG[c.g]}
   return{cartes,unions:unions.filter(u=>u.a),pose,vus};
 }
 if(typeof module!=="undefined")module.exports={disposer,W,H};
