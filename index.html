@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2F5D46">
+<meta name="apple-mobile-web-app-title" content="Arbre">
+<title>Arbre Mazouz</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>">
+<style>
+:root{--bg:#F1F4EE;--card:#fff;--ink:#1D2A22;--mute:#5B6B60;--line:#CFD9CF;--vert:#2F5D46;--sur:#fff;--ocre:#A85F12;--h:#2C6E9B;--f:#A8446B}
+@media (prefers-color-scheme:dark){:root{--bg:#121A15;--card:#1D2822;--ink:#EAF1EB;--mute:#9DB0A3;--line:#33443A;--vert:#7CC29C;--sur:#10201A;--ocre:#E5A55A;--h:#7DB9E0;--f:#E892B4;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:620px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(90px + env(safe-area-inset-bottom))}
+h1{font-size:22px;margin:4px 0 12px}h2{font-size:15px;margin:20px 0 8px;color:var(--mute);font-weight:600}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+.btn{border:0;border-radius:10px;background:var(--vert);color:var(--sur);font-weight:700;padding:10px 14px;min-height:44px}
+.btn.g{background:none;color:var(--vert);border:2px solid var(--vert)}
+.inp{width:100%;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-height:46px;margin-bottom:10px}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.p{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--mute);border-radius:10px;padding:9px 11px;min-height:52px;overflow-wrap:anywhere}
+.p.M{border-top-color:var(--h)}.p.F{border-top-color:var(--f)}
+.p b,.p small{display:block}.p small{color:var(--mute);font-size:14px}
+.tige{width:2px;height:18px;background:var(--line);margin:0 auto}
+.moi{background:var(--card);border:2px solid var(--vert);border-radius:14px;padding:14px 16px}
+.moi h1{margin:0 0 8px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+.vide{color:var(--ocre)}.mute{color:var(--mute);font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.liste{display:grid;gap:8px}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:620px;margin:0 auto;display:flex}
+nav button{flex:1;border:0;background:none;padding:10px 2px;min-height:54px;font-size:14px;color:var(--mute);border-top:3px solid transparent}
+nav button[aria-current=page]{color:var(--ink);font-weight:700;border-top-color:var(--vert)}
+.inv{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.inv span{flex:1;min-width:0}.inv small{display:block;color:var(--mute)}
+#msg{position:fixed;left:14px;right:14px;bottom:80px;max-width:560px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="app"><p>Chargement…</p></main>
+<nav id="nav" hidden><div></div></nav>
+<div id="msg" role="status" hidden></div>
+<script>
+// Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
+const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
+
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const plat=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+let code="",D=null,P=new Map(),FA=new Map(),DE=new Map(),vue="arbre",foyer=null,filtre="proche",cherche="";
+
+const garde={lire(){try{return localStorage.getItem("arbre_code")||""}catch{return""}},ecrire(v){try{v?localStorage.setItem("arbre_code",v):localStorage.removeItem("arbre_code")}catch{}}};
+function dire(t){const m=$("#msg");m.textContent=t;m.hidden=false;clearTimeout(dire.t);dire.t=setTimeout(()=>m.hidden=true,4000)}
+async function rpc(nom,corps){
+  const r=await fetch(URL_BASE+"/rest/v1/rpc/"+nom,{method:"POST",headers:{apikey:CLE_PUBLIQUE,"Content-Type":"application/json"},body:JSON.stringify({p_code:code,...corps})});
+  const t=await r.text();
+  if(!r.ok)throw new Error(t.includes("acces_refuse")?"refus":"reseau");
+  return t?JSON.parse(t):null;
+}
+const nom=p=>[p.p,p.n].filter(Boolean).join(" ")||"Sans nom";
+function date(iso,brut){if(!iso)return brut||"";const[a,m,j]=iso.split("-");return(j?(+j===1?"1er":+j)+" ":"")+(m?MOIS[m-1]+" ":"")+a}
+const an=(i,b)=>(String(i||b||"").match(/\b(1[5-9]\d\d|20\d\d)\b/)||[])[1];
+function vie(p){const n=an(p.b,p.bb),d=an(p.d,p.db);return p.m?(n||"?")+" – "+(d||"décès, date inconnue"):n?(p.s==="F"?"née en ":p.s==="M"?"né en ":"naissance ")+n:p.k?"date masquée":""}
+
+function indexer(){
+  P=new Map(D.personnes.map(p=>[p.id,p]));FA=new Map();DE=new Map();
+  for(const[f,x,r]of D.liens||[]){
+    if(!FA.has(f))FA.set(f,{P:[],E:[]});FA.get(f)[r].push(x);
+    if(!DE.has(x))DE.set(x,{P:[],E:[]});DE.get(x)[r].push(f);
+  }
+}
+const uniq=a=>[...new Set(a)];
+const parents=x=>uniq((DE.get(x)?.E||[]).flatMap(f=>FA.get(f).P));
+const fratrie=x=>uniq((DE.get(x)?.E||[]).flatMap(f=>FA.get(f).E)).filter(y=>y!==x);
+function autour(x,n){let s=new Set([x]);while(n--){for(const y of[...s]){const d=DE.get(y);if(d)for(const f of[...d.P,...d.E]){FA.get(f).P.forEach(z=>s.add(z));FA.get(f).E.forEach(z=>s.add(z))}}}return s}
+
+const carte=(x,plus)=>{const p=P.get(x);return`<button class="p ${p.s==="M"||p.s==="F"?p.s:""}" data-p="${esc(x)}"><b>${esc(nom(p))}</b><small>${esc(plus??vie(p))}</small></button>`};
+const bloc=(t,l)=>l.length?`<h2>${t}</h2><div class="grille">${l.map(x=>carte(x)).join("")}</div>`:"";
+
+function vArbre(){
+  const p=P.get(foyer),pa=parents(foyer),gp=uniq(pa.flatMap(parents)),fams=DE.get(foyer)?.P||[];
+  const manque=`<span class="vide">à compléter</span>`,cache=`<span class="mute">masquée (moins de 18 ans)</span>`;
+  let h=bloc("Grands-parents",gp)+(gp.length?'<div class="tige"></div>':"")+bloc("Parents",pa)+(pa.length?'<div class="tige"></div>':"");
+  h+=`<section class="moi"><h1>${esc(nom(p))}</h1><dl>
+  <dt>Naissance</dt><dd>${p.k?cache:esc(date(p.b,p.bb))||manque}</dd>
+  <dt>Lieu</dt><dd>${p.k?'<span class="mute">masqué</span>':esc(p.bl)||manque}</dd>
+  ${p.m?`<dt>Décès</dt><dd>${esc(date(p.d,p.db))||manque}</dd>${p.dl?`<dt>Lieu du décès</dt><dd>${esc(p.dl)}</dd>`:""}`:""}</dl>
+  <div class="acts">${foyer!==D.moi?'<button class="btn g" data-p="'+esc(D.moi)+'">Revenir à moi</button>':""}${D.role==="admin"&&!p.m&&foyer!==D.moi?'<button class="btn" id="inviter">Inviter cette personne</button>':""}</div></section>`;
+  for(const f of fams){
+    const F=FA.get(f),c=F.P.filter(x=>x!==foyer);
+    h+='<div class="tige"></div>'+bloc(c.length>1?"Conjoints":"Conjoint",c)+bloc("Enfants",F.E);
+  }
+  h+=bloc("Frères et sœurs",fratrie(foyer));
+  if(!pa.length&&!fams.length)h+=`<p class="mute">Personne n'est encore relié à cette fiche.</p>`;
+  app.innerHTML=h;
+  $("#inviter")?.addEventListener("click",e=>inviter(foyer,e.target));
+}
+function filiation(x){const n=parents(x).map(y=>P.get(y).p).filter(Boolean);const s=P.get(x).s;return[vie(P.get(x)),n.length?(s==="F"?"fille de ":s==="M"?"fils de ":"enfant de ")+n.join(" et "):""].filter(Boolean).join(" · ")}
+function vCherche(){
+  app.innerHTML=`<h1>Chercher</h1><label for="q" class="mute">Prénom, nom ou les deux</label><input id="q" class="inp" type="search" autocomplete="off"><div id="res" class="liste"></div>`;
+  const q=$("#q");q.value=cherche;
+  const go=()=>{cherche=q.value;const m=plat(cherche).split(/\s+/).filter(Boolean);
+    if(!m.length){$("#res").innerHTML=`<p class="mute">${P.size} personnes dans l'arbre.</p>`;return}
+    const r=[...P.values()].filter(p=>{const n=plat(nom(p));return m.every(w=>n.includes(w))}).sort((a,b)=>nom(a).localeCompare(nom(b),"fr"));
+    $("#res").innerHTML=`<p class="mute">${r.length} résultat${r.length>1?"s":""}${r.length>60?", 60 affichés : précise le nom":""}</p>`+r.slice(0,60).map(p=>carte(p.id,filiation(p.id))).join("")};
+  q.addEventListener("input",go);go();q.focus();
+}
+const trous=p=>[!p.p&&"prénom",!p.n&&"nom",!p.k&&!p.b&&!p.bb&&"date de naissance",!p.k&&!p.bl&&"lieu de naissance"].filter(Boolean);
+function vCompleter(){
+  const noms={};for(const p of P.values())if(p.n)noms[p.n]=(noms[p.n]||0)+1;
+  const opt=[["proche","Ma famille proche"],["tout","Tout l'arbre"],["seuls","Personnes non reliées"],...(D.role==="admin"?[["verif","À vérifier (doublons, dates)"]]:[]),...Object.entries(noms).filter(e=>e[1]>4).sort((a,b)=>b[1]-a[1]).map(([n,k])=>["n:"+n,`Branche ${n} (${k})`])];
+  app.innerHTML=`<h1>À compléter</h1><label for="fl" class="mute">Quelle branche ?</label><select id="fl" class="inp">${opt.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("")}</select><div id="res" class="liste"></div>`;
+  const s=$("#fl");s.value=filtre;
+  const go=()=>{filtre=s.value;let l;
+    if(filtre==="verif")l=verifier();
+    else{const pr=filtre==="proche"?autour(D.moi,2):null,tr=filtre==="seuls"?autour(D.moi,99):null;
+      l=[...P.values()].filter(p=>pr?pr.has(p.id):tr?!tr.has(p.id):filtre==="tout"||p.n===filtre.slice(2)).map(p=>[p.id,trous(p)]).filter(e=>tr||e[1].length).map(([x,t])=>[x,t.length?"Manque : "+t.join(", "):"Fiche complète, mais non reliée"])}
+    const aff=l.slice(0,150);
+    $("#res").innerHTML=`<p class="mute">${l.length} fiche${l.length>1?"s":""}${l.length>150?", 150 affichées":""}</p>`+aff.map(([x,t])=>carte(x,t)).join("")};
+  s.addEventListener("change",go);go();
+}
+function verifier(){
+  const l=[],g={};
+  for(const p of P.values()){const a=an(p.b,p.bb);if(a&&p.p&&p.n)(g[plat(nom(p))+a]??=[]).push(p.id)}
+  for(const v of Object.values(g))if(v.length>1)v.forEach(x=>l.push([x,"Doublon possible · "+filiation(x)]));
+  for(const f of FA.values())for(const e of f.E)for(const q of f.P){const a=an(P.get(e).b,P.get(e).bb),b=an(P.get(q).b,P.get(q).bb);if(a&&b&&a-b<13)l.push([e,`Né(e) en ${a}, parent ${nom(P.get(q))} en ${b}`])}
+  return l;
+}
+async function vInvitations(){
+  app.innerHTML=`<h1>Invitations</h1><p class="mute">Pour inviter : ouvre la fiche de la personne, puis « Inviter cette personne ». Le lien est personnel.</p><div id="res" class="liste"><p>Chargement…</p></div>`;
+  try{const l=await rpc("arbre_invitations",{});if(vue!=="invitations")return;
+    $("#res").innerHTML=l.length?l.map(i=>`<div class="inv"><span>${esc(P.has(i.personne)?nom(P.get(i.personne)):"?")}<small>${i.vu?"Dernière visite le "+new Date(i.vu).toLocaleDateString("fr-FR"):"Pas encore ouvert"}</small></span><button class="btn g" data-r="${Number(i.id)}">Retirer l'accès</button></div>`).join(""):`<p>Aucune invitation pour l'instant.</p>`;
+  }catch(e){erreur(e)}
+}
+async function inviter(x,b){
+  b.disabled=true;
+  try{const c=await rpc("arbre_inviter",{p_personne:x}),lien=location.origin+location.pathname+"#"+c;
+    const d=document.createElement("div");d.style.marginTop="12px";d.innerHTML=`<label for="lien" class="mute">Lien personnel, affiché une seule fois</label><input id="lien" class="inp" readonly><button class="btn">Partager</button>`;
+    b.closest(".moi").append(d);const i=d.querySelector("input");i.value=lien;b.remove();
+    d.querySelector("button").onclick=async()=>{const t="Voici ton accès à l'arbre de la famille. Lien personnel, ne le transmets pas :";
+      if(navigator.share){try{await navigator.share({text:t+" "+lien})}catch{}}
+      else try{await navigator.clipboard.writeText(t+" "+lien);dire("Lien copié")}catch{i.select();dire("Copie le lien affiché")}};
+  }catch(e){b.disabled=false;erreur(e)}
+}
+function erreur(e){if(e.message==="refus"){garde.ecrire("");entree("Ce lien n'est plus valable. Demande un nouveau lien à Rachid.")}else dire("Connexion impossible. Vérifie internet puis réessaie.")}
+
+const ONG=[["arbre","🌳 Arbre"],["cherche","🔍 Chercher"],["completer","✏️ À compléter"],["invitations","✉️ Invitations"]];
+function rendre(){
+  $("#nav").hidden=false;
+  $("#nav div").innerHTML=ONG.filter(o=>o[0]!=="invitations"||D.role==="admin").map(([v,t])=>`<button data-v="${v}" ${v===vue?'aria-current="page"':""}>${t}</button>`).join("");
+  ({arbre:vArbre,cherche:vCherche,completer:vCompleter,invitations:vInvitations})[vue]();
+  scrollTo(0,0);
+}
+function aller(v,x){vue=v;if(x)foyer=x;history.pushState({v:vue,x:foyer},"");rendre()}
+addEventListener("popstate",e=>{if(D&&e.state){vue=e.state.v;foyer=e.state.x;rendre()}});
+// Un autre lien d'invitation ouvert dans le même onglet
+addEventListener("hashchange",()=>{const c=lireCode(location.hash);if(c&&c!==code){D=null;ouvrir(c)}});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.p)aller("arbre",b.dataset.p);
+  else if(b.dataset.v)aller(b.dataset.v,b.dataset.v==="arbre"&&vue==="arbre"?D.moi:null);
+  else if(b.dataset.r){
+    if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmer ?";return}
+    b.disabled=true;try{await rpc("arbre_revoquer",{p_id:+b.dataset.r});vInvitations()}catch(x){b.disabled=false;erreur(x)}}
+});
+const lireCode=t=>(String(t).match(/[0-9a-f]{32}/i)||[""])[0].toLowerCase();
+function entree(t){
+  D=null;$("#nav").hidden=true;
+  app.innerHTML=`<h1>🌳 Arbre Mazouz</h1><p>${esc(t||"Arbre privé, réservé à la famille.")}</p><form><label for="c" class="mute">Colle ton lien ou ton code d'invitation</label><input id="c" class="inp" autocomplete="off"><button class="btn">Entrer</button></form>`;
+  $("form").onsubmit=e=>{e.preventDefault();const c=lireCode($("#c").value);c?ouvrir(c):dire("Code non reconnu")};
+}
+async function ouvrir(c){
+  code=c;app.innerHTML="<p>Chargement…</p>";
+  try{D=await rpc("arbre_charger",{});indexer();garde.ecrire(c);foyer=D.moi;vue="arbre";
+    // Le code reste dans l'adresse : l'icône ajoutée à l'écran d'accueil (iPhone) garde l'accès
+    history.replaceState({v:vue,x:foyer},"",location.pathname+"#"+c);rendre();
+  }catch(e){if(e.message==="refus")erreur(e);else{app.innerHTML='<p>Connexion impossible. Vérifie internet.</p><button class="btn" id="re">Réessayer</button>';$("#re").onclick=()=>ouvrir(c)}}
+}
+const debut=lireCode(location.hash)||garde.lire();debut?ouvrir(debut):entree();
+</script>
+</body>
+</html>
