@@ -352,7 +352,7 @@ function verifier(){
   return l;
 }
 async function vInvitations(){
-  page(`<h1>Invitations</h1><p class="mute">Pour inviter : ouvre la fiche de la personne, puis « Inviter ». Le lien est personnel.</p><div id="res" class="liste"><p>Chargement…</p></div><h2>Mon accès</h2><div class="bloc" id="code"><p>Si ton code a été vu par quelqu'un, change-le : l'ancien ne marchera plus.</p><div class="acts"><button class="btn g" data-o="code">Changer mon code</button></div></div>`);
+  page(`<h1>Invitations</h1><p class="mute">Pour inviter : ouvre la fiche de la personne, puis « Inviter ». Le lien est personnel.</p><div id="res" class="liste"><p>Chargement…</p></div><h2>Mon accès</h2><div class="bloc" id="code"><p>Si ton code a été vu par quelqu'un, change-le : l'ancien ne marchera plus.</p><div class="acts"><button class="btn g" data-o="code">Changer mon code</button><button class="btn g" data-o="saisir">Entrer un autre code</button></div></div>`);
   try{const l=await rpc("arbre_invitations",{});if(vue!=="invitations")return;
     $("#res").innerHTML=l.length?l.map(i=>`<div class="bloc inv"><span>${esc(P.has(i.personne)?nom(P.get(i.personne)):"?")}<small>${i.vu?"Dernière visite le "+new Date(i.vu).toLocaleDateString("fr-FR"):"Pas encore ouvert"}</small></span><button class="btn g" data-r="${Number(i.id)}">Retirer l'accès</button></div>`).join(""):`<p>Aucune invitation pour l'instant.</p>`;
   }catch(e){erreur(e)}
@@ -374,7 +374,7 @@ async function inviter(x,b){
 async function changerCode(b){
   if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmer le changement ?";return}
   b.disabled=true;
-  try{code=await rpc("arbre_changer_code",{});garde.ecrire(code);montrerLien($("#code"),adresse(code),"Ton nouveau lien admin : garde-le en lieu sûr, il ne s'affichera plus","")}
+  try{code=await rpc("arbre_changer_code",{});garde.ecrire(code);montrerLien($("#code"),adresse(code),"C'est fait. Rien à saisir ici : cet appareil est déjà à jour. Copie ce lien et garde-le en lieu sûr : il sert à ouvrir l'arbre sur un autre appareil, et ne s'affichera plus.","")}
   catch(e){b.disabled=false;erreur(e)}
 }
 function erreur(e){if(e.message==="refus"){garde.ecrire("");entree("Ce lien n'est plus valable. Demande un nouveau lien à Rachid.")}else dire({donnees:"Une valeur n'est pas valable, vérifie la fiche",famille:"Tu peux corriger seulement ta famille proche",impossible:"Déjà traité"}[e.message]||"Connexion impossible. Vérifie internet puis réessaie.")}
@@ -407,15 +407,16 @@ document.addEventListener("click",async e=>{
   else if(d.o==="fermer"){ficheOuverte=false;vFiche()}
   else if(d.o==="modifier"){edite=true;vFiche()}else if(d.o==="abandon"){edite=false;vFiche()}
   else if(d.o==="centrer"){centrerSur(foyer);calcul();dessiner();vFiche();amener(foyer,true)}
-  else if(d.o==="inviter")inviter(foyer,b);else if(d.o==="code")changerCode(b);
+  else if(d.o==="inviter")inviter(foyer,b);else if(d.o==="code")changerCode(b);else if(d.o==="saisir")entree("Colle le lien ou le code à utiliser sur cet appareil.",true);
   else if(b.dataset.r){
     if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmer ?";return}
     b.disabled=true;try{await rpc("arbre_revoquer",{p_id:+b.dataset.r});vInvitations()}catch(x){b.disabled=false;erreur(x)}}
 });
 const lireCode=t=>(String(t).match(/[0-9a-f]{32}/i)||[""])[0].toLowerCase();
-function entree(t){
+function entree(t,retour){
   D=null;$("#nav").hidden=true;
-  page(`<h1>🌳 Arbre Mazouz</h1><p>${esc(t||"Arbre privé, réservé à la famille.")}</p><form><label for="c" class="mute">Colle ton lien ou ton code d'invitation</label><input id="c" class="inp" autocomplete="off"><button class="btn">Entrer</button></form>`);
+  page(`<h1>🌳 Arbre Mazouz</h1><p>${esc(t||"Arbre privé, réservé à la famille.")}</p><form><label for="c" class="mute">Colle ton lien ou ton code d'invitation</label><input id="c" class="inp" autocomplete="off"><div class="acts"><button class="btn">Entrer</button>${retour?'<button type="button" class="btn g" id="ret">Annuler</button>':""}</div></form>`);
+  if(retour)$("#ret").onclick=()=>ouvrir(garde.lire()||code);
   $("form").onsubmit=e=>{e.preventDefault();const c=lireCode($("#c").value);c?ouvrir(c):dire("Code non reconnu")};
 }
 async function ouvrir(c){
@@ -424,7 +425,9 @@ async function ouvrir(c){
     // Famille : le code reste dans l'adresse, pour l'icône de l'écran d'accueil (iPhone).
     // Admin : il est retiré de l'adresse, pour ne plus apparaître dans une capture d'écran.
     history.replaceState({v:vue,x:foyer},"",location.pathname+(D.role==="admin"&&garde.lire()===c?"":"#"+c));rendre();
-  }catch(e){if(e.message==="refus")erreur(e);else{page('<p>Connexion impossible. Vérifie internet.</p><button class="btn" id="re">Réessayer</button>');$("#re").onclick=()=>ouvrir(c)}}
+  }catch(e){const g=garde.lire();
+    if(e.message==="refus"&&g&&g!==c){dire("Ce lien n'est plus valable : ton accès habituel est conservé");ouvrir(g)} // un ancien lien n'efface pas le bon code
+    else if(e.message==="refus")erreur(e);else{page('<p>Connexion impossible. Vérifie internet.</p><button class="btn" id="re">Réessayer</button>');$("#re").onclick=()=>ouvrir(c)}}
 }
 const debut=lireCode(location.hash)||garde.lire();debut?ouvrir(debut):entree();
 </script>
