@@ -60,7 +60,7 @@ main.scene.glisse{cursor:grabbing}
 .c::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(6px,calc(4px*var(--inv,1)),18px);background:var(--fa,#C3D5E8)}
 .c.fam{background:var(--ff,#DCEBFF);border-color:var(--fa,var(--line))}
 .av{display:block;width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--fond);color:var(--mute);flex:none;margin-bottom:4px}.av svg,.av img{display:block;width:100%;height:100%;object-fit:cover}.M .av,.av.M{color:var(--h)}.F .av,.av.F{color:var(--f)}.av.gd{width:110px;height:110px;margin:0 0 8px}
-.ed{max-width:100%;border-radius:10px;touch-action:none;cursor:move;display:block;border:1px solid var(--line)}#cv{width:min(280px,100%)}#cr{width:100%;max-height:52vh;object-fit:contain}
+.ed{max-width:100%;border-radius:10px;touch-action:none;cursor:move;display:block;border:1px solid var(--line)}#cv{width:min(280px,100%)}#cr{box-sizing:border-box;margin:auto;border:0;border-radius:4px}.pris #chx{display:none}
 button.av{border:0;padding:0;cursor:pointer}.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.gal button{border:0;background:none;padding:0;text-align:center}.gal img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.gal small{display:block;color:var(--mute);font-size:12.5px;line-height:1.25;margin-top:3px}
 .tx{white-space:pre-line;overflow-wrap:anywhere}.an{margin-bottom:8px}textarea.inp{resize:vertical}.bul{position:absolute;top:2px;right:5px;font-style:normal;font-size:14px}
 #vis{border:0;border-radius:14px;padding:14px;background:var(--card);color:var(--ink);width:min(1100px,96vw);max-width:none;max-height:96vh;overflow:auto}#vis::backdrop{background:rgba(0,0,0,.75)}.vt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.vg{display:block;margin:auto;max-width:100%;max-height:68vh;min-width:min(280px,100%);object-fit:contain;border-radius:8px}#vis p{margin:10px 0}
@@ -159,6 +159,10 @@ nav button{flex:1;flex-direction:column;gap:2px;padding:5px 2px;min-height:54px;
 #menu{left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom))}
 #outils .zz{display:none}#outils button:not(.zz){border-left:0}#leg{max-width:calc(100% - 84px);font-size:12px;padding:6px 10px}
 #fiche{left:0;top:auto;width:auto;height:50%;border-left:0;border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(30,58,138,.2);transition:height .2s;padding-top:0}#fiche.haute{height:94%}.fiche-ouverte #outils,.fiche-ouverte #leg{display:none}
+#fiche.photo{height:100%;border-radius:0;display:flex;flex-direction:column;z-index:6;padding:8px 12px 10px;transition:none}#fiche.photo .poi{display:none}#fiche.photo h1{font-size:16px;margin:0 0 4px}#fiche.photo>*{flex:none}#fiche.photo .mute{font-size:12.5px;line-height:1.35;margin:3px 0}
+#fiche.photo #rog:not([hidden]){flex:1 1 0;min-height:0;display:flex;flex-direction:column}#fiche.photo #crz{flex:1 1 0;min-height:0;display:grid;place-items:center;overflow:hidden}#fiche.photo.pris .nt{display:none}
+#fiche.photo .btn{min-height:36px;padding:4px 10px;font-size:13px;font-weight:600;border-radius:8px}#fiche.photo .acts{gap:6px;margin-top:8px}#fiche.photo #rog .acts{flex-wrap:nowrap}#fiche.photo #rog .btn{flex:1 1 auto;padding:4px 5px;white-space:nowrap}#fiche.photo .fin .btn{flex:1}
+#fiche.photo #cv{width:min(56vw,30vh);margin:0 auto}#fiche.photo .inp{min-height:38px;padding:5px 9px;margin-bottom:6px;border-width:1px;font-size:16px}#fiche.photo .dt .btn{margin-bottom:6px}#fiche.photo .fin{position:sticky;bottom:-10px;background:var(--card);padding:6px 0;margin-top:2px}
 .poi{display:block;position:sticky;top:0;z-index:2;margin:0 -16px 4px;height:28px;background:var(--card);touch-action:none;cursor:grab;border-radius:18px 18px 0 0}.poi::before{content:"";position:absolute;left:50%;top:10px;width:48px;height:5px;margin-left:-24px;border-radius:9px;background:var(--line)}#fiche .x{top:18px}
 }
 @media (orientation:landscape) and (max-height:520px){#haut{padding-top:4px;padding-bottom:4px}#titre{padding-top:2px;padding-bottom:2px;font-size:12px}#titre button{min-height:24px}#haut .inp{min-height:38px;padding:4px 10px}#haut .btn{min-height:38px;padding:4px 12px}nav button{min-height:38px;padding:5px 0}nav{padding-top:6px}#fiche{width:min(320px,44vw)}.fiche-ouverte #outils{right:calc(min(320px,44vw) + 12px)}#leg{display:none}}
@@ -193,24 +197,24 @@ body.livre main{overflow:visible;height:auto}body.livre .nonimp{display:none}bod
 <header id="haut" hidden></header>
 <div id="menu" hidden></div>
 <div id="msg" role="status" hidden></div>
-<script src="langues.js?v=33"></script>
-<script src="arbre.js?v=33"></script>
-<script src="actions.js?v=33"></script>
-<script src="photos.js?v=33"></script>
-<script src="album.js?v=33"></script>
-<script src="raw.js?v=33"></script>
-<script src="lot5.js?v=33"></script>
-<script src="corbeille.js?v=33"></script>
-<script src="lot6.js?v=33"></script>
-<script src="livre.js?v=33"></script>
-<script src="installer.js?v=33"></script>
-<script src="noms.js?v=33"></script>
-<script src="droits.js?v=33"></script>
-<script src="groupe.js?v=33"></script>
-<script src="saisie.js?v=33"></script>
-<script src="souvenirs.js?v=33"></script>
-<script src="telephone.js?v=33"></script>
-<script src="champs.js?v=33"></script>
+<script src="langues.js?v=34"></script>
+<script src="arbre.js?v=34"></script>
+<script src="actions.js?v=34"></script>
+<script src="photos.js?v=34"></script>
+<script src="album.js?v=34"></script>
+<script src="raw.js?v=34"></script>
+<script src="lot5.js?v=34"></script>
+<script src="corbeille.js?v=34"></script>
+<script src="lot6.js?v=34"></script>
+<script src="livre.js?v=34"></script>
+<script src="installer.js?v=34"></script>
+<script src="noms.js?v=34"></script>
+<script src="droits.js?v=34"></script>
+<script src="groupe.js?v=34"></script>
+<script src="saisie.js?v=34"></script>
+<script src="souvenirs.js?v=34"></script>
+<script src="telephone.js?v=34"></script>
+<script src="champs.js?v=34"></script>
 <script>
 // Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
 const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
@@ -458,7 +462,7 @@ app.addEventListener("wheel",e=>{if(vue!=="arbre"||!D||e.target.closest("#fiche,
 /* ---- La fiche ---- */
 const peutModifier=x=>D.role==="admin"||(D.proches||[]).includes(x);
 function vFiche(){
-  vTel();const f=$("#fiche");if(!f)return;f.hidden=!ficheOuverte;app.classList.toggle("fiche-ouverte",ficheOuverte);if(!ficheOuverte)f.classList.remove("haute");if(!ficheOuverte)return;f.scrollTop=0;
+  vTel();const f=$("#fiche");if(!f)return;f.hidden=!ficheOuverte;f.classList.toggle("photo",ficheOuverte&&edite==="photo");f.classList.remove("pris");app.classList.toggle("fiche-ouverte",ficheOuverte);if(!ficheOuverte)f.classList.remove("haute");if(!ficheOuverte)return;f.scrollTop=0;
   if(edite)return({ajout:vAjout,photo:vPhoto,liens:vLiens,album:vAlbum,anecdote:vAnecdote,contact:vContact,audio:vAudio}[edite]||vEdition)(f);
   const x=foyer,p=P.get(x),li=lienAff(D.moi,x),manque='<span class="vide">à compléter</span>',grp=(t,l)=>l.length?`<details class="grp" open><summary><span>${t}</span>${l.length>2?` (${l.length})`:""}</summary><div class="gr">${l.join("")}</div></details>`:"";f.dataset.main="";
   f.innerHTML=`<button class="x" data-o="fermer" aria-label="Fermer la fiche">✕</button><div class="tete">${p.f?`<button class="av gd" data-o="album" data-ph="${esc(x)}" aria-label="Ouvrir l'album">${image(x)}</button>`:""}<div><h1>${esc(nom(p))}${ageDe(p)?` <span class="age">${p.m?"<span>†</span> ":""}<span>${ageDe(p)}</span></span>`:""}</h1>${p.pa&&LG!=="ar"?`<p class="ara" dir="rtl" lang="ar" style="margin:0;text-align:start">${esc(p.pa)}</p>`:""}${dua(p)?`${duaImg(p,"duag")}`:""}

@@ -52,6 +52,7 @@ C'est toi|هذا أنت|Dit ben jij
 Pas de lien direct trouvé avec toi|لم يُعثر على صلة مباشرة بك|Geen directe verwantschap met jou gevonden
 Naissance|الميلاد|Geboorte
 Lieu|المكان|Plaats
+Autre photo|صورة أخرى|Andere foto
 Ville de naissance|مدينة الميلاد|Geboorteplaats
 Pays (facultatif)|البلد (اختياري)|Land (optioneel)
 Pays de naissance|بلد الميلاد|Geboorteland

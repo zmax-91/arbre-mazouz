@@ -69,19 +69,20 @@ function source(im,rot){const L=im.naturalWidth||im.width,H2=im.naturalHeight||i
 function vPhoto(f){
   const x=foyer;let im=null,fic=null,rot=0,src=null,R=null,car=false,prise="";
   const etape1=()=>{
-    f.innerHTML=`<h1>Nouvelle photo ${esc(de(prenom(P.get(x))))}</h1><label for="pf" class="mute">Prends une photo ou choisis-en une</label><input class="inp" type="file" id="pf" accept="image/*,.heic,.heif,.tif,.tiff,${EXT_RAW.map(e=>"."+e).join(",")}"><p class="mute" id="pw">JPG, PNG, HEIC, TIFF, WebP, RAW (NEF, CR2, ARW, DNG…) : converti en JPG automatiquement.</p>
-    <div id="rog" hidden><p class="mute">Tire les coins pour rogner, glisse pour déplacer.</p><canvas id="cr" class="ed" aria-label="Zone à garder"></canvas><div class="acts"><button class="btn g" data-z="tout">Tout garder</button><button class="btn g" data-z="car" aria-pressed="false">Carré</button><button class="btn g" data-z="rot">↻ Tourner</button></div></div>
-    <div class="acts"><button class="btn" id="sv" disabled>Suivant</button><button class="btn g" data-o="album">Annuler</button></div>
-    <p class="mute">La taille et la qualité sont réglées automatiquement.</p>`;
+    f.innerHTML=`<h1>Nouvelle photo ${esc(de(prenom(P.get(x))))}</h1><div id="chx"><label for="pf" class="mute">Prends une photo ou choisis-en une</label><input class="inp" type="file" id="pf" accept="image/*,.heic,.heif,.tif,.tiff,${EXT_RAW.map(e=>"."+e).join(",")}"><p class="mute" id="pw">JPG, PNG, HEIC, TIFF, WebP, RAW (NEF, CR2, ARW, DNG…) : converti en JPG automatiquement.</p></div>
+    <div id="rog" hidden><p class="mute">Tire les coins pour rogner, glisse pour déplacer.</p><div id="crz"><canvas id="cr" class="ed" aria-label="Zone à garder"></canvas></div><div class="acts"><button class="btn g" id="pau">Autre photo</button><button class="btn g" data-z="tout">Tout garder</button><button class="btn g" data-z="car" aria-pressed="false">Carré</button><button class="btn g" data-z="rot">↻ Tourner</button></div></div>
+    <div class="acts fin"><button class="btn" id="sv" disabled>Suivant</button><button class="btn g" data-o="album">Annuler</button></div>
+    <p class="mute nt">La taille et la qualité sont réglées automatiquement.</p>`;
     $("#pf").onchange=async e=>{const g=e.target.files[0];if(!g)return;let q;$("#pw").textContent="Conversion de la photo…";try{q=await ouvrirPhoto(g)}catch(z){if($("#pw")){$("#pw").textContent="";e.target.value=""}dire(z.message==="reseau"?"Pas de connexion : réessaie":estRaw(g)?"Ce RAW ne contient pas d'aperçu JPG : exporte-le en JPG":"Image illisible : essaie en JPG ou PNG");return}if(!$("#rog"))return;
       im=q.im;$("#pw").textContent=q.petit?"RAW converti, mais son aperçu est petit : un export JPG sera plus net.":q.type?q.type+" converti en JPG.":"";fic=g;rot=q.rot;car=false;prise=q.date;if($("#rog"))monter()};
+    $("#pau").onclick=()=>$("#pf").click();
     f.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const z=b.dataset.z;if(z==="rot"){rot=(rot+1)%4;monter();return}
       if(z==="car"){car=!car;b.setAttribute("aria-pressed",car);b.textContent=car?"Carré ✓":"Carré"}else{car=false;const q=f.querySelector('[data-z=car]');q.textContent="Carré";q.setAttribute("aria-pressed",false)}R=z==="tout"?tout():car?carre():R;dess()});
     $("#sv").onclick=()=>{const[c,g]=toile(R.l,R.h);g.drawImage(src,R.x,R.y,R.l,R.h,0,0,c.width,c.height);etape2(c)};
     brancher();if(im)monter(true);
   };
   const tout=()=>({x:0,y:0,l:src.width,h:src.height}),carre=()=>{const s=Math.min(R.l,R.h);return{x:R.x+(R.l-s)/2,y:R.y+(R.h-s)/2,l:s,h:s}};
-  const monter=garde=>{if(!garde||!src){src=source(im,rot);R=tout();if(car)R=carre()}$("#rog").hidden=false;$("#sv").disabled=false;const c=$("#cr"),k=Math.min(640/src.width,720/src.height);c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);dess()};
+  const monter=garde=>{if(!garde||!src){src=source(im,rot);R=tout();if(car)R=carre()}$("#rog").hidden=false;f.classList.add("pris");$("#sv").disabled=false;const c=$("#cr"),k=Math.min(640/src.width,720/src.height);c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);dess();ajusterPhoto()};
   const dess=()=>{const c=$("#cr"),g=c.getContext("2d"),k=c.width/src.width;g.drawImage(src,0,0,c.width,c.height);g.fillStyle="rgba(0,0,0,.55)";const a=R.x*k,b=R.y*k,l=R.l*k,h=R.h*k;g.fillRect(0,0,c.width,b);g.fillRect(0,b+h,c.width,c.height-b-h);g.fillRect(0,b,a,h);g.fillRect(a+l,b,c.width-a-l,h);
     g.strokeStyle="#fff";g.lineWidth=3;g.strokeRect(a,b,l,h);g.fillStyle="#fff";for(const[u,v]of[[a,b],[a+l,b],[a,b+h],[a+l,b+h]]){g.beginPath();g.arc(u,v,13,0,7);g.fill()}};
   const brancher=()=>{const c=$("#cr");let m=null;
@@ -95,9 +96,9 @@ function vPhoto(f){
     const o=optimiser(c),T=280;let k0=Math.max(T/c.width,T/c.height),k=k0,ox=(T-c.width*k)/2,oy=(T-c.height*k)*(c.height>c.width?.2:.5),pt=null;
     f.innerHTML=`<h1>Vignette de l'arbre</h1><p class="mute">Cadre le visage : c'est ce qu'on verra dans l'arbre. La photo entière reste dans l'album.</p><canvas id="cv" class="ed" width="${T}" height="${T}" aria-label="Cadrage de la vignette"></canvas><label for="zo" class="mute">Zoom</label><input type="range" id="zo" min="1" max="6" step="0.01" value="1" style="width:100%">
     ${champDate("x","Date de la photo (l'année suffit)",prise)}<label for="xl">Légende (facultatif)</label><input class="inp" id="xl" maxlength="200" autocomplete="off">
-    <p class="mute">Optimisée : ${poids(fic.size)} → ${poids(o.d.length*.75)}, ${o.l} × ${o.h}</p><div class="acts"><button class="btn" id="po">Enregistrer</button><button class="btn g" id="rt">Retour</button></div>
+    <p class="mute nt">Optimisée : ${poids(fic.size)} → ${poids(o.d.length*.75)}, ${o.l} × ${o.h}</p><div class="acts fin"><button class="btn" id="po">Enregistrer</button><button class="btn g" id="rt">Retour</button></div>
     <p class="mute">Moins de 18 ans, ou date de naissance inconnue : photos visibles seulement par les administrateurs et la famille proche.</p>`;
-    f.scrollTop=0;const cv=$("#cv"),g=cv.getContext("2d"),d2=()=>{const w=c.width*k,h=c.height*k;ox=Math.min(0,Math.max(T-w,ox));oy=Math.min(0,Math.max(T-h,oy));g.imageSmoothingQuality="high";g.fillStyle="#fff";g.fillRect(0,0,T,T);g.drawImage(c,ox,oy,w,h)};d2();
+    f.classList.remove("pris");f.scrollTop=0;const cv=$("#cv"),g=cv.getContext("2d"),d2=()=>{const w=c.width*k,h=c.height*k;ox=Math.min(0,Math.max(T-w,ox));oy=Math.min(0,Math.max(T-h,oy));g.imageSmoothingQuality="high";g.fillStyle="#fff";g.fillRect(0,0,T,T);g.drawImage(c,ox,oy,w,h)};d2();
     $("#zo").oninput=e=>{const n=k0*e.target.value;ox=T/2-(T/2-ox)*n/k;oy=T/2-(T/2-oy)*n/k;k=n;d2()};
     cv.onpointerdown=e=>{pt=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!pt)return;const r=T/cv.getBoundingClientRect().width;ox+=(e.clientX-pt[0])*r;oy+=(e.clientY-pt[1])*r;pt=[e.clientX,e.clientY];d2()};cv.onpointerup=cv.onpointercancel=()=>pt=null;
     $("#rt").onclick=etape1;
@@ -106,6 +107,9 @@ function vPhoto(f){
   };
   etape1();
 }
+// La photo prend exactement la place libre, sans jamais dépasser
+function ajusterPhoto(){const c=$("#cr"),z=$("#crz");if(!c||!z||$("#rog").hidden)return;c.style.width=c.style.height="0";const L=z.clientWidth,H=TEL.matches?z.clientHeight:innerHeight*.5,k=Math.min(L/c.width,H/c.height);c.style.width=Math.floor(c.width*k)+"px";c.style.height=Math.floor(c.height*k)+"px"}
+addEventListener("resize",ajusterPhoto);
 function reduireZone(c,x,y,l,h){const[z,g]=toile(l,h);g.drawImage(c,x,y,l,h,0,0,z.width,z.height);return z.width>560?reduire(z,280,280):z}
 
 /* ---- Anecdotes ---- */
