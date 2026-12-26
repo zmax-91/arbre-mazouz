@@ -697,6 +697,25 @@ Jamais|أبدا|Nooit
 Sois prévenu sur cet appareil : modifications à valider, et anniversaires le matin.|احصل على إشعارات على هذا الجهاز: تعديلات للمصادقة، وأعياد الميلاد صباحا.|Krijg bericht op dit apparaat: goed te keuren wijzigingen, en verjaardagen 's ochtends.
 Sois prévenu sur cet appareil le matin des anniversaires.|احصل على إشعار على هذا الجهاز صباح أعياد الميلاد.|Krijg 's ochtends op dit apparaat bericht bij verjaardagen.
 Recommencer|البدء من جديد|Opnieuw beginnen
+Famille|العائلة|Gezin
+Liste|قائمة|Lijst
+Ensemble|نظرة عامة|Overzicht
+Affichage|طريقة العرض|Weergave
+Voir sa famille|عرض عائلته(ا)|Gezin bekijken
+Parents non notés|الوالدان غير مسجَّلين|Ouders niet genoteerd
+Aucun enfant noté|لا أبناء مسجَّلون|Geen kinderen genoteerd
+1 enfant|ابن واحد|1 kind
+Ouvrir|فتح|Openen
+Tout ouvrir|فتح الكل|Alles openen
+Tout fermer|إغلاق الكل|Alles sluiten
+Autour de|حول|Rond
+Famille élargie|العائلة الموسعة|Uitgebreide familie
+Arrière-grands-parents|أجداد الوالدين|Overgrootouders
+Grands-parents et leur génération|الأجداد وجيلهم|Grootouders en hun generatie
+Parents, oncles et tantes|الوالدان والأعمام والأخوال|Ouders, ooms en tantes
+Même génération|الجيل نفسه|Zelfde generatie
+Enfants, neveux et nièces|الأبناء وأبناء الإخوة|Kinderen, neven en nichten
+Petits-enfants|الأحفاد|Kleinkinderen
 première année|السنة الأولى|eerste jaar`;
 const DICO=new Map();if(LG==="ar"||LG==="nl")for(const l of TEXTES.split("\n")){const e=l.split("|");if(e.length!==3)console.warn("Traduction",l);DICO.set(e[0],e[LG==="ar"?1:2])}
 const AR=LG==="ar",tr2=(a,n)=>AR?a:n;
@@ -731,6 +750,7 @@ const MOTIFS=[
   [/^Inviter (.+)$/,(_,a)=>tr2("دعوة ","")+a+tr2(""," uitnodigen")],[/^(\d+) à valider$/,(_,n)=>tr2(n+" للمصادقة",n+" goed te keuren")],[/^(\d+) publiées, (\d+) à vérifier une par une$/,(_,a,b)=>tr2("نُشر "+a+"، و"+b+" للمراجعة واحدا واحدا",a+" gepubliceerd, "+b+" één voor één na te kijken")],
   [/^Créer (\d+) liens$/,(_,n)=>tr2("إنشاء "+n+" روابط",n+" links maken")],
   [/^(\d+) naissances?$/,(_,n)=>tr2(n+" ولادات",n+" geboorten")],[/^(\d+) décès$/,(_,n)=>tr2(n+" وفيات",n+" overlijdens")],[/^(\d+) enfants$/,(_,n)=>tr2(n+" أبناء",n+" kinderen")],
+  [/^Génération \+?(-?\d+)$/,(_,n)=>tr2("الجيل "+n,"Generatie "+n)],
   [/^p\. (\d+)$/,(_,n)=>tr2("ص "+n,"p. "+n)],[/^Génération (\d+)$/,(_,n)=>tr2("الجيل "+n,"Generatie "+n)],[/^(\d+) foyers$/,(_,n)=>tr2(n+" أسرة",n+" gezinnen")],[/^(\d+) personnes$/,(_,n)=>tr2(n+" شخصا",n+" personen")],[/^Livre prêt : (\d+) pages$/,(_,n)=>tr2("الكتاب جاهز: "+n+" صفحة","Boek klaar: "+n+" pagina's")],[/^Mise en pages (.+)$/,(_,n)=>tr2("ترتيب الصفحات ","Opmaak ")+n],[/^(Photos des albums|Photos|Anecdotes) (\d.*)$/,(_,a,n)=>T(a)+" "+n],[/^(\d+) sur 2000$/,(_,n)=>tr2(n+" من 2000",n+" van 2000")],[/^Optimisée : (.+)$/,(_,a)=>tr2("بعد التحسين: ","Geoptimaliseerd: ")+a],[/^(Naissance|Décès) \(noté « (.+) »\)$/,(_,a,b)=>T(a)+" («"+b+"»)"],[/^fusionnée avec (.+)$/,(_,a)=>tr2("مدمجة مع ","samengevoegd met ")+a],[/^Dernière visite le (.+)$/,(_,a)=>tr2("آخر زيارة ","Laatste bezoek ")+a],
   [/^(Prénom|Prénom en arabe|Métier|Ville actuelle|Nom|Sexe|Naissance|Lieu de naissance|Décédé\(e\)|Décès|Lieu du décès) :$/,(_,a)=>T(a)+":"],[/^Nouvelle personne :$/,()=>tr2("شخص جديد:","Nieuwe persoon:")],
   [/^Voir les parents (?:de |d')(.+)$/,(_,a)=>tr2("عرض والدي ","Toon ouders van ")+a],[/^Ouvrir : (\d+) enfants?$/,(_,n)=>tr2("فتح: "+n+" أبناء","Openen: "+n+" kinderen")],[/^Afficher (.+), masqué\(e\)$/,(_,a)=>tr2("عرض ","Toon ")+a],[/^(\d+) en attente$/,(_,n)=>tr2(n+" في الانتظار",n+" in afwachting")],
