@@ -46,8 +46,8 @@ function vParente(){
     z.onclick=e=>{const b=e.target.closest("[data-pk]");if(!b)return;if(k==="A")paA=b.dataset.pk;else paB=b.dataset.pk;vParente()}}
   const z=$("#che");if(!paB)return;if(paA===paB){z.innerHTML="<p>C'est la même personne.</p>";return}
   const l=chemin(paA,paB);if(!l.length){z.innerHTML="<p>Aucun chemin trouvé entre ces deux personnes.</p>";return}
-  const li=lien(paA,paB);
-  z.innerHTML=(li?`<div class="bloc res"><b>${esc(nom(P.get(paB)))}</b><p>${esc(li)}</p></div>`:"")+l.map((x,i)=>(i?`<div class="fl"><span>${esc(lien(l[i-1],x))}</span></div>`:"")+carte(x)).join("")+`<div class="acts"><button class="btn" id="vch">Voir ce chemin dans l'arbre</button></div>`;
+  const li=lienAff(paA,paB);
+  z.innerHTML=(li?`<div class="bloc res"><b>${esc(nom(P.get(paB)))}</b><p>${esc(li)}</p></div>`:"")+l.map((x,i)=>(i?`<div class="fl"><span>${esc(lienAff(l[i-1],x))}</span></div>`:"")+carte(x)).join("")+`<div class="acts"><button class="btn" id="vch">Voir ce chemin dans l'arbre</button></div>`;
   $("#vch").onclick=()=>{filtreC="tous";if($("#fc"))$("#fc").value="tous";centrerSur(paA);l.forEach(deplier);foyer=paB;ficheOuverte=false;vue="arbre";dessin=null;history.pushState({v:vue,x:paB},"");app.className="";chemMarque=new Set(l);racine=paA;calcul();vArbre2()};
 }
 let chemMarque=null;
@@ -67,7 +67,7 @@ function calendrier(l){
 const vuJusqua=v=>{try{if(v)localStorage.setItem("arbre_neuf",v);return+localStorage.getItem("arbre_neuf")||0}catch{return 1e12}};
 async function vNouveautes(){
   page('<h1>Nouveautés</h1><div id="res" class="liste"><p>Chargement…</p></div>');
-  try{const l=await rpc("arbre_nouveautes",{});if(vue!=="nouveautes")return;const N={ajout:"nouvelle personne",photo:"nouvelle photo",anecdote:"nouvelle anecdote",fiche:"fiche mise à jour"};
+  try{const l=await rpc("arbre_nouveautes",{});if(vue!=="nouveautes")return;const N={ajout:"nouvelle personne",photo:"nouvelle photo",anecdote:"nouvelle anecdote",audio:"nouveau souvenir audio",fiche:"fiche mise à jour"};
     $("#res").innerHTML=l.filter(n=>P.has(n.personne)).map(n=>carte(n.personne,`${N[n.type]}${n.n>1?" (× "+Number(n.n)+")":""} · ${n.auteur||"?"}, le ${new Date(n.quand).toLocaleDateString(LOC)}`)).join("")||"<p>Rien de nouveau pour l'instant.</p>";
     if(D.neuf){vuJusqua(D.neuf);onglets()}}
   catch(e){erreur(e)}

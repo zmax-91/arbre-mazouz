@@ -23,16 +23,17 @@ function boite(){let d=$("#vis");if(!d){d=document.createElement("dialog");d.id=
   if(!d.open)d.showModal?d.showModal():d.setAttribute("open","");d.onkeydown=null;document.body.append($("#msg"));return d}
 function fermerVis(){const d=$("#vis");document.body.append($("#msg"));if(d){d.close?d.close():d.removeAttribute("open");d.innerHTML=""}}
 function voir(l,n,x){
-  const p=P.get(x),i=l[n],d=boite(),ed=peutModifier(x);
-  d.innerHTML=`<div class="vt"><b>${esc(nom(p))}</b><button data-fx class="btn g" aria-label="Fermer">✕</button></div><img class="vg" src="${esc(imgOk(i.v))}" alt="${esc(nom(p)+", "+legendeDe(p,i))}"><p>${esc(legendeDe(p,i))}</p>
-  <div class="acts">${l.length>1?'<button class="btn g" data-n="-1" aria-label="Photo précédente">◀</button><button class="btn g" data-n="1" aria-label="Photo suivante">▶</button>':""}${ed?`<button class="btn g" data-k="pin">${i.epingle?"Ne plus épingler":"Toujours afficher celle-ci"}</button><button class="btn g" data-k="leg">Date et légende</button><button class="btn g" data-k="del">Supprimer</button>`:""}</div><div id="vf"></div>`;
+  const p=P.get(x),i=l[n],d=boite(),sien=!i.de||i.de===x,ed=peutModifier(x)&&sien,te=peutModifier(i.de||x),av=[...(sien?[]:[i.de]),...(i.avec||[])].filter(y=>y!==x&&P.has(y));
+  d.innerHTML=`<div class="vt"><b>${esc(nom(p))}</b><button data-fx class="btn g" aria-label="Fermer">✕</button></div><img class="vg" src="${esc(imgOk(i.v))}" alt="${esc(nom(p)+", "+legendeDe(p,i))}"><p><span>${esc(legendeDe(p,i))}</span>${av.length?` · <span>avec ${esc(av.map(y=>nom(P.get(y))).join(", "))}</span>`:""}</p>
+  <div class="acts">${l.length>1?'<button class="btn g" data-n="-1" aria-label="Photo précédente">◀</button><button class="btn g" data-n="1" aria-label="Photo suivante">▶</button>':""}${ed?`<button class="btn g" data-k="pin">${i.epingle?"Ne plus épingler":"Toujours afficher celle-ci"}</button><button class="btn g" data-k="leg">Date et légende</button><button class="btn g" data-k="del">Supprimer</button>`:""}${te?'<button class="btn g" data-k="tag">Qui est sur la photo ?</button>':""}</div><div id="vf"></div>`;
   if(i.g)grande(i.id).then(g=>{const e=d.querySelector(".vg");if(g&&e&&d.open&&d.dataset.i==i.id)e.src=g}).catch(()=>dire("Grande photo indisponible pour l'instant"));
   d.dataset.i=i.id;const va=k=>voir(l,(n+k+l.length)%l.length,x);
   d.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>va(+b.dataset.n));
   d.onkeydown=e=>{if(/INPUT|SELECT/.test(e.target.tagName)||l.length<2)return;if(e.key==="ArrowLeft")va(-1);if(e.key==="ArrowRight")va(1)};
-  const env=async(b,t,c,m)=>{b.disabled=true;try{const r=await rpc("arbre_action",{p_type:t,p_personne:x,p_champs:{photo:i.id,...c}});await recharger();fermerVis();edite="album";majArbre();dire(r==="publie"?m:"Envoyé pour validation")}catch(e){b.disabled=false;if(e.message==="refus")fermerVis();erreur(e)}};
+  const env=async(b,t,c,m)=>{b.disabled=true;try{const r=await rpc("arbre_action",{p_type:t,p_personne:i.de||x,p_champs:{photo:i.id,...c}});await recharger();fermerVis();edite="album";majArbre();dire(r==="publie"?m:"Envoyé pour validation")}catch(e){b.disabled=false;if(e.message==="refus")fermerVis();erreur(e)}};
   d.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
     if(b.dataset.k==="pin")env(b,"photo_maj",{principale:!i.epingle},i.epingle?"La plus récente s'affichera":"Photo épinglée");
+    if(b.dataset.k==="tag")identifier({...i,de:i.de||x},x,$("#vf"),env);
     if(b.dataset.k==="del"){if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmer ?";return}env(b,"photo_suppr",{},"Photo supprimée")}
     if(b.dataset.k==="leg"){$("#vf").innerHTML=`<form>${champDate("x","Date de la photo (l'année suffit)",i.date)}<label for="xl">Légende</label><input class="inp" id="xl" maxlength="200" value="${esc(i.legende)}"><button class="btn">Enregistrer</button></form>`;
       $("#vf form").onsubmit=e=>{e.preventDefault();let t;try{t=lireDate("x")}catch(z){dire(String(z));return}env(e.target.querySelector(".btn"),"photo_maj",{date:t||null,legende:$("#xl").value.trim()||null},"Photo mise à jour")}}
@@ -152,7 +153,7 @@ async function sauver(b){b.disabled=true;try{const e=await rpc("arbre_export",{}
 function vExport(){
   if(D.role!=="admin"){aller("arbre");return}
   let ged=null,fic=null;
-  page(`<h1>Export complet</h1><p>Un fichier ZIP avec l'arbre à jour, toutes les photos et les anecdotes. Sert de sauvegarde, et pour Ancestry en passant par RootsMagic. Les notes « visible par moi seul » n'y sont pas.</p>
+  page(`<h1>Export complet</h1><p>Un fichier ZIP avec l'arbre à jour, toutes les photos, les souvenirs audio et les anecdotes. Sert de sauvegarde, et pour Ancestry en passant par RootsMagic. Les notes « visible par moi seul » n'y sont pas.</p>
   <div class="bloc"><b>Facultatif : photos d'origine</b><p class="mute">Sur ton ordinateur, choisis le fichier Ancestry (.zip ou .ged) et le dossier Famille Mazouz_media. Sinon, l'export prend les photos de l'appli.</p><input class="inp" type="file" id="ig" accept=".ged,.zip" aria-label="Fichier Ancestry"><input class="inp" type="file" id="id" webkitdirectory multiple aria-label="Dossier des photos"></div>
   <p id="ie" role="status"></p><div class="acts"><button class="btn" id="ib">Préparer l'export</button></div>`);
   const etat=t=>$("#ie")&&($("#ie").textContent=t);
@@ -164,9 +165,10 @@ function vExport(){
         let data=i.source&&M.get(i.source);if(data)orig++;else{let u="";for(let k=0;k<3&&!u;k++)try{u=imgOk(await rpc("arbre_photo",{p_id:i.id}))}catch(z){if(z.message==="refus")throw z;await new Promise(r=>setTimeout(r,1200))}
           if(!u){rate++;continue}const s=atob(u.slice(23)),a=new Uint8Array(s.length);for(let k=0;k<s.length;k++)a[k]=s.charCodeAt(k);data=new Blob([a])}
         const nm=`photos/${String(i.id).padStart(5,"0")}_${plat(nom(P.get(i.personne))).replace(/[^a-z0-9]+/g,"_").slice(0,40)}.${/\.png$/i.test(data.name||"")?"png":"jpg"}`;l.push({nom:nm,data});
-        if(!med.has(i.personne))med.set(i.personne,[]);med.get(i.personne).push({...i,nom:nm})}
+        for(const y of[i.personne,...(i.avec||[])]){if(!med.has(y))med.set(y,[]);med.get(y).push({...i,prim:i.prim&&y===i.personne,nom:nm})}}
+      let ns=0;for(const s of e.sons||[]){if(vue!=="export")return;if(!P.has(s.personne))continue;etat(`Souvenir audio ${++ns} sur ${e.sons.length}…`);try{l.push({nom:`audios/${String(s.id).padStart(4,"0")}_${plat(nom(P.get(s.personne))+" "+(s.titre||"")).replace(/[^a-z0-9]+/g,"_").slice(0,60)}.${{"audio/mp4":"m4a","audio/x-m4a":"m4a","audio/webm":"webm","audio/ogg":"ogg","audio/mpeg":"mp3"}[s.mime]||s.mime.split("/")[1]}`,data:enBlob(await rpc("arbre_son",{p_id:s.id}))})}catch(z){if(z.message==="refus")throw z;rate++}}
       etat("Création du ZIP…");l.unshift({nom:"Arbre Mazouz.ged",data:new Blob(["\ufeff"+gedcom({notes:notesDe(e),photos:med})])});
-      telecharger(await zipper(l),"arbre-mazouz-complet-"+jour()+".zip");etat(`Terminé : ${l.length-1} photos${orig?", dont "+orig+" d'origine":""}${rate?", "+rate+" en erreur":""}.`)}
+      telecharger(await zipper(l),"arbre-mazouz-complet-"+jour()+".zip");etat(`Terminé : ${l.length-1-ns} photos${ns?` et ${ns} souvenirs audio`:""}${orig?", dont "+orig+" d'origine":""}${rate?", "+rate+" en erreur":""}.`)}
     catch(z){z.message==="refus"?erreur(z):etat("Export interrompu : vérifie internet, puis réessaie.")}
     if($("#ib"))$("#ib").disabled=false};
 }

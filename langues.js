@@ -305,6 +305,82 @@ Plein écran|ملء الشاشة|Volledig scherm
 Plein écran, en paysage sur téléphone|ملء الشاشة|Volledig scherm
 Menu|القائمة|Menu
 Zone à garder|المنطقة المحتفظ بها|Te behouden deel
+Corbeille|سلة المحذوفات|Prullenbak
+Mettre cette fiche à la corbeille ?|نقل هذه البطاقة إلى سلة المحذوفات؟|Deze kaart naar de prullenbak verplaatsen?
+Mettre à la corbeille|نقل إلى سلة المحذوفات|Naar prullenbak
+Elle disparaît de l'arbre, avec ses photos et ses anecdotes. Tu pourras la réintégrer tant que la corbeille n'est pas vidée.|ستختفي من الشجرة مع صورها وذكرياتها. يمكنك استرجاعها ما دامت السلة لم تُفرَّغ.|Ze verdwijnt uit de stamboom, met foto's en anekdotes. Je kunt haar terugzetten zolang de prullenbak niet is geleegd.
+Ses enfants restent dans l'arbre.|يبقى أبناؤه في الشجرة.|De kinderen blijven in de stamboom.
+C'est un doublon ?|هل هي بطاقة مكررة؟|Is dit een dubbele kaart?
+Fusionner garde les liens, les photos et les infos des deux fiches.|الدمج يحتفظ بروابط وصور ومعلومات البطاقتين.|Samenvoegen bewaart de verbanden, foto's en gegevens van beide kaarten.
+Touche la fiche à garder : celle-ci sera fusionnée dedans.|المس البطاقة التي ستبقى: ستُدمج هذه فيها.|Tik op de kaart die blijft: deze wordt daarin samengevoegd.
+Touche encore pour fusionner dans cette fiche|المس مرة أخرى للدمج في هذه البطاقة|Tik nog eens om samen te voegen
+Les fiches supprimées ou fusionnées attendent ici. Tu peux les réintégrer tant que la corbeille n'est pas vidée.|البطاقات المحذوفة أو المدمجة توجد هنا. يمكنك استرجاعها ما دامت السلة لم تُفرَّغ.|Verwijderde of samengevoegde kaarten staan hier. Je kunt ze terugzetten zolang de prullenbak niet is geleegd.
+La corbeille est vide.|السلة فارغة.|De prullenbak is leeg.
+Réintégrer|استرجاع|Terugzetten
+Supprimer définitivement|حذف نهائي|Definitief verwijderen
+Fiche mise à la corbeille|نُقلت البطاقة إلى السلة|Kaart in de prullenbak
+Fiche réintégrée dans l'arbre|استُرجعت البطاقة|Kaart teruggezet
+Doublon fusionné|دُمجت البطاقة المكررة|Dubbele kaart samengevoegd
+supprimée|محذوفة|verwijderd
+Carte|الخريطة|Kaart
+Quiz|مسابقة|Quiz
+Métier|المهنة|Beroep
+Vit à|يعيش في|Woont in
+Ville actuelle|المدينة الحالية|Huidige woonplaats
+Métier et ville : visibles par la famille proche seulement.|المهنة والمدينة: تراهما العائلة القريبة فقط.|Beroep en woonplaats: alleen zichtbaar voor naaste familie.
+Souvenirs audio|ذكريات صوتية|Audioherinneringen
+Enregistrer un souvenir|تسجيل ذكرى صوتية|Herinnering opnemen
+▶ Écouter|▶ استماع|▶ Luisteren
+Un souvenir audio|ذكرى صوتية|Een audioherinnering
+Des idées de questions|أفكار لأسئلة|Ideeën voor vragen
+● Enregistrer|● تسجيل|● Opnemen
+■ Arrêter|■ إيقاف|■ Stoppen
+● Recommencer|● إعادة|● Opnieuw
+Demande l'accord de la personne avant d'enregistrer.|اطلب موافقة الشخص قبل التسجيل.|Vraag toestemming voordat je opneemt.
+Ou choisis un fichier audio (message WhatsApp, dictaphone…)|أو اختر ملفا صوتيا (رسالة واتساب، مسجل…)|Of kies een audiobestand (WhatsApp-bericht, dictafoon…)
+Titre|العنوان|Titel
+Raconte ton enfance : la maison, l'école, les jeux.|احكِ عن طفولتك: البيت، المدرسة، الألعاب.|Vertel over je jeugd: het huis, de school, de spelletjes.
+Comment as-tu rencontré ton mari ou ta femme ?|كيف تعرفت على زوجك أو زوجتك؟|Hoe heb je je man of vrouw ontmoet?
+Comment s'est passée l'arrivée en France ?|كيف كان الوصول إلى بلد المهجر؟|Hoe was de aankomst in het nieuwe land?
+Quel souvenir gardes-tu de tes parents et grands-parents ?|ماذا تتذكر عن والديك وأجدادك؟|Wat herinner je je van je ouders en grootouders?
+Quelle recette, chanson ou histoire veux-tu transmettre ?|أي وصفة أو أغنية أو قصة تريد أن تنقلها؟|Welk recept, lied of verhaal wil je doorgeven?
+Souvenir enregistré|حُفظت الذكرى الصوتية|Herinnering opgeslagen
+Souvenir supprimé|حُذفت الذكرى الصوتية|Herinnering verwijderd
+Autorise le micro pour enregistrer|اسمح باستعمال الميكروفون للتسجيل|Geef toegang tot de microfoon om op te nemen
+Enregistrement impossible sur cet appareil : choisis un fichier|التسجيل غير ممكن على هذا الجهاز: اختر ملفا|Opnemen kan niet op dit apparaat: kies een bestand
+Ce téléphone ne sait pas lire cet enregistrement|هذا الهاتف لا يستطيع تشغيل هذا التسجيل|Dit toestel kan deze opname niet afspelen
+Fichier trop lourd : 4 Mo au plus|الملف كبير جدا: 4 ميغا على الأكثر|Bestand te groot: maximaal 4 MB
+nouveau souvenir audio|ذكرى صوتية جديدة|nieuwe audioherinnering
+Nouveau souvenir audio|ذكرى صوتية جديدة|Nieuwe audioherinnering
+Souvenir audio supprimé|حُذفت الذكرى الصوتية|Audioherinnering verwijderd
+Personnes sur la photo :|الأشخاص في الصورة:|Personen op de foto:
+Qui est sur la photo ?|من في الصورة؟|Wie staat er op de foto?
+Si un enfant est sur la photo, seules les personnes qui peuvent le voir verront cette photo.|إذا كان في الصورة طفل، فلن يراها إلا من يحق له رؤيته.|Staat er een kind op, dan zien alleen personen met toegang tot dat kind deze foto.
+Personnes enregistrées|حُفظ الأشخاص|Personen opgeslagen
+Retirer|إزالة|Weghalen
+Quiz de la famille|مسابقة العائلة|Familiequiz
+10 questions : reconnaître une photo, un lien de famille, un parent.|10 أسئلة: التعرف على صورة أو قرابة أو والد.|10 vragen: herken een foto, een familieband, een ouder.
+Tout l'arbre (plus difficile)|كل الشجرة (أصعب)|Hele stamboom (moeilijker)
+Commencer|ابدأ|Beginnen
+Rejouer|العب مرة أخرى|Opnieuw spelen
+Résultat|النتيجة|Resultaat
+Bravo, sans faute !|أحسنت، بدون خطأ!|Bravo, alles goed!
+Bien joué !|أحسنت!|Goed gedaan!
+Tu feras mieux la prochaine fois !|ستكون أفضل في المرة القادمة!|Volgende keer beter!
+Bonne réponse !|إجابة صحيحة!|Goed!
+Raté !|خطأ!|Fout!
+Qui est sur cette photo ?|من في هذه الصورة؟|Wie staat er op deze foto?
+Qui est cette personne pour toi ?|ما قرابة هذا الشخص بك؟|Wat is deze persoon van jou?
+Qui est sa mère ?|من هي أمه؟|Wie is de moeder?
+Qui est son père ?|من هو أبوه؟|Wie is de vader?
+Pas encore assez de fiches complètes pour jouer|لا توجد بطاقات كافية للعب بعد|Nog niet genoeg volledige kaarten om te spelen
+Carte de la famille|خريطة العائلة|Familiekaart
+Lieux de naissance|أماكن الميلاد|Geboorteplaatsen
+Où l'on vit aujourd'hui|أين نعيش اليوم|Waar we nu wonen
+Aucun lieu noté pour l'instant.|لا توجد أماكن مسجلة بعد.|Nog geen plaatsen ingevuld.
+Ouvrir l'album|فتح الألبوم|Album openen
+Zoom in|تكبير|Inzoomen
+Zoom out|تصغير|Uitzoomen
 première année|السنة الأولى|eerste jaar`;
 const DICO=new Map();if(LG==="ar"||LG==="nl")for(const l of TEXTES.split("\n")){const e=l.split("|");if(e.length!==3)console.warn("Traduction",l);DICO.set(e[0],e[LG==="ar"?1:2])}
 const AR=LG==="ar",tr2=(a,n)=>AR?a:n;
@@ -324,9 +400,9 @@ const MOTIFS=[
   [/^(\d+) personnes dans l'arbre\.$/,(_,n)=>tr2(n+" شخصا في الشجرة.",n+" personen in de stamboom.")],[/^(\d+) résultats?(, 60 affichés : précise le nom)?$/,(_,n,p)=>tr2(n+" نتيجة",n+" resultaten")+(p?tr2("، تظهر 60: دقّق الاسم",", 60 getoond: verfijn de naam"):"")],
   [/^(\d+) fiches?(, 150 affichées)?$/,(_,n)=>tr2(n+" بطاقة",n+" kaarten")],[/^Manque : (.+)$/,(_,l)=>tr2("ينقص: ","Ontbreekt: ")+l.split(", ").map(T).join(tr2("، ",", "))],
   [/^Branche (.+)$/,(_,a)=>tr2("فرع ","Tak ")+a],[/^Famille (.+)$/,(_,a)=>tr2("عائلة ","Familie ")+a],[/^\+ (\d+) autres$/,(_,n)=>tr2("+ "+n+" أخرى","+ "+n+" andere")],[/^Photos \((\d+)\)$/,(_,n)=>T("Photos")+" ("+n+")"],
-  [/^Union avec (.*)$/,(_,a)=>tr2("الزواج مع ","Relatie met ")+a],[/^avec (.+)$/,(_,a)=>tr2("مع ","met ")+a],[/^Sera aussi parent de : (.+)$/,(_,a)=>tr2("سيكون أيضا والد: ","Wordt ook ouder van: ")+a],[/^Une anecdote sur (.+)$/,(_,a)=>tr2("ذكرى عن ","Een anekdote over ")+a],[/^(.+) : avant \/ après$/,(_,a)=>a+": "+T("Avant / après")],
-  [/^(\d+) sur 2000$/,(_,n)=>tr2(n+" من 2000",n+" van 2000")],[/^Optimisée : (.+)$/,(_,a)=>tr2("بعد التحسين: ","Geoptimaliseerd: ")+a],[/^(Naissance|Décès) \(noté « (.+) »\)$/,(_,a,b)=>T(a)+" («"+b+"»)"],[/^Dernière visite le (.+)$/,(_,a)=>tr2("آخر زيارة ","Laatste bezoek ")+a],
-  [/^(Prénom|Prénom en arabe|Nom|Sexe|Naissance|Lieu de naissance|Décédé\(e\)|Décès|Lieu du décès) :$/,(_,a)=>T(a)+":"],[/^Nouvelle personne :$/,()=>tr2("شخص جديد:","Nieuwe persoon:")],
+  [/^Union avec (.*)$/,(_,a)=>tr2("الزواج مع ","Relatie met ")+a],[/^(\d+) lieux ne sont pas encore sur la carte\.$/,(_,n)=>tr2(n+" أماكن ليست على الخريطة بعد.",n+" plaatsen staan nog niet op de kaart.")],[/^Enregistre la voix de (.+), ou un souvenir sur cette personne\. 10 minutes au plus\.$/,(_,a)=>tr2("سجّل صوت "+a+" أو ذكرى عن هذا الشخص. 10 دقائق على الأكثر.","Neem de stem van "+a+" op, of een herinnering aan deze persoon. Maximaal 10 minuten.")],[/^avec (.+)$/,(_,a)=>tr2("مع ","met ")+a],[/^Sera aussi parent de : (.+)$/,(_,a)=>tr2("سيكون أيضا والد: ","Wordt ook ouder van: ")+a],[/^Une anecdote sur (.+)$/,(_,a)=>tr2("ذكرى عن ","Een anekdote over ")+a],[/^(.+) : avant \/ après$/,(_,a)=>a+": "+T("Avant / après")],
+  [/^(\d+) sur 2000$/,(_,n)=>tr2(n+" من 2000",n+" van 2000")],[/^Optimisée : (.+)$/,(_,a)=>tr2("بعد التحسين: ","Geoptimaliseerd: ")+a],[/^(Naissance|Décès) \(noté « (.+) »\)$/,(_,a,b)=>T(a)+" («"+b+"»)"],[/^fusionnée avec (.+)$/,(_,a)=>tr2("مدمجة مع ","samengevoegd met ")+a],[/^Dernière visite le (.+)$/,(_,a)=>tr2("آخر زيارة ","Laatste bezoek ")+a],
+  [/^(Prénom|Prénom en arabe|Métier|Ville actuelle|Nom|Sexe|Naissance|Lieu de naissance|Décédé\(e\)|Décès|Lieu du décès) :$/,(_,a)=>T(a)+":"],[/^Nouvelle personne :$/,()=>tr2("شخص جديد:","Nieuwe persoon:")],
   [/^Voir les parents (?:de |d')(.+)$/,(_,a)=>tr2("عرض والدي ","Toon ouders van ")+a],[/^Ouvrir : (\d+) enfants?$/,(_,n)=>tr2("فتح: "+n+" أبناء","Openen: "+n+" kinderen")],[/^Afficher (.+), masqué\(e\)$/,(_,a)=>tr2("عرض ","Toon ")+a],[/^(\d+) en attente$/,(_,n)=>tr2(n+" في الانتظار",n+" in afwachting")],
   [/^([^\/]+)\/([^\/ ]+)$/,(_,a,b)=>{const x=T(a),y=T(b);return x===a||y===b?null:x+" / "+y}],
   [/^(.+?) (?:de |d')(.+)$/,(_,a,b)=>{const t=T(a);return t===a?null:t+tr2(" لـ"," van ")+b}]

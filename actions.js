@@ -73,7 +73,6 @@ function vLiens(f){
   const n=plat(p.p).split(/[ ,]/)[0];
   f.innerHTML=`<h1>Liens ${esc(de(prenom(p)))}</h1><p class="mute">Détacher ne supprime personne. Tout peut être annulé dans « À valider ».</p>${l.map(h=>`<div class="bloc" style="margin-bottom:8px">${h}</div>`).join("")||"<p>Aucun lien.</p>"}
   <h2>Fusionner avec un doublon</h2><p class="mute">Cette fiche est gardée. Elle récupère les liens et les infos manquantes de l'autre, qui disparaît.</p><label for="fq" class="mute">Prénom et nom du doublon</label><input class="inp" id="fq" autocomplete="off"><div id="fr" class="liste"></div>
-  ${x===D.moi?"":`<h2>Fiche en trop</h2><button class="btn g" data-act="suppression">Supprimer cette fiche</button>`}
   <div class="acts"><button class="btn" data-o="abandon">Terminé</button></div>`;
   const go=()=>{$("#fr").innerHTML=trouver($("#fq").value,x).map(y=>`<button class="p" data-act="fusion" data-autre="${esc(y)}"><b>${esc(nom(P.get(y)))}</b><small>${esc(filiation(y)||"sans autre info")}</small></button>`).join("")};
   $("#fq").value=n&&p.n?n+" "+p.n:"";$("#fq").oninput=go;go();
@@ -83,7 +82,6 @@ function agirLien(b){
   if(!d.ok){d.ok=1;(b.querySelector("small")||b).textContent="Confirmer ?";return}
   if(d.act==="retrait")agir(b,"retrait",d.per,{famille:d.fam,role:d.role},"Lien retiré");
   else if(d.act==="fusion")agir(b,"fusion",foyer,{autre:d.autre},"Doublon fusionné");
-  else if(d.act==="suppression")agir(b,"suppression",foyer,{},"Fiche supprimée",[...parents(foyer),...conjointsDe(foyer).map(e=>e[1]),...enfantsDe(foyer),D.moi][0]);
 }
 
 /* ---- Texte d'une demande, pour « À valider » ---- */
@@ -98,6 +96,9 @@ function texteDemande(i){
   if(i.type==="photo")return`<p>Nouvelle photo${lg?" : "+esc(lg):""}</p>${ph}${i.statut==="attente"&&c.photo?`<div class="acts"><button class="btn g" data-gd="${Number(c.photo)}">Voir en grand</button></div>`:""}`;
   if(i.type==="photo_suppr")return`<p>Photo supprimée</p>${ph}`;
   if(i.type==="photo_maj")return`<p>${"principale"in c?(c.principale?"Photo épinglée":"Photo désépinglée"):`Date et légende : <b>${esc([date(c.date),c.legende].filter(Boolean).join(", ")||"vides")}</b>`}</p>${ph}`;
+  if(i.type==="photo_tag")return`<p>Personnes sur la photo : <b>${esc([i.personne,...(c.personnes||[])].filter(y=>P.has(y)).map(y=>nom(P.get(y))).join(", "))}</b></p>${ph}`;
+  if(i.type==="audio")return`<p>Nouveau souvenir audio</p><p class="tx"><b>${esc(i.titre)}</b> ${minutes(i.duree||0)}</p>${i.statut==="refusee"?"":`<div class="acts"><button class="btn g" data-so="${Number(c.audio)}">▶ Écouter</button></div>`}`;
+  if(i.type==="audio_suppr")return`<p>Souvenir audio supprimé</p><p class="tx">${esc(i.titre)}</p>`;
   if(i.type==="anecdote")return`<p>Nouvelle anecdote :</p><p class="tx">${esc(i.texte)}</p>`;
   if(i.type==="anecdote_suppr")return`<p>Anecdote supprimée :</p><p class="tx">${esc(i.texte)}</p>`;
   if(i.type==="anecdote_maj")return`<p>Anecdote modifiée. Avant :</p><p class="tx mute">${esc(i.texte)}</p><p>Après :</p><p class="tx">${esc(c.texte)}</p>`;
