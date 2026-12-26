@@ -6,12 +6,13 @@ function vDecouvrir(){
 }
 
 /* ---- Frise ---- */
-let friseTout=false;
+let friseTout=false;const friseFerme=new Set(); // décennies repliées, le temps de la visite
 function vFrise(){
   const S=friseTout?null:autour(D.moi,4),ev=[];
   for(const p of P.values()){if(S&&!S.has(p.id))continue;const n=an(p.b,p.bb),d=p.m&&an(p.d,p.db);if(n)ev.push([+n,p.b||String(n),p,"n"]);if(d)ev.push([+d,p.d||String(d),p,"d"])}
   ev.sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:0);const G=new Map();for(const e of ev){const k=Math.floor(e[0]/10)*10;if(!G.has(k))G.set(k,[]);G.get(k).push(e)}
-  page(`<h1>Frise de la famille</h1><label class="coche"><input type="checkbox" id="ft" ${friseTout?"checked":""}> Tout l'arbre, pas seulement mes proches et cousins</label><p class="mute">Les dates de mariage ne sont pas dans l'arbre.</p><div class="frise">${[...G].map(([k,l])=>{const nn=l.filter(e=>e[3]==="n").length;return`<details><summary><b dir="ltr">${k} – ${k+9}</b> <span class="mute"><span>${nn} naissance${nn>1?"s":""}</span> · <span>${l.length-nn} décès</span></span></summary><div class="liste">${l.map(([a,i,p,t])=>`<button class="p" data-p="${esc(p.id)}" ${couleur(p.id)?`style="--fa:${couleur(p.id)}"`:""}><b>${esc(nom(p))}</b><small>${t==="n"?"Naissance":"Décès"} · ${esc(t==="n"?date(p.b,p.bb):date(p.d,p.db))}</small></button>`).join("")}</div></details>`}).join("")||"<p>Aucune date pour l'instant.</p>"}</div>`);
+  page(`<h1>Frise de la famille</h1><label class="coche"><input type="checkbox" id="ft" ${friseTout?"checked":""}> Tout l'arbre, pas seulement mes proches et cousins</label><p class="mute">Les dates de mariage ne sont pas dans l'arbre.</p><div class="fleg"><span class="fcp nai">★ <span>Naissance</span></span><span class="fcp dcd">† <span>Décès</span></span></div><div class="frise">${[...G].map(([k,l])=>{const nn=l.filter(e=>e[3]==="n").length,nd=l.length-nn;return`<details class="fdec" data-dec="${k}" ${friseFerme.has(k)?"":"open"}><summary><b dir="ltr">${k} – ${k+9}</b>${nn?`<span class="fcp nai" title="Naissance">★ ${nn}</span>`:""}${nd?`<span class="fcp dcd" title="Décès">† ${nd}</span>`:""}</summary>${l.map(([a,i,p,t])=>`<button class="fr ${t==="n"?"nai":"dcd"}" data-p="${esc(p.id)}"><span class="fsg" role="img" aria-label="${t==="n"?"Naissance":"Décès"}">${t==="n"?"★":"†"}</span><span><b class="tx">${esc(nom(p))}</b><small>${esc(t==="n"?date(p.b,p.bb):date(p.d,p.db))}</small></span>${avatar(p.id)}</button>`).join("")}</details>`}).join("")||"<p>Aucune date pour l'instant.</p>"}</div>`);
+  document.querySelectorAll(".fdec").forEach(d=>d.ontoggle=()=>friseFerme[d.open?"delete":"add"](+d.dataset.dec));chargerPhotos();
   $("#ft").onchange=e=>{friseTout=e.target.checked;vFrise()};
 }
 

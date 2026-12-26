@@ -1,18 +1,20 @@
-// Téléphone : trois affichages qui tiennent à l'écran, en plus de l'arbre. Une famille par page, liste, vue d'ensemble
+// Téléphone et ordinateur : trois affichages qui tiennent à l'écran, en plus de l'arbre. Une famille par page, liste, vue d'ensemble
 const TEL=matchMedia("(max-width:760px) and (orientation:portrait),(orientation:landscape) and (max-height:520px)"),MODES=[["famille","Famille"],["liste","Liste"],["ensemble","Ensemble"],["arbre","Arbre"]];
-let telMode="famille",telNav=false,telU=null,telPivot=null,telRoot=null,telO=new Set(),telLarge=false,telVu="";
-try{const m=localStorage.getItem("arbre_mode");if(MODES.some(e=>e[0]===m))telMode=m}catch{}
-const telActif=()=>TEL.matches&&telMode!=="arbre";
+let telNav=false,telU=null,telPivot=null,telRoot=null,telO=new Set(),telLarge=false,telVu="";
+// Un choix retenu pour chaque type d'écran : « Famille » au départ sur téléphone, « Arbre » sur ordinateur
+const modeDe={t:"famille",o:"arbre"},ecran=()=>TEL.matches?"t":"o",mode=()=>modeDe[ecran()],cleMode=()=>TEL.matches?"arbre_mode":"arbre_mode_ordi";
+try{for(const[k,c]of[["t","arbre_mode"],["o","arbre_mode_ordi"]]){const m=localStorage.getItem(c);if(MODES.some(e=>e[0]===m))modeDe[k]=m}}catch{}
+const telActif=()=>mode()!=="arbre";
 const annee=p=>{const a=an(p.b,p.bb)||"";return p.m?(a||"?")+" †":a};
 const tcell=(x,o={})=>{const p=P.get(x),go=o.go&&famsP(x).length,k=couleur(x);return`<button class="tc ${x===foyer?"sel":""} ${p.m?"dc":""}" ${go?"data-tg":"data-ta"}="${esc(x)}" ${k?`style="--fa:${k}"`:""}>${avatar(x)}<b class="tx">${esc(o.nom?nom(p):prenom(p))}</b>${o.an===0?"":`<small>${esc(annee(p))||"&nbsp;"}</small>`}${go?`<em aria-label="Voir sa famille">${enfantsDe(x).length||""}›</em>`:""}</button>`};
 function vTel(){
-  document.body.classList.toggle("telm",TEL.matches&&vue==="arbre");app.classList.toggle("tel",telActif());
-  if(!TEL.matches||vue!=="arbre"||!$("#fiche")){immersif(false);return}
+  document.body.classList.toggle("telm",vue==="arbre");app.classList.toggle("tel",telActif());
+  if(vue!=="arbre"||!$("#fiche")){immersif(false);return}
   if(!$("#tel")){$("#fiche").insertAdjacentHTML("beforebegin",'<div id="tel"></div><div id="modes" role="group" aria-label="Affichage"></div>');telVu="";$("#tel").addEventListener("scroll",defile,{passive:true});glisser($("#tel"))}
-  $("#modes").innerHTML=MODES.map(([k,t])=>`<button data-tm="${k}" aria-pressed="${k===telMode}">${t}</button>`).join("");
-  const z=$("#tel");if(telMode==="arbre"){z.innerHTML="";immersif(false);return}
-  const y=telVu===telMode&&telMode!=="famille"?z.scrollTop:0;z.className=telMode;z.innerHTML=({famille:telFamille,liste:telListe,ensemble:telEnsemble})[telMode]();z.scrollTop=y;
-  if(telVu!==telMode&&telMode==="liste")z.querySelector(".sel")?.scrollIntoView({block:"center"});telVu=telMode;chargerPhotos();
+  $("#modes").innerHTML=MODES.map(([k,t])=>`<button data-tm="${k}" aria-pressed="${k===mode()}">${t}</button>`).join("");
+  const z=$("#tel");if(mode()==="arbre"){z.innerHTML="";immersif(false);return}
+  const y=telVu===mode()&&mode()!=="famille"?z.scrollTop:0;z.className=mode();z.innerHTML=({famille:telFamille,liste:telListe,ensemble:telEnsemble})[mode()]();z.scrollTop=y;
+  if(telVu!==mode()&&mode()==="liste")z.querySelector(".sel")?.scrollIntoView({block:"center"});telVu=mode();chargerPhotos();
 }
 
 /* ---- 1. Une famille par page ---- */
@@ -29,7 +31,7 @@ function telFamille(){
 }
 const freresDe=x=>{const f=famsE(x)[0];return f?FA.get(f).E:[x]};
 function glisser(z){let a=null;
-  z.addEventListener("touchstart",e=>{a=e.touches.length===1&&telMode==="famille"?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+  z.addEventListener("touchstart",e=>{a=e.touches.length===1&&mode()==="famille"?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
   z.addEventListener("touchend",e=>{if(!a)return;const t=e.changedTouches[0],dx=t.clientX-a[0],dy=t.clientY-a[1];a=null;if(Math.abs(dx)<60||Math.abs(dx)<2*Math.abs(dy))return;
     const fr=freresDe(telPivot),y=fr[fr.indexOf(telPivot)+((dx<0)!==(LG==="ar")?1:-1)];if(y)telAller(y)},{passive:true})}
 
@@ -58,7 +60,7 @@ function telEnsemble(){
 
 /* ---- Gestes et mémoire ---- */
 function telAller(x,fiche=false){if(!P.has(x))return;telNav=!fiche;aller("arbre",x);telNav=false}
-function changerMode(m){telMode=m;telVu="";try{localStorage.setItem("arbre_mode",m)}catch{}ficheOuverte=false;if(m==="arbre"&&dessin&&!dessin.pose.has(foyer)){centrerSur(foyer);calcul();dessiner()}vFiche();if(m==="arbre"&&dessin)amener(foyer,true)}
+function changerMode(m){modeDe[ecran()]=m;telVu="";try{localStorage.setItem(cleMode(),m)}catch{}if(TEL.matches)ficheOuverte=false;if(m==="arbre"&&dessin&&!dessin.pose.has(foyer)){centrerSur(foyer);calcul();dessiner()}vFiche();if(m==="arbre"&&dessin)amener(foyer,true)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tm],[data-tg],[data-ta],[data-tu],[data-to],[data-tz]");if(!b||!b.closest("#tel,#modes"))return;const d=b.dataset;
   if(d.tm)changerMode(d.tm);else if(d.tg)telAller(d.tg);else if(d.ta)telAller(d.ta,true);else if(d.tu){telU=d.tu;vTel()}
   else if(d.to){telO.has(d.to)?telO.delete(d.to):telO.add(d.to);vTel()}
@@ -68,6 +70,6 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-tm],[data-
   else if(d.tz==="rien"){telO=new Set([telRoot]);vTel()}});
 // Les barres du haut s'effacent quand on descend, reviennent quand on remonte
 let dy0=0,dT=0;function immersif(o){document.body.classList.toggle("immersif",o);dT=Date.now()}
-function defile(){const z=$("#tel"),y=z.scrollTop;if(Date.now()-dT<350){dy0=y;return}
+function defile(){const z=$("#tel"),y=z.scrollTop;if(!TEL.matches)return;if(Date.now()-dT<350){dy0=y;return}
   if(y<12)immersif(false);else if(y-dy0>24&&z.scrollHeight-z.clientHeight>260)immersif(true);else if(dy0-y>24)immersif(false);else return;dy0=y}
-TEL.addEventListener("change",()=>{if(D&&vue==="arbre"){if(!edite)vFiche();else vTel();if(!telActif()&&dessin)amener(foyer,true)}});
+TEL.addEventListener("change",()=>{if(D&&vue==="arbre"){telVu="";if(!edite)vFiche();else vTel();if(!telActif()&&dessin)amener(foyer,true)}});
