@@ -1,8 +1,8 @@
-// Icône sur l'écran d'accueil. iPhone : pas de manifeste, sinon l'icône perdrait le lien personnel (sa mémoire est séparée de Safari)
+// Icône sur l'écran d'accueil. iPhone : manifeste sans adresse de départ, pour que l'icône garde le lien personnel (sa mémoire est séparée de Safari)
 const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1;
 const installee=()=>matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
 let invite=null;
-if(!iOS){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.append(l)}
+{const l=document.createElement("link");l.rel="manifest";l.href=iOS?"iphone.webmanifest":"manifest.webmanifest";document.head.append(l)}
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();invite=e});
 addEventListener("appinstalled",()=>{invite=null;dire("Appli installée")});
 async function installer(){

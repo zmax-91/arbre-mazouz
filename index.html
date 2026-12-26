@@ -83,6 +83,7 @@ button.av{border:0;padding:0;cursor:pointer}.gal{display:grid;grid-template-colu
 .sg{position:absolute;transform:translate(-50%,-50%) scale(var(--et,1));width:24px;height:22px;padding:0;border:0;border-radius:8px;background:var(--bg);color:#5B7390;display:grid;place-items:center;z-index:1}.sg::after{content:"";position:absolute;inset:-8px -4px}.sg:hover{background:var(--fond)}
 .sg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.sg.co1,.sg.co0{color:#C94F9B}.sg.co1 svg{fill:currentColor}.sg.mq{background:var(--card);border:2px dashed var(--trait);border-radius:99px;width:26px;height:26px;z-index:2}.sg.mq svg{width:14px;height:14px}.z4 .sg{display:none}
 .c.dc::before{opacity:.45}.c.dc .av{opacity:.8}.c .dua{flex:none;margin-top:5px;padding:0 9px 2px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--nuit);font:16px/23px Amiri,serif;white-space:nowrap}.z3 .c .dua,.z4 .c .dua{display:none}
+.gr2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px}.gr2 h2{margin:0;color:var(--ink);font-size:17px}.rad{display:grid;gap:8px;margin:8px 0 14px}.rad label{display:grid;grid-template-columns:auto 1fr;gap:2px 11px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);cursor:pointer}.rad label:has(:checked){border-color:var(--vert);background:var(--fond)}.rad input{width:20px;height:20px;margin:0}.rad small{grid-column:2;color:var(--mute)}.btn.wa{background:#0B7A4B}
 .duag{display:inline-block;margin:6px 0 2px;padding:2px 16px 5px;border-radius:99px;background:var(--fond);color:var(--nuit);font:25px/38px Amiri,serif}.fe .duag{font-size:15pt;line-height:8mm;padding:0 4mm 1mm;margin:1mm 0 0;background:#fff}
 #haut .sw{display:flex;align-items:center;gap:9px;border:0;background:none;padding:0 4px;min-height:44px;white-space:nowrap}.sw i{width:42px;height:24px;border-radius:99px;background:#9DB4CC;position:relative;flex:none;transition:background .15s}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}.sw[aria-checked=true] i{background:var(--vert)}.sw[aria-checked=true] i::after{transform:translateX(18px)}
 #rev{position:absolute;z-index:2;left:14px;top:12px;box-shadow:0 2px 8px rgba(30,58,138,.2)}#haut .btn:disabled{opacity:.4}html[dir=rtl] #haut [data-o=retour] svg{transform:scaleX(-1)}
@@ -150,18 +151,19 @@ body.livre main{overflow:visible;height:auto}body.livre .nonimp{display:none}bod
 <header id="haut" hidden></header>
 <div id="menu" hidden></div>
 <div id="msg" role="status" hidden></div>
-<script src="langues.js?v=22"></script>
-<script src="arbre.js?v=22"></script>
-<script src="actions.js?v=22"></script>
-<script src="photos.js?v=22"></script>
-<script src="album.js?v=22"></script>
-<script src="raw.js?v=22"></script>
-<script src="lot5.js?v=22"></script>
-<script src="corbeille.js?v=22"></script>
-<script src="lot6.js?v=22"></script>
-<script src="livre.js?v=22"></script>
-<script src="installer.js?v=22"></script>
-<script src="noms.js?v=22"></script>
+<script src="langues.js?v=23"></script>
+<script src="arbre.js?v=23"></script>
+<script src="actions.js?v=23"></script>
+<script src="photos.js?v=23"></script>
+<script src="album.js?v=23"></script>
+<script src="raw.js?v=23"></script>
+<script src="lot5.js?v=23"></script>
+<script src="corbeille.js?v=23"></script>
+<script src="lot6.js?v=23"></script>
+<script src="livre.js?v=23"></script>
+<script src="installer.js?v=23"></script>
+<script src="noms.js?v=23"></script>
+<script src="droits.js?v=23"></script>
 <script>
 // Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
 const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
@@ -464,18 +466,6 @@ async function recharger(){D=await rpc("arbre_charger",{});indexer();onglets()}
 /* ---- Corrections à valider ---- */
 const CH={prenom:"Prénom",prenom_ar:"Prénom en arabe",metier:"Métier",ville:"Ville actuelle",nom:"Nom",sexe:"Sexe",naissance:"Naissance",naissance_lieu:"Lieu de naissance",decede:"Décédé(e)",deces:"Décès",deces_lieu:"Lieu du décès",sans_dua:"Formule رحمه الله"};
 const val=(k,c)=>k==="naissance"||k==="deces"?date(c?.[k],c?.[k+"_brut"])||"vide":k==="decede"?(c?.[k]?"oui":"non"):k==="sans_dua"?(c?.[k]?"retirée":"affichée"):k==="sexe"?({M:"homme",F:"femme"}[c?.[k]]||"vide"):c?.[k]||"vide";
-async function vValider(){
-  const adm=D.role==="admin";page(`<h1>${adm?"À valider":"Mes corrections"}</h1><div id="res" class="liste"><p>Chargement…</p></div>`);
-  try{
-    const l=await rpc("arbre_propositions",{});if(vue!=="valider")return;
-    const nm=x=>P.has(x)?nom(P.get(x)):"?",une=i=>{
-      const li=i.type&&i.type!=="fiche"?texteDemande(i):Object.keys(i.champs).filter(k=>CH[k]).map(k=>`<p><span>${CH[k]} :</span> <s>${esc(val(k,i.avant))}</s> → <b>${esc(val(k,i.champs))}</b></p>`).join("")+Object.keys(i.champs.unions||{}).map(f=>`<p>Union avec ${esc(nm(FA.get(f)?.P.find(y=>y!==i.personne)))} : <s>${STATUT[i.avant?.unions?.[f]]||"non précisé"}</s> → <b>${STATUT[i.champs.unions[f]]||"non précisé"}</b></p>`).join("");
-      const b=(a,t,g)=>`<button class="btn ${g}" data-t="${a}" data-i="${Number(i.id)}">${t}</button>`;
-      return`<div class="bloc"><b>${esc(i.nom||nm(i.personne))}</b><p class="mute">Par ${esc(nm(i.auteur))}, le ${new Date(i.cree_le).toLocaleDateString(LOC)}${i.statut!=="attente"?" · "+{acceptee:"publiée",refusee:"refusée",annulee:"annulée"}[i.statut]:""}</p>${li}<div class="acts">${adm&&i.statut==="attente"?b("accepter","Accepter","")+b("refuser","Refuser","g"):adm&&i.statut==="acceptee"?b("annuler","Revenir en arrière","g"):""}${P.has(i.personne)?`<button class="btn g" data-p="${esc(i.personne)}">Voir la fiche</button>`:""}</div></div>`};
-    const at=l.filter(i=>i.statut==="attente"),hi=l.filter(i=>i.statut!=="attente");
-    $("#res").innerHTML=(at.length?at.map(une).join(""):`<p>${adm?"Aucune correction à valider.":"Aucune correction en attente."}</p>`)+(hi.length?`<h2>Historique</h2>`+hi.map(une).join(""):"");
-  }catch(e){erreur(e)}
-}
 function filiation(x){const n=parents(x).map(y=>P.get(y).p).filter(Boolean);const s=P.get(x).s;return[vie(P.get(x)),n.length?(s==="F"?"fille de ":s==="M"?"fils de ":"enfant de ")+n.join(" et "):""].filter(Boolean).join(" · ")}
 function vCherche(){
   page(`<h1>Chercher</h1><label for="q" class="mute">Prénom, nom ou les deux</label><input id="q" class="inp" type="search" autocomplete="off"><div id="res" class="liste"></div>`);
@@ -508,9 +498,10 @@ function verifier(){
   return l;
 }
 async function vInvitations(){
-  page(`<h1>Invitations</h1><p class="mute">Pour inviter : ouvre la fiche de la personne, puis « Inviter ». Le lien est personnel.</p><div id="res" class="liste"><p>Chargement…</p></div>${D.chef?'<p class="mute">Droits complets : la personne voit tout, modifie tout, valide et invite. Toi seul peux donner ou retirer ces droits.</p>':""}<h2>Photos Ancestry</h2><div class="bloc"><p>Ajoute d'un coup les photos téléchargées depuis Ancestry.</p><div class="acts"><button class="btn g" data-o="import">Importer les photos</button></div></div><h2>Sauvegarde</h2><div class="bloc"><p>Espace utilisé : ${esc(Math.round((D.place||0)/1e6))} Mo sur 500.</p><div class="acts"><button class="btn g" data-o="export">Export complet, avec photos</button><button class="btn g" data-o="sauver">Arbre et anecdotes seulement (.ged)</button></div></div><h2>Mon accès</h2><div class="bloc" id="code"><p>Si ton code a été vu par quelqu'un, change-le : l'ancien ne marchera plus.</p><div class="acts"><button class="btn g" data-o="code">Changer mon code</button><button class="btn g" data-o="saisir">Entrer un autre code</button></div></div>`);
+  page(`<h1>Invitations</h1><p class="mute">Pour inviter : ouvre la fiche de la personne, puis Plus… et « Inviter ». Le lien est personnel.</p><div id="res" class="liste"><p>Chargement…</p></div>${D.chef?'<p class="mute">Droits complets : la personne voit tout, modifie tout, valide et invite. Toi seul peux donner ou retirer ces droits. Attention : ses modifications sont publiées sans validation.</p>':""}<h2>Photos Ancestry</h2><div class="bloc"><p>Ajoute d'un coup les photos téléchargées depuis Ancestry.</p><div class="acts"><button class="btn g" data-o="import">Importer les photos</button></div></div><h2>Sauvegarde</h2><div class="bloc"><p>Espace utilisé : ${esc(Math.round((D.place||0)/1e6))} Mo sur 500.</p><div class="acts"><button class="btn g" data-o="export">Export complet, avec photos</button><button class="btn g" data-o="sauver">Arbre et anecdotes seulement (.ged)</button></div></div><h2>Mon accès</h2><div class="bloc" id="code"><p>Si ton code a été vu par quelqu'un, change-le : l'ancien ne marchera plus.</p><div class="acts"><button class="btn g" data-o="code">Changer mon code</button><button class="btn g" data-o="saisir">Entrer un autre code</button></div></div>`);
   try{const l=await rpc("arbre_invitations",{});if(vue!=="invitations")return;
-    $("#res").innerHTML=l.length?l.map(i=>`<div class="bloc inv"><span>${esc(P.has(i.personne)?nom(P.get(i.personne)):"?")}<small>${i.role==="admin"?"<b>Droits complets</b> · ":""}${i.vu?"Dernière visite le "+new Date(i.vu).toLocaleDateString(LOC):"Pas encore ouvert"}</small></span><span class="acts" style="flex:none;margin:0">${D.chef?`<button class="btn g" data-dc="${Number(i.id)}" data-on="${i.role==="admin"?0:1}">${i.role==="admin"?"Retirer les droits complets":"Donner les droits complets"}</button>`:""}${(D.chef||i.role==="famille")&&!i.moi?`<button class="btn g" data-r="${Number(i.id)}">Retirer l'accès</button>`:""}</span></div>`).join(""):`<p>Aucune invitation pour l'instant.</p>`;
+    $("#res").innerHTML=l.length?l.map(i=>`<div class="bloc inv"><span>${esc(P.has(i.personne)?nom(P.get(i.personne)):"?")}<small>${i.role==="admin"?"<b>Droits complets</b> · ":""}${i.vu?"Dernière visite le "+new Date(i.vu).toLocaleDateString(LOC):"Pas encore ouvert"}</small>${i.role==="famille"&&D.lot9?choixNiveau(i.niveau,Number(i.id)):""}</span><span class="acts" style="flex:none;margin:0">${D.chef?`<button class="btn g" data-dc="${Number(i.id)}" data-on="${i.role==="admin"?0:1}">${i.role==="admin"?"Retirer les droits complets":"Donner les droits complets"}</button>`:""}${(D.chef||i.role==="famille")&&!i.moi?`<button class="btn g" data-r="${Number(i.id)}">Retirer l'accès</button>`:""}</span></div>`).join(""):`<p>Aucune invitation pour l'instant.</p>`;
+    document.querySelectorAll("#res [data-niv]").forEach(s=>s.onchange=async()=>{s.disabled=true;try{await rpc("arbre_niveau",{p_id:+s.dataset.niv,p_niveau:s.value});dire("Droits modifiés")}catch(e){erreur(e)}s.disabled=false});
   }catch(e){erreur(e)}
 }
 function montrerLien(boite,lien,intro,texte){
@@ -521,12 +512,6 @@ function montrerLien(boite,lien,intro,texte){
     else try{await navigator.clipboard.writeText(t);dire("Lien copié")}catch{i.select();dire("Copie le lien affiché")}};
 }
 const adresse=c=>location.origin+location.pathname+"#"+c;
-async function inviter(x,b){
-  b.disabled=true;
-  try{const c=await rpc("arbre_inviter",{p_personne:x}),d=document.createElement("div");d.style.marginTop="12px";b.closest(".acts").after(d);b.remove();
-    montrerLien(d,adresse(c),"Lien personnel, affiché une seule fois",T("Voici ton accès à l'arbre de la famille. Lien personnel, ne le transmets pas :"))}
-  catch(e){b.disabled=false;erreur(e)}
-}
 async function changerCode(b){
   if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmer le changement ?";return}
   b.disabled=true;
@@ -542,7 +527,7 @@ const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</sv
 const ONG=[["arbre","Arbre"],["cherche","Chercher"],["completer","À compléter",1],["valider","À valider"],["parente","Parenté",1],["anniv","Anniversaires",1],["anecdotes","Anecdotes",1],["carte","Carte",1],["quiz","Quiz",1],["livre","Livre",1],["nouveautes","Nouveautés",1],["imprimer","Imprimer",1],["invitations","Invitations",1],["corbeille","Corbeille",1],["installer","Installer l'appli",1]];
 function onglets(){
   document.body.classList.remove("dehors");$("#nav").hidden=$("#haut").hidden=$("#titre").hidden=false;const adm=D.role==="admin",l=ONG.filter(o=>(!["invitations","corbeille"].includes(o[0])||adm)&&(o[0]!=="installer"||!installee()));
-  setTimeout(majRetour);const b=([v,t,s],k)=>`<button class="${s&&!k?"sec":""}" ${["imprimer","installer"].includes(v)?`data-o="${v}"`:`data-v="${v}"`} ${v===vue?'aria-current="page"':""}>${ic(v)}<span>${v==="valider"&&!adm?"Corrections":t}</span>${v==="valider"&&D.attente?`<span class="n" aria-label="${Number(D.attente)} en attente">${Number(D.attente)}</span>`:""}${v==="nouveautes"&&D.neuf>vuJusqua()?'<span class="pt"></span>':""}</button>`;
+  setTimeout(majRetour);pastille();const b=([v,t,s],k)=>`<button class="${s&&!k?"sec":""}" ${["imprimer","installer"].includes(v)?`data-o="${v}"`:`data-v="${v}"`} ${v===vue?'aria-current="page"':""}>${ic(v)}<span>${v==="valider"&&!adm?"Corrections":t}</span>${v==="valider"&&D.attente?`<span class="n" aria-label="${Number(D.attente)} en attente">${Number(D.attente)}</span>`:""}${v==="nouveautes"&&D.neuf>vuJusqua()?'<span class="pt"></span>':""}</button>`;
   $("#nav div").innerHTML='<span class="ti">Arbre Mazouz</span>'+l.map(o=>b(o)).join("")+`<button class="pl" data-o="menu" aria-expanded="false" ${l.some(o=>o[2]&&o[0]===vue)?'aria-current="page"':""}>${ic("menu")}<span>Plus</span></button>`;
   $("#menu").hidden=true;$("#menu").innerHTML=l.filter(o=>o[2]).map(o=>b(o,true)).join("")+`<button data-o="signaler">${ic("anecdotes")}<span>Un problème, une idée ?</span></button>`+drapeaux();bandeau();
   if(!$("#qh")){
@@ -593,7 +578,7 @@ document.addEventListener("click",async e=>{
   else if(d.u){if(d.h)hautO.delete(d.u);else basO.has(d.u)?basO.delete(d.u):basO.add(d.u);
     const u=dessin.unions.find(u=>u.f===d.u);refaire(d.h?u.enfants[0].id:u.a.id);vFiche()}
   else if(d.m){famsE(d.m).forEach(f=>hautO.add(f));refaire(d.m);const f=famsE(d.m)[0],u=dessin.unions.find(u=>u.f===f);if(u?.a)amener(u.a.id)}
-  else if(d.t){b.disabled=true;try{await rpc("arbre_traiter",{p_id:+d.i,p_action:d.t});await recharger();majArbre();if(vue==="valider")vValider()}catch(x){b.disabled=false;erreur(x)}}
+  else if(d.t)traiter(b);else if(d.lot)toutAccepter(b);
   else if(d.o==="plus")zoomer(1.3);else if(d.o==="moins")zoomer(1/1.3);
   else if(d.o==="moi"){seuleFratrie=false;caches.delete(D.moi);noter("arbre",D.moi);if(vue!=="arbre"){vue="arbre";rendre()}membresDe(D.moi);centrerSur(D.moi);edite=false;calcul();dessiner();vFiche();amener(D.moi,true)}
   else if(d.o==="plein")pleinEcran();else if(d.o==="anniv")aller("anniv");else if(d.o==="imprimer"){if(vue!=="arbre")aller("arbre");imprimer()}else if(d.o==="sauver")sauver(b);else if(d.o==="export"||d.o==="anecdotes")aller(d.o);
@@ -604,7 +589,7 @@ document.addEventListener("click",async e=>{
   else if(d.o==="fermer"){ficheOuverte=false;vFiche()}
   else if(d.o==="modifier"){edite=true;vFiche()}else if(d.o==="abandon"){edite=false;vFiche()}
   else if(d.o==="centrer"){centrerSur(foyer);calcul();dessiner();vFiche();amener(foyer,true)}
-  else if(d.o==="inviter")inviter(foyer,b);else if(d.o==="code")changerCode(b);else if(d.o==="saisir")entree("Colle le lien ou le code à utiliser sur cet appareil.",true);
+  else if(d.o==="inviter")inviter(foyer);else if(d.o==="code")changerCode(b);else if(d.o==="saisir")entree("Colle le lien ou le code à utiliser sur cet appareil.",true);
   else if(b.dataset.r){
     if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmer ?";return}
     b.disabled=true;try{await rpc("arbre_revoquer",{p_id:+b.dataset.r});vInvitations()}catch(x){b.disabled=false;erreur(x)}}
@@ -628,7 +613,8 @@ async function ouvrir(c){
     else if(e.message==="refus")erreur(e);else{page('<p>Connexion impossible. Vérifie internet.</p><button class="btn" id="re">Réessayer</button>');$("#re").onclick=()=>ouvrir(c)}}
 }
 const rouvreLivre=()=>{try{if(sessionStorage.getItem("arbre_livre")){sessionStorage.removeItem("arbre_livre");aller("livre")}}catch{}};
-const debut=lireCode(location.hash)||garde.lire();debut?ouvrir(debut).then(()=>D&&rouvreLivre()):entree();
+const vueDemandee=()=>{const u=new URL(location.href);if(u.searchParams.get("vue")!=="valider")return;u.searchParams.delete("vue");history.replaceState(history.state,"",u);if(D)aller("valider")};
+const debut=lireCode(location.hash)||garde.lire();debut?ouvrir(debut).then(()=>{if(D){rouvreLivre();vueDemandee()}}):entree();
 </script>
 </body>
 </html>

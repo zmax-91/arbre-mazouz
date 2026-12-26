@@ -543,6 +543,44 @@ Non trouvées, à ajouter à la main|غير موجودة، تُضاف يدويا
 Association des photos aux personnes…|جارٍ ربط الصور بالأشخاص…|Foto's worden aan personen gekoppeld…
 Fichier non reconnu : choisis Famille Mazouz.ged ou le .zip d'Ancestry.|ملف غير معروف: اختر Famille Mazouz.ged أو ملف zip من Ancestry.|Bestand niet herkend: kies Famille Mazouz.ged of het .zip-bestand van Ancestry.
 Aucune photo dans ce dossier.|لا توجد صور في هذا المجلد.|Geen foto's in deze map.
+Pour inviter : ouvre la fiche de la personne, puis Plus… et « Inviter ». Le lien est personnel.|للدعوة: افتح بطاقة الشخص ثم «المزيد…» و«دعوة». الرابط شخصي.|Uitnodigen: open de kaart van de persoon, dan Meer… en ‘Uitnodigen’. De link is persoonlijk.
+Droits complets : la personne voit tout, modifie tout, valide et invite. Toi seul peux donner ou retirer ces droits. Attention : ses modifications sont publiées sans validation.|صلاحيات كاملة: يرى الشخص كل شيء ويعدّله ويصادق ويدعو. أنت وحدك تمنح هذه الصلاحيات أو تسحبها. انتبه: تُنشر تعديلاته دون مصادقة.|Volledige rechten: de persoon ziet en wijzigt alles, keurt goed en nodigt uit. Alleen jij kunt deze rechten geven of intrekken. Let op: zijn of haar wijzigingen verschijnen zonder goedkeuring.
+Sa famille proche|عائلته القريبة|Naaste familie
+Parents, enfants, conjoint, frères et sœurs, grands-parents|الوالدان والأبناء والزوج(ة) والإخوة والأجداد|Ouders, kinderen, partner, broers en zussen, grootouders
+Toute sa branche|كل فرعه|De hele tak
+Ses ancêtres, leurs descendants et les conjoints|أجداده وذريتهم والأزواج|Voorouders, hun nakomelingen en de partners
+Il ou elle peut proposer partout|يمكنه الاقتراح في كل مكان|Kan overal voorstellen doen
+Droits|الصلاحيات|Rechten
+Droits modifiés|عُدّلت الصلاحيات|Rechten gewijzigd
+Que peut-il ou elle corriger ?|ما الذي يمكنه تصحيحه؟|Wat mag hij of zij verbeteren?
+Rien n'est publié sans ta validation.|لا يُنشر أي شيء دون مصادقتك.|Niets verschijnt zonder jouw goedkeuring.
+Langue du message|لغة الرسالة|Taal van het bericht
+Créer le lien|إنشاء الرابط|Link maken
+Message prêt|الرسالة جاهزة|Bericht klaar
+Envoyer par WhatsApp|إرسال عبر واتساب|Versturen via WhatsApp
+Autre moyen|وسيلة أخرى|Andere manier
+Message copié|نُسخت الرسالة|Bericht gekopieerd
+Copie impossible : sélectionne le message|تعذر النسخ: حدّد الرسالة|Kopiëren lukt niet: selecteer het bericht
+WhatsApp s'ouvre : choisis le contact, puis envoie. Ce lien ne s'affichera plus ensuite. Tu peux le retirer dans Invitations.|يُفتح واتساب: اختر جهة الاتصال ثم أرسل. لن يظهر هذا الرابط مجددا. يمكنك إلغاؤه في الدعوات.|WhatsApp opent: kies het contact en verstuur. Deze link wordt daarna niet meer getoond. Je kunt hem intrekken bij Uitnodigingen.
+Réponse :|الرد:|Antwoord:
+Tout accepter|قبول الكل|Alles goedkeuren
+Confirmer : tout publier ?|تأكيد: نشر الكل؟|Bevestigen: alles publiceren?
+Tout est publié|نُشر الكل|Alles is gepubliceerd
+Un petit mot pour expliquer (facultatif)|كلمة قصيرة للتوضيح (اختياري)|Een korte uitleg (optioneel)
+Confirmer le refus|تأكيد الرفض|Weigering bevestigen
+🔔 Notifications|🔔 الإشعارات|🔔 Meldingen
+Sur iPhone, installe d'abord l'appli, puis ouvre-la avec son icône pour activer les notifications.|على آيفون، ثبّت التطبيق أولا ثم افتحه من أيقونته لتفعيل الإشعارات.|Installeer op iPhone eerst de app en open hem via het icoon om meldingen aan te zetten.
+Ce navigateur ne permet pas les notifications.|هذا المتصفح لا يدعم الإشعارات.|Deze browser ondersteunt geen meldingen.
+Les notifications sont bloquées pour ce site : autorise-les dans les réglages du navigateur.|الإشعارات محظورة لهذا الموقع: اسمح بها في إعدادات المتصفح.|Meldingen zijn geblokkeerd voor deze site: sta ze toe in de browserinstellingen.
+Activées sur cet appareil : tu es prévenu quand il y a des modifications à valider.|مفعّلة على هذا الجهاز: ستُخبَر عند وجود تعديلات للمصادقة.|Aan op dit apparaat: je krijgt bericht als er wijzigingen goed te keuren zijn.
+Envoyer un essai|إرسال تجربة|Test versturen
+Désactiver|تعطيل|Uitzetten
+Essai envoyé : la notification arrive dans quelques secondes|أُرسلت التجربة: يصل الإشعار خلال ثوان|Test verstuurd: de melding komt binnen enkele seconden
+Sois prévenu sur cet appareil quand il y a des modifications à valider.|احصل على إشعار على هذا الجهاز عند وجود تعديلات للمصادقة.|Krijg op dit apparaat bericht als er wijzigingen goed te keuren zijn.
+Activer les notifications|تفعيل الإشعارات|Meldingen aanzetten
+Notifications activées|فُعّلت الإشعارات|Meldingen staan aan
+Le service de notifications ne répond pas : réessaie dans une minute|خدمة الإشعارات لا تستجيب: أعد المحاولة بعد دقيقة|De meldingsdienst reageert niet: probeer het over een minuut opnieuw
+Activation impossible sur cet appareil|تعذر التفعيل على هذا الجهاز|Aanzetten lukt niet op dit apparaat
 première année|السنة الأولى|eerste jaar`;
 const DICO=new Map();if(LG==="ar"||LG==="nl")for(const l of TEXTES.split("\n")){const e=l.split("|");if(e.length!==3)console.warn("Traduction",l);DICO.set(e[0],e[LG==="ar"?1:2])}
 const AR=LG==="ar",tr2=(a,n)=>AR?a:n;
@@ -573,6 +611,7 @@ const MOTIFS=[
   [/^Terminé : (\d+) photos(?: et (\d+) souvenirs audio)?(?:, dont (\d+) d'origine)?(?:, (\d+) en erreur)?\.$/,(_,a,b,c,d)=>tr2(`انتهى: ${a} صورة${b?` و${b} تسجيلا صوتيا`:""}${c?`، منها ${c} أصلية`:""}${d?`، و${d} بها خطأ`:""}.`,`Klaar: ${a} foto's${b?` en ${b} geluidsopnamen`:""}${c?`, waarvan ${c} origineel`:""}${d?`, ${d} met fouten`:""}.`)],
   [/^(\d+)(?:er|re|e) sur (\d+)$/,(_,a,b)=>tr2(a+" من "+b,a+"e van "+b)],
   [/^Confirmer pour (\d+) enfants :$/,(_,n)=>tr2("تأكيد لعدد الأبناء "+n+":","Bevestigen voor "+n+" kinderen:")],
+  [/^Inviter (.+)$/,(_,a)=>tr2("دعوة ","")+a+tr2(""," uitnodigen")],[/^(\d+) à valider$/,(_,n)=>tr2(n+" للمصادقة",n+" goed te keuren")],[/^(\d+) publiées, (\d+) à vérifier une par une$/,(_,a,b)=>tr2("نُشر "+a+"، و"+b+" للمراجعة واحدا واحدا",a+" gepubliceerd, "+b+" één voor één na te kijken")],
   [/^p\. (\d+)$/,(_,n)=>tr2("ص "+n,"p. "+n)],[/^Génération (\d+)$/,(_,n)=>tr2("الجيل "+n,"Generatie "+n)],[/^(\d+) foyers$/,(_,n)=>tr2(n+" أسرة",n+" gezinnen")],[/^(\d+) personnes$/,(_,n)=>tr2(n+" شخصا",n+" personen")],[/^Livre prêt : (\d+) pages$/,(_,n)=>tr2("الكتاب جاهز: "+n+" صفحة","Boek klaar: "+n+" pagina's")],[/^Mise en pages (.+)$/,(_,n)=>tr2("ترتيب الصفحات ","Opmaak ")+n],[/^(Photos des albums|Photos|Anecdotes) (\d.*)$/,(_,a,n)=>T(a)+" "+n],[/^(\d+) sur 2000$/,(_,n)=>tr2(n+" من 2000",n+" van 2000")],[/^Optimisée : (.+)$/,(_,a)=>tr2("بعد التحسين: ","Geoptimaliseerd: ")+a],[/^(Naissance|Décès) \(noté « (.+) »\)$/,(_,a,b)=>T(a)+" («"+b+"»)"],[/^fusionnée avec (.+)$/,(_,a)=>tr2("مدمجة مع ","samengevoegd met ")+a],[/^Dernière visite le (.+)$/,(_,a)=>tr2("آخر زيارة ","Laatste bezoek ")+a],
   [/^(Prénom|Prénom en arabe|Métier|Ville actuelle|Nom|Sexe|Naissance|Lieu de naissance|Décédé\(e\)|Décès|Lieu du décès) :$/,(_,a)=>T(a)+":"],[/^Nouvelle personne :$/,()=>tr2("شخص جديد:","Nieuwe persoon:")],
   [/^Voir les parents (?:de |d')(.+)$/,(_,a)=>tr2("عرض والدي ","Toon ouders van ")+a],[/^Ouvrir : (\d+) enfants?$/,(_,n)=>tr2("فتح: "+n+" أبناء","Openen: "+n+" kinderen")],[/^Afficher (.+), masqué\(e\)$/,(_,a)=>tr2("عرض ","Toon ")+a],[/^(\d+) en attente$/,(_,n)=>tr2(n+" في الانتظار",n+" in afwachting")],
