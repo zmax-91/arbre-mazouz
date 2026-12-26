@@ -1,4 +1,5 @@
 // Téléphone et ordinateur : trois affichages qui tiennent à l'écran, en plus de l'arbre. Une famille par page, liste, vue d'ensemble
+const DEBOUT=matchMedia("(max-width:760px) and (orientation:portrait)");
 const TEL=matchMedia("(max-width:760px) and (orientation:portrait),(orientation:landscape) and (max-height:520px)"),MODES=[["famille","Famille"],["liste","Liste"],["ensemble","Ensemble"],["arbre","Arbre"]];
 let telNav=false,telU=null,telPivot=null,telRoot=null,telO=new Set(),telLarge=false,telVu="";
 // Un choix retenu pour chaque type d'écran : « Famille » au départ sur téléphone, « Arbre » sur ordinateur
@@ -10,8 +11,9 @@ const tcell=(x,o={})=>{const p=P.get(x),go=o.go&&famsP(x).length,k=couleur(x);re
 function vTel(){
   document.body.classList.toggle("telm",vue==="arbre");app.classList.toggle("tel",telActif());
   if(vue!=="arbre"||!$("#fiche")){immersif(false);return}
-  if(!$("#tel")){$("#fiche").insertAdjacentHTML("beforebegin",'<div id="tel"></div><div id="modes" role="group" aria-label="Affichage"></div>');telVu="";$("#tel").addEventListener("scroll",defile,{passive:true});glisser($("#tel"))}
-  $("#modes").innerHTML=MODES.map(([k,t])=>`<button data-tm="${k}" aria-pressed="${k===mode()}">${t}</button>`).join("");
+  if(!$("#tel")){$("#modes")?.remove();$("#fiche").insertAdjacentHTML("beforebegin",'<div id="tel"></div><div id="modes" role="group" aria-label="Affichage"></div>');telVu="";$("#tel").addEventListener("scroll",defile,{passive:true});glisser($("#tel"))}
+  const mo=$("#modes"),dh=!!mo.closest("#haut");if(DEBOUT.matches&&!dh)$("#haut").append(mo);else if(!DEBOUT.matches&&dh)$("#tel").after(mo);
+  mo.innerHTML=MODES.map(([k,t])=>`<button data-tm="${k}" aria-pressed="${k===mode()}">${t}</button>`).join("");
   const z=$("#tel");if(mode()==="arbre"){z.innerHTML="";immersif(false);return}
   const y=telVu===mode()&&mode()!=="famille"?z.scrollTop:0;z.className=mode();z.innerHTML=({famille:telFamille,liste:telListe,ensemble:telEnsemble})[mode()]();z.scrollTop=y;
   if(telVu!==mode()&&mode()==="liste")z.querySelector(".sel")?.scrollIntoView({block:"center"});telVu=mode();chargerPhotos();
@@ -73,3 +75,5 @@ let dy0=0,dT=0;function immersif(o){document.body.classList.toggle("immersif",o)
 function defile(){const z=$("#tel"),y=z.scrollTop;if(!TEL.matches)return;if(Date.now()-dT<350){dy0=y;return}
   if(y<12)immersif(false);else if(y-dy0>24&&z.scrollHeight-z.clientHeight>260)immersif(true);else if(dy0-y>24)immersif(false);else return;dy0=y}
 TEL.addEventListener("change",()=>{if(D&&vue==="arbre"){telVu="";if(!edite)vFiche();else vTel();if(!telActif()&&dessin)amener(foyer,true)}});
+
+DEBOUT.addEventListener("change",()=>{if(D&&vue==="arbre")vTel()});

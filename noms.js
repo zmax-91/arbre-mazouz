@@ -4,6 +4,7 @@ const AUTEURS=["I19111459799","I19111456295","I19111474304"];
 function bandeau(){
   const l=AUTEURS.map(x=>P.get(x)).filter(Boolean),n=l.map(prenom),f=l.find(p=>p.n)?.n||"",fin=n.pop(),et={ar:" و",nl:" en "}[LG]||" et ",qui=n.length?n.join(LG==="ar"?"، ":", ")+et+fin:fin||"";
   const t={ar:`شجرة عائلية بناها على مدى سنوات ${qui} ${f}`,nl:`Deze stamboom is in de loop der jaren opgebouwd door ${qui} ${f}`}[LG]||`Arbre généalogique construit au fil des années par ${qui} ${f}`;
+  if(l.length)$("#menu").insertAdjacentHTML("beforeend",`<p class="mt tx">${esc(t)}</p>`);
   $("#titre").innerHTML=`${l.length?`<p class="tx">${esc(t)}</p>`:"<p></p>"}<button data-o="signaler" aria-label="Un problème, une idée ?">${ic("anecdotes")}<span>Un problème, une idée ?</span></button>`;
 }
 /* ---- Signaler, proposer ---- (adresse encodée, pour limiter les robots à spam) */
