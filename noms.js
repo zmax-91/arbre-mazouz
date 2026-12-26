@@ -32,3 +32,14 @@ async function nommerEnfants(b){
   if(fait){try{await recharger();edite=false;if(vue==="arbre"){refaire(foyer);vFiche()}}catch(e){erreur(e);return}if(fait===l.length)dire(r==="publie"?"Noms enregistrés":"Envoyé pour validation")}
   else b.disabled=false;
 }
+/* ---- Nom de jeune fille et nom d'épouse ---- */
+const mariee=p=>p.s==="F"&&(!!p.ne||conjointsDe(p.id).length>0);
+function champEpouse(p,t){
+  if(!D.lot10||!mariee(p))return"";
+  const m=[...new Set(conjointsDe(p.id).sort((a,b)=>exU(a[0])-exU(b[0])).map(([,y])=>P.get(y).n).filter(Boolean))],pere=parents(p.id).map(y=>P.get(y)).find(q=>q.s==="M")?.n||"",b=[];
+  const meme=(a,c)=>plat(a||"")===plat(c||"");
+  if(!p.ne)for(const n of m)b.push(p.n&&meme(p.n,n)&&!meme(pere,n)
+    ?`<button type="button" class="btn g" data-cible="ene" data-nm="${esc(p.n)}" data-pere="${esc(pere)}"><span class="tx">${esc(p.n)}</span> <span>est son nom d'épouse, pas son nom de jeune fille</span></button>`
+    :`<button type="button" class="btn g" data-cible="ene" data-nm="${esc(n)}"><span>Reprendre le nom du mari :</span> <span class="tx">${esc(n)}</span></button>`);
+  return t("ene","Nom d'épouse",p.ne)+(b.length?`<div class="acts" style="margin:0 0 10px">${b.join("")}</div>`:"");
+}

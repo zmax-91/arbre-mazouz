@@ -151,19 +151,20 @@ body.livre main{overflow:visible;height:auto}body.livre .nonimp{display:none}bod
 <header id="haut" hidden></header>
 <div id="menu" hidden></div>
 <div id="msg" role="status" hidden></div>
-<script src="langues.js?v=23"></script>
-<script src="arbre.js?v=23"></script>
-<script src="actions.js?v=23"></script>
-<script src="photos.js?v=23"></script>
-<script src="album.js?v=23"></script>
-<script src="raw.js?v=23"></script>
-<script src="lot5.js?v=23"></script>
-<script src="corbeille.js?v=23"></script>
-<script src="lot6.js?v=23"></script>
-<script src="livre.js?v=23"></script>
-<script src="installer.js?v=23"></script>
-<script src="noms.js?v=23"></script>
-<script src="droits.js?v=23"></script>
+<script src="langues.js?v=24"></script>
+<script src="arbre.js?v=24"></script>
+<script src="actions.js?v=24"></script>
+<script src="photos.js?v=24"></script>
+<script src="album.js?v=24"></script>
+<script src="raw.js?v=24"></script>
+<script src="lot5.js?v=24"></script>
+<script src="corbeille.js?v=24"></script>
+<script src="lot6.js?v=24"></script>
+<script src="livre.js?v=24"></script>
+<script src="installer.js?v=24"></script>
+<script src="noms.js?v=24"></script>
+<script src="droits.js?v=24"></script>
+<script src="groupe.js?v=24"></script>
 <script>
 // Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
 const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
@@ -183,7 +184,7 @@ async function rpc(nom,corps){
 }
 const pn=p=>LG==="ar"&&p.pa||p.p; // prénom en arabe pour ceux qui lisent l'arabe
 const nom=p=>[pn(p),p.n].filter(Boolean).join(" ")||"Sans nom";
-const tous=p=>[p.p,p.pa,p.n].filter(Boolean).join(" ");
+const tous=p=>[p.p,p.pa,p.n,p.ne].filter(Boolean).join(" ");
 function date(iso,brut){if(!iso)return brut||"";const[a,m,j]=iso.split("-");return(j?(+j===1&&(LG||"fr")==="fr"?"1er":+j)+" ":"")+(m?MOIS[m-1]+" ":"")+a}
 const an=(i,b)=>(String(i||b||"").match(/\b(1[5-9]\d\d|20\d\d)\b/)||[])[1];
 function vie(p){const n=date(p.b,p.bb),d=date(p.d,p.db);if(p.m)return(n||"?")+" – "+(d||"décès, date inconnue");if(!n)return p.k?"date masquée":"";
@@ -411,7 +412,7 @@ function vFiche(){
   const x=foyer,p=P.get(x),li=lienAff(D.moi,x),manque='<span class="vide">à compléter</span>',grp=(t,l)=>l.length?`<details class="grp" open><summary><span>${t}</span>${l.length>2?` (${l.length})`:""}</summary><div class="gr">${l.join("")}</div></details>`:"";f.dataset.main="";
   f.innerHTML=`<button class="x" data-o="fermer" aria-label="Fermer la fiche">✕</button><div class="tete">${p.f?`<button class="av gd" data-o="album" data-ph="${esc(x)}" aria-label="Ouvrir l'album">${image(x)}</button>`:""}<div><h1>${esc(nom(p))}</h1>${p.pa&&LG!=="ar"?`<p class="ara" dir="rtl" lang="ar" style="margin:0;text-align:start">${esc(p.pa)}</p>`:""}${dua(p)?`<p style="margin:0"><span class="duag" lang="ar" dir="rtl">${dua(p)}</span></p>`:""}
   <p class="mute" style="margin:0">${x===D.moi?"C'est toi":li?"Lien avec toi : "+esc(li):"Pas de lien direct trouvé avec toi"}</p></div></div>
-  <dl><dt>Naissance</dt><dd>${p.k?'<span class="mute">masquée (moins de 18 ans)</span>':esc(date(p.b,p.bb))||manque}</dd>
+  <dl>${mariee(p)?`<dt>Nom de jeune fille</dt><dd>${p.n?`<span class="tx">${esc(p.n)}</span>`:manque}</dd>${p.ne?`<dt>Nom d'épouse</dt><dd class="tx">${esc(p.ne)}</dd>`:""}`:""}<dt>Naissance</dt><dd>${p.k?'<span class="mute">masquée (moins de 18 ans)</span>':esc(date(p.b,p.bb))||manque}</dd>
   <dt>Lieu</dt><dd>${p.k?'<span class="mute">masqué</span>':esc(p.bl)||manque}</dd>
   ${p.m?`<dt>Décès</dt><dd>${esc(date(p.d,p.db))||manque}</dd><dt>Lieu décès</dt><dd>${esc(p.dl)||manque}</dd>`:""}${rang(x)?`<dt>Fratrie</dt><dd>${rang(x)}</dd>`:""}${p.mt?`<dt>Métier</dt><dd class="tx">${esc(p.mt)}</dd>`:""}${p.vi?`<dt>Vit à</dt><dd class="tx">${esc(p.vi)}</dd>`:""}</dl>
   <div class="ba"><div class="acts">${peutModifier(x)?'<button class="btn" data-o="modifier">Modifier</button><button class="btn g" data-o="ajout">Ajouter</button>':""}${p.fn||peutModifier(x)?`<button class="btn g" data-o="album">Photos${p.fn?" ("+Number(p.fn)+")":""}</button>`:""}${!fratrie(x).length?"":seuleFratrie?`<button class="btn g" data-o="toutarbre">Revenir à l'arbre</button>`:`<button class="btn g" data-o="fratrie">${x===D.moi?"Voir mes frères et sœurs":"Voir ses frères et sœurs"}</button>`}</div>
@@ -429,7 +430,7 @@ function ajuster(f){if(!serre.matches||edite||f.hidden||f.dataset.main)return;fo
 const champDate=(id,t,iso,brut)=>{const[a,m,j]=(iso||"").split("-");return`<fieldset><legend>${t}${brut?` (noté « ${esc(brut)} »)`:""}</legend><div class="date"><input class="inp" id="${id}j" inputmode="numeric" maxlength="2" placeholder="Jour" aria-label="Jour" value="${j?+j:""}"><select class="inp" id="${id}m" aria-label="Mois"><option value="">Mois</option>${MOIS.map((n,i)=>`<option value="${i+1}" ${+m===i+1?"selected":""}>${n}</option>`).join("")}</select><input class="inp" id="${id}a" inputmode="numeric" maxlength="4" placeholder="Année" aria-label="Année" value="${a||""}"></div></fieldset>`};
 function vEdition(f){
   const p=P.get(foyer),t=(id,l,v)=>`<label for="${id}">${l}</label><input class="inp" id="${id}" maxlength="120" autocomplete="off" value="${esc(v)}">`;
-  f.innerHTML=`<h1>Modifier</h1><form>${t("ep","Prénom",p.p)}${t("ea","Prénom en arabe",p.pa).replace("<input","<input dir='rtl' lang='ar'")}${t("en","Nom",p.n)}${reprendreNom(p.id)}
+  f.innerHTML=`<h1>Modifier</h1><form>${t("ep","Prénom",p.p)}${t("ea","Prénom en arabe",p.pa).replace("<input","<input dir='rtl' lang='ar'")}${t("en",mariee(p)?"Nom de jeune fille":"Nom",p.n)}${reprendreNom(p.id)}${champEpouse(p,t)}
   <label for="es">Sexe</label><select class="inp" id="es"><option value="">Non précisé</option><option value="M">Homme</option><option value="F">Femme</option></select>
   ${champDate("b","Naissance",p.b,p.bb)}${t("ebl","Lieu de naissance",p.bl)}${t("emt","Métier",p.mt)}${t("evi","Ville actuelle",p.vi)}<p class="mute">Métier et ville : visibles par la famille proche seulement.</p>
   <label class="coche"><input type="checkbox" id="em" ${p.m?"checked":""}> Personne décédée</label>
@@ -451,7 +452,7 @@ function lireDate(id){
 async function enregistrer(p){
   const c={},cmp=(k,v,o)=>{if((v||"")!==(o||""))c[k]=v||null},v=i=>$("#"+i).value.replace(/\s+/g," ").trim();
   try{
-    cmp("prenom",v("ep"),p.p);cmp("prenom_ar",v("ea"),p.pa);cmp("nom",v("en"),p.n);cmp("sexe",v("es"),p.s==="M"||p.s==="F"?p.s:"");cmp("naissance",lireDate("b"),p.b);cmp("naissance_lieu",v("ebl"),p.bl);cmp("metier",v("emt"),p.mt);cmp("ville",v("evi"),p.vi);
+    cmp("prenom",v("ep"),p.p);cmp("prenom_ar",v("ea"),p.pa);cmp("nom",v("en"),p.n);if($("#ene"))cmp("nom_epouse",v("ene"),p.ne);cmp("sexe",v("es"),p.s==="M"||p.s==="F"?p.s:"");cmp("naissance",lireDate("b"),p.b);cmp("naissance_lieu",v("ebl"),p.bl);cmp("metier",v("emt"),p.mt);cmp("ville",v("evi"),p.vi);
     const m=$("#em").checked;if(m!==!!p.m)c.decede=m;
     if(m){cmp("deces",lireDate("d"),p.d);cmp("deces_lieu",v("edl"),p.dl);if($("#edu")&&!$("#edu").checked!==!!p.sd)c.sans_dua=!$("#edu").checked}else if(p.m){if(p.d||p.db)c.deces=null;if(p.dl)c.deces_lieu=null}
   }catch(t){dire(String(t));return}
@@ -464,7 +465,7 @@ async function enregistrer(p){
 async function recharger(){D=await rpc("arbre_charger",{});indexer();onglets()}
 
 /* ---- Corrections à valider ---- */
-const CH={prenom:"Prénom",prenom_ar:"Prénom en arabe",metier:"Métier",ville:"Ville actuelle",nom:"Nom",sexe:"Sexe",naissance:"Naissance",naissance_lieu:"Lieu de naissance",decede:"Décédé(e)",deces:"Décès",deces_lieu:"Lieu du décès",sans_dua:"Formule رحمه الله"};
+const CH={prenom:"Prénom",prenom_ar:"Prénom en arabe",metier:"Métier",ville:"Ville actuelle",nom:"Nom",nom_epouse:"Nom d'épouse",sexe:"Sexe",naissance:"Naissance",naissance_lieu:"Lieu de naissance",decede:"Décédé(e)",deces:"Décès",deces_lieu:"Lieu du décès",sans_dua:"Formule رحمه الله"};
 const val=(k,c)=>k==="naissance"||k==="deces"?date(c?.[k],c?.[k+"_brut"])||"vide":k==="decede"?(c?.[k]?"oui":"non"):k==="sans_dua"?(c?.[k]?"retirée":"affichée"):k==="sexe"?({M:"homme",F:"femme"}[c?.[k]]||"vide"):c?.[k]||"vide";
 function filiation(x){const n=parents(x).map(y=>P.get(y).p).filter(Boolean);const s=P.get(x).s;return[vie(P.get(x)),n.length?(s==="F"?"fille de ":s==="M"?"fils de ":"enfant de ")+n.join(" et "):""].filter(Boolean).join(" · ")}
 function vCherche(){
@@ -498,7 +499,7 @@ function verifier(){
   return l;
 }
 async function vInvitations(){
-  page(`<h1>Invitations</h1><p class="mute">Pour inviter : ouvre la fiche de la personne, puis Plus… et « Inviter ». Le lien est personnel.</p><div id="res" class="liste"><p>Chargement…</p></div>${D.chef?'<p class="mute">Droits complets : la personne voit tout, modifie tout, valide et invite. Toi seul peux donner ou retirer ces droits. Attention : ses modifications sont publiées sans validation.</p>':""}<h2>Photos Ancestry</h2><div class="bloc"><p>Ajoute d'un coup les photos téléchargées depuis Ancestry.</p><div class="acts"><button class="btn g" data-o="import">Importer les photos</button></div></div><h2>Sauvegarde</h2><div class="bloc"><p>Espace utilisé : ${esc(Math.round((D.place||0)/1e6))} Mo sur 500.</p><div class="acts"><button class="btn g" data-o="export">Export complet, avec photos</button><button class="btn g" data-o="sauver">Arbre et anecdotes seulement (.ged)</button></div></div><h2>Mon accès</h2><div class="bloc" id="code"><p>Si ton code a été vu par quelqu'un, change-le : l'ancien ne marchera plus.</p><div class="acts"><button class="btn g" data-o="code">Changer mon code</button><button class="btn g" data-o="saisir">Entrer un autre code</button></div></div>`);
+  page(`<h1>Invitations</h1><p class="mute">Pour inviter : ouvre la fiche de la personne, puis Plus… et « Inviter ». Le lien est personnel.</p><div class="acts" style="margin:0 0 12px"><button class="btn" data-o="groupe">Inviter plusieurs personnes</button>${envoiEnCours()?'<button class="btn g" data-o="reprendre">Reprendre l\'envoi</button>':""}</div><div id="res" class="liste"><p>Chargement…</p></div>${D.chef?'<p class="mute">Droits complets : la personne voit tout, modifie tout, valide et invite. Toi seul peux donner ou retirer ces droits. Attention : ses modifications sont publiées sans validation.</p>':""}<h2>Photos Ancestry</h2><div class="bloc"><p>Ajoute d'un coup les photos téléchargées depuis Ancestry.</p><div class="acts"><button class="btn g" data-o="import">Importer les photos</button></div></div><h2>Sauvegarde</h2><div class="bloc"><p>Espace utilisé : ${esc(Math.round((D.place||0)/1e6))} Mo sur 500.</p><div class="acts"><button class="btn g" data-o="export">Export complet, avec photos</button><button class="btn g" data-o="sauver">Arbre et anecdotes seulement (.ged)</button></div></div><h2>Mon accès</h2><div class="bloc" id="code"><p>Si ton code a été vu par quelqu'un, change-le : l'ancien ne marchera plus.</p><div class="acts"><button class="btn g" data-o="code">Changer mon code</button><button class="btn g" data-o="saisir">Entrer un autre code</button></div></div>`);
   try{const l=await rpc("arbre_invitations",{});if(vue!=="invitations")return;
     $("#res").innerHTML=l.length?l.map(i=>`<div class="bloc inv"><span>${esc(P.has(i.personne)?nom(P.get(i.personne)):"?")}<small>${i.role==="admin"?"<b>Droits complets</b> · ":""}${i.vu?"Dernière visite le "+new Date(i.vu).toLocaleDateString(LOC):"Pas encore ouvert"}</small>${i.role==="famille"&&D.lot9?choixNiveau(i.niveau,Number(i.id)):""}</span><span class="acts" style="flex:none;margin:0">${D.chef?`<button class="btn g" data-dc="${Number(i.id)}" data-on="${i.role==="admin"?0:1}">${i.role==="admin"?"Retirer les droits complets":"Donner les droits complets"}</button>`:""}${(D.chef||i.role==="famille")&&!i.moi?`<button class="btn g" data-r="${Number(i.id)}">Retirer l'accès</button>`:""}</span></div>`).join(""):`<p>Aucune invitation pour l'instant.</p>`;
     document.querySelectorAll("#res [data-niv]").forEach(s=>s.onchange=async()=>{s.disabled=true;try{await rpc("arbre_niveau",{p_id:+s.dataset.niv,p_niveau:s.value});dire("Droits modifiés")}catch(e){erreur(e)}s.disabled=false});
@@ -564,8 +565,10 @@ document.addEventListener("click",async e=>{
   else if(d.v)aller(d.v);
   else if(d.mq){caches.delete(d.mq);montres.add(d.mq);const u=dessin.unions.find(u=>u.masque===d.mq);refaire(u.a.id);vFiche()}
   else if(d.cq){const u=dessin.unions.find(u=>u.f===d.cq),a=u.a.id,c=u.b.id,z=u.haut&&membres.has(c)&&!membres.has(a)?a:c,g=z===a?c:a;caches.add(z);montres.delete(z);if(foyer===z)foyer=g;const v=refaire(g);if(!dessin.pose.has(foyer)){foyer=g;dessiner()}vFiche();if(!v)amener(foyer,true);dire((STATUT[D.unions?.[d.cq]]||"Statut non précisé")+" · Conjoint caché, le signe le fait revenir")}
+  else if(d.o==="groupe")inviterGroupe();
+  else if(d.o==="reprendre")envoiGroupe();
   else if(d.o==="signaler"){$("#menu").hidden=true;signaler()}
-  else if(d.nm!==undefined){$("#en").value=d.nm;$("#en").focus();dire("Nom repris : pense à enregistrer")}
+  else if(d.nm!==undefined){const z=$(d.cible?"#"+d.cible:"#en");if(d.pere!==undefined)$("#en").value=d.pere;z.value=d.nm;z.focus();dire("Nom repris : pense à enregistrer")}
   else if(d.o==="nomenfants")nommerEnfants(b);
   else if(d.o==="installer"){$("#menu").hidden=true;installer()}
   else if(d.o==="retour"){if(history.state?.n>0)history.back()}

@@ -130,7 +130,7 @@ function gedcom(ex={}){
   const MG=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],n=s=>String(s||"").replace(/[\r\n]+/g," ").replace(/@/g,"@@");
   const dt=(i,b)=>{if(!i)return b?`2 DATE (${n(b)})`:"";const[a,m,j]=i.split("-");return"2 DATE "+[j&&+j,m&&MG[m-1],a].filter(Boolean).join(" ")};
   const l=["0 HEAD","1 SOUR ArbreMazouz","1 GEDC","2 VERS 5.5.1","2 FORM LINEAGE-LINKED","1 CHAR UTF-8","1 SUBM @S1@","0 @S1@ SUBM","1 NAME Arbre Mazouz"],ii=new Map([...P.keys()].map((x,i)=>[x,"@I"+(i+1)+"@"])),ff=new Map([...FA.keys()].map((x,i)=>[x,"@F"+(i+1)+"@"]));
-  for(const p of P.values()){l.push(`0 ${ii.get(p.id)} INDI`,`1 NAME ${n(p.p)} /${n(p.n).replace(/\//g," ")}/`);if(p.s)l.push("1 SEX "+p.s);
+  for(const p of P.values()){l.push(`0 ${ii.get(p.id)} INDI`,`1 NAME ${n(p.p)} /${n(p.n).replace(/\//g," ")}/`);if(p.ne)l.push("2 _MARNM "+n(p.ne));if(p.s)l.push("1 SEX "+p.s);
     if(p.b||p.bb||p.bl)l.push("1 BIRT",dt(p.b,p.bb),p.bl?"2 PLAC "+n(p.bl):"");
     if(p.m){const d=dt(p.d,p.db);l.push(d||p.dl?"1 DEAT":"1 DEAT Y",d,p.dl?"2 PLAC "+n(p.dl):"")}
     for(const t of ex.notes?.get(p.id)||[]){t.split(/\r?\n/).forEach((g,i)=>{const m=n(g).match(/.{1,200}/gsu)||[""];l.push((i?"2 CONT ":"1 NOTE ")+m[0]);m.slice(1).forEach(r=>l.push("2 CONC "+r))})}

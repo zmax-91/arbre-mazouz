@@ -581,6 +581,26 @@ Activer les notifications|تفعيل الإشعارات|Meldingen aanzetten
 Notifications activées|فُعّلت الإشعارات|Meldingen staan aan
 Le service de notifications ne répond pas : réessaie dans une minute|خدمة الإشعارات لا تستجيب: أعد المحاولة بعد دقيقة|De meldingsdienst reageert niet: probeer het over een minuut opnieuw
 Activation impossible sur cet appareil|تعذر التفعيل على هذا الجهاز|Aanzetten lukt niet op dit apparaat
+Nom de jeune fille|الاسم العائلي قبل الزواج|Meisjesnaam
+Nom d'épouse|اسم عائلة الزوج|Naam van echtgenoot
+Nom d'épouse :|اسم عائلة الزوج:|Naam van echtgenoot:
+Reprendre le nom du mari :|أخذ اسم الزوج العائلي:|Achternaam van echtgenoot overnemen:
+est son nom d'épouse, pas son nom de jeune fille|هو اسم زوجها وليس اسمها قبل الزواج|is de naam van haar man, niet haar meisjesnaam
+Inviter plusieurs personnes|دعوة عدة أشخاص|Meerdere personen uitnodigen
+Reprendre l'envoi|متابعة الإرسال|Verder met versturen
+Oncles et tantes|الأعمام والأخوال|Ooms en tantes
+Cousins|أبناء الأعمام والأخوال|Neven en nichten
+Neveux et nièces|أبناء الإخوة|Kinderen van broers en zussen
+Ajoute un groupe, puis décoche ou cherche d'autres personnes.|أضف مجموعة، ثم ألغِ تحديد من لا تريد أو ابحث عن آخرين.|Voeg een groep toe, vink personen uit of zoek er andere bij.
+Les moins de 18 ans et les personnes décédées ne sont pas proposés. Les personnes déjà invitées ne sont pas ajoutées par les groupes.|لا يُقترح من هم دون 18 سنة ولا المتوفون. ولا تضيف المجموعات من سبقت دعوتهم.|Minderjarigen en overledenen worden niet voorgesteld. Groepen voegen geen personen toe die al zijn uitgenodigd.
+déjà invité(e)|سبقت دعوته(ا)|al uitgenodigd
+Créer les liens|إنشاء الروابط|Links maken
+Envoyer les invitations|إرسال الدعوات|Uitnodigingen versturen
+Un lien par personne : vérifie bien le contact avant d'envoyer.|رابط لكل شخص: تأكد من جهة الاتصال قبل الإرسال.|Eén link per persoon: controleer het contact voor je verstuurt.
+Garde cet onglet ouvert : ces liens ne s'afficheront plus après « Terminé ».|أبقِ هذه الصفحة مفتوحة: لن تظهر هذه الروابط بعد «تم».|Laat dit tabblad open: na ‘Klaar’ worden deze links niet meer getoond.
+Renvoyer|إعادة الإرسال|Opnieuw sturen
+Copie impossible sur cet appareil|تعذر النسخ على هذا الجهاز|Kopiëren lukt niet op dit apparaat
+Certains liens ne sont pas envoyés : terminer quand même ?|بعض الروابط لم تُرسل: هل تريد الإنهاء؟|Sommige links zijn niet verstuurd: toch afronden?
 première année|السنة الأولى|eerste jaar`;
 const DICO=new Map();if(LG==="ar"||LG==="nl")for(const l of TEXTES.split("\n")){const e=l.split("|");if(e.length!==3)console.warn("Traduction",l);DICO.set(e[0],e[LG==="ar"?1:2])}
 const AR=LG==="ar",tr2=(a,n)=>AR?a:n;
@@ -612,6 +632,7 @@ const MOTIFS=[
   [/^(\d+)(?:er|re|e) sur (\d+)$/,(_,a,b)=>tr2(a+" من "+b,a+"e van "+b)],
   [/^Confirmer pour (\d+) enfants :$/,(_,n)=>tr2("تأكيد لعدد الأبناء "+n+":","Bevestigen voor "+n+" kinderen:")],
   [/^Inviter (.+)$/,(_,a)=>tr2("دعوة ","")+a+tr2(""," uitnodigen")],[/^(\d+) à valider$/,(_,n)=>tr2(n+" للمصادقة",n+" goed te keuren")],[/^(\d+) publiées, (\d+) à vérifier une par une$/,(_,a,b)=>tr2("نُشر "+a+"، و"+b+" للمراجعة واحدا واحدا",a+" gepubliceerd, "+b+" één voor één na te kijken")],
+  [/^Créer (\d+) liens$/,(_,n)=>tr2("إنشاء "+n+" روابط",n+" links maken")],
   [/^p\. (\d+)$/,(_,n)=>tr2("ص "+n,"p. "+n)],[/^Génération (\d+)$/,(_,n)=>tr2("الجيل "+n,"Generatie "+n)],[/^(\d+) foyers$/,(_,n)=>tr2(n+" أسرة",n+" gezinnen")],[/^(\d+) personnes$/,(_,n)=>tr2(n+" شخصا",n+" personen")],[/^Livre prêt : (\d+) pages$/,(_,n)=>tr2("الكتاب جاهز: "+n+" صفحة","Boek klaar: "+n+" pagina's")],[/^Mise en pages (.+)$/,(_,n)=>tr2("ترتيب الصفحات ","Opmaak ")+n],[/^(Photos des albums|Photos|Anecdotes) (\d.*)$/,(_,a,n)=>T(a)+" "+n],[/^(\d+) sur 2000$/,(_,n)=>tr2(n+" من 2000",n+" van 2000")],[/^Optimisée : (.+)$/,(_,a)=>tr2("بعد التحسين: ","Geoptimaliseerd: ")+a],[/^(Naissance|Décès) \(noté « (.+) »\)$/,(_,a,b)=>T(a)+" («"+b+"»)"],[/^fusionnée avec (.+)$/,(_,a)=>tr2("مدمجة مع ","samengevoegd met ")+a],[/^Dernière visite le (.+)$/,(_,a)=>tr2("آخر زيارة ","Laatste bezoek ")+a],
   [/^(Prénom|Prénom en arabe|Métier|Ville actuelle|Nom|Sexe|Naissance|Lieu de naissance|Décédé\(e\)|Décès|Lieu du décès) :$/,(_,a)=>T(a)+":"],[/^Nouvelle personne :$/,()=>tr2("شخص جديد:","Nieuwe persoon:")],
   [/^Voir les parents (?:de |d')(.+)$/,(_,a)=>tr2("عرض والدي ","Toon ouders van ")+a],[/^Ouvrir : (\d+) enfants?$/,(_,n)=>tr2("فتح: "+n+" أبناء","Openen: "+n+" kinderen")],[/^Afficher (.+), masqué\(e\)$/,(_,a)=>tr2("عرض ","Toon ")+a],[/^(\d+) en attente$/,(_,n)=>tr2(n+" في الانتظار",n+" in afwachting")],
