@@ -84,6 +84,11 @@ button.av{border:0;padding:0;cursor:pointer}.gal{display:grid;grid-template-colu
 .sg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.sg.co1,.sg.co0{color:#C94F9B}.sg.co1 svg{fill:currentColor}.sg.mq{background:var(--card);border:2px dashed var(--trait);border-radius:99px;width:26px;height:26px;z-index:2}.sg.mq svg{width:14px;height:14px}.z4 .sg{display:none}
 .c.dc::before{opacity:.45}.c.dc .av{opacity:.8}.c .dua{flex:none;margin-top:5px;padding:0 9px 2px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--nuit);font:16px/23px Amiri,serif;white-space:nowrap}.z3 .c .dua,.z4 .c .dua{display:none}
 .gr2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px}.gr2 h2{margin:0;color:var(--ink);font-size:17px}.rad{display:grid;gap:8px;margin:8px 0 14px}.rad label{display:grid;grid-template-columns:auto 1fr;gap:2px 11px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);cursor:pointer}.rad label:has(:checked){border-color:var(--vert);background:var(--fond)}.rad input{width:20px;height:20px;margin:0}.rad small{grid-column:2;color:var(--mute)}.btn.wa{background:#0B7A4B}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.tuiles>p{grid-column:1/-1}.tuile{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);cursor:pointer;min-width:0}.tuile:hover{border-color:var(--vert);background:var(--fond)}.tuile small{color:var(--mute);line-height:1.35}.tuile .ic{width:28px;height:28px;color:var(--vert)}.tuile img{border-radius:10px;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.chi b{display:block;font-size:26px;line-height:1.15;color:var(--vert)}.chi span{color:var(--mute);font-size:14px}.bars{display:grid;grid-template-columns:minmax(70px,auto) 1fr auto;gap:7px 10px;align-items:center;margin-bottom:8px}.bars i{height:14px;border-radius:0 5px 5px 0;background:var(--vert);min-width:3px}html[dir=rtl] .bars i{border-radius:5px 0 0 5px}.bars b{font-variant-numeric:tabular-nums}
+.frise{border-inline-start:3px solid var(--trait);padding-inline-start:16px}.frise details{margin:0 0 6px;position:relative}.frise details::before{content:"";position:absolute;inset-inline-start:-24px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--vert)}.frise summary{padding:9px 0;cursor:pointer}
+.srow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 10px;margin-bottom:8px}.srow>p{grid-column:1/-1;margin:0}.srow small{color:var(--mute)}.srow .inp{margin:2px 0 0}.inp[aria-invalid=true]{border-color:#C62828}@media (max-width:760px){.srow{grid-template-columns:1fr 1fr}}
+textarea.inp{font-family:inherit;line-height:1.45}
 .duag{display:inline-block;margin:6px 0 2px;padding:2px 16px 5px;border-radius:99px;background:var(--fond);color:var(--nuit);font:25px/38px Amiri,serif}.fe .duag{font-size:15pt;line-height:8mm;padding:0 4mm 1mm;margin:1mm 0 0;background:#fff}
 #haut .sw{display:flex;align-items:center;gap:9px;border:0;background:none;padding:0 4px;min-height:44px;white-space:nowrap}.sw i{width:42px;height:24px;border-radius:99px;background:#9DB4CC;position:relative;flex:none;transition:background .15s}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}.sw[aria-checked=true] i{background:var(--vert)}.sw[aria-checked=true] i::after{transform:translateX(18px)}
 #rev{position:absolute;z-index:2;left:14px;top:12px;box-shadow:0 2px 8px rgba(30,58,138,.2)}#haut .btn:disabled{opacity:.4}html[dir=rtl] #haut [data-o=retour] svg{transform:scaleX(-1)}
@@ -151,20 +156,22 @@ body.livre main{overflow:visible;height:auto}body.livre .nonimp{display:none}bod
 <header id="haut" hidden></header>
 <div id="menu" hidden></div>
 <div id="msg" role="status" hidden></div>
-<script src="langues.js?v=25"></script>
-<script src="arbre.js?v=25"></script>
-<script src="actions.js?v=25"></script>
-<script src="photos.js?v=25"></script>
-<script src="album.js?v=25"></script>
-<script src="raw.js?v=25"></script>
-<script src="lot5.js?v=25"></script>
-<script src="corbeille.js?v=25"></script>
-<script src="lot6.js?v=25"></script>
-<script src="livre.js?v=25"></script>
-<script src="installer.js?v=25"></script>
-<script src="noms.js?v=25"></script>
-<script src="droits.js?v=25"></script>
-<script src="groupe.js?v=25"></script>
+<script src="langues.js?v=26"></script>
+<script src="arbre.js?v=26"></script>
+<script src="actions.js?v=26"></script>
+<script src="photos.js?v=26"></script>
+<script src="album.js?v=26"></script>
+<script src="raw.js?v=26"></script>
+<script src="lot5.js?v=26"></script>
+<script src="corbeille.js?v=26"></script>
+<script src="lot6.js?v=26"></script>
+<script src="livre.js?v=26"></script>
+<script src="installer.js?v=26"></script>
+<script src="noms.js?v=26"></script>
+<script src="droits.js?v=26"></script>
+<script src="groupe.js?v=26"></script>
+<script src="saisie.js?v=26"></script>
+<script src="souvenirs.js?v=26"></script>
 <script>
 // Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
 const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
@@ -421,7 +428,7 @@ function vFiche(){
   <dt>Lieu</dt><dd>${p.k?'<span class="mute">masqué</span>':esc(p.bl)||manque}</dd>
   ${p.m?`<dt>Décès</dt><dd>${esc(date(p.d,p.db))||manque}</dd><dt>Lieu décès</dt><dd>${esc(p.dl)||manque}</dd>`:""}${rang(x)?`<dt>Fratrie</dt><dd>${rang(x)}</dd>`:""}${p.mt?`<dt>Métier</dt><dd class="tx">${esc(p.mt)}</dd>`:""}${p.vi?`<dt>Vit à</dt><dd class="tx">${esc(p.vi)}</dd>`:""}</dl>
   <div class="ba"><div class="acts">${peutModifier(x)?'<button class="btn" data-o="modifier">Modifier</button><button class="btn g" data-o="ajout">Ajouter</button>':""}${p.fn||peutModifier(x)?`<button class="btn g" data-o="album">Photos${p.fn?" ("+Number(p.fn)+")":""}</button>`:""}${!fratrie(x).length?"":seuleFratrie?`<button class="btn g" data-o="toutarbre">Revenir à l'arbre</button>`:`<button class="btn g" data-o="fratrie">${x===D.moi?"Voir mes frères et sœurs":"Voir ses frères et sœurs"}</button>`}</div>
-  <details class="plus"><summary class="btn g">Plus…</summary><div class="acts">${x!==D.moi?'<button class="btn g" data-o="parente">Comment on est liés ?</button>':""}${origine(x)&&origine(x).k!==origine(famRef)?.k?`<button class="btn g" data-o="safamille">Voir sa famille en couleur</button>`:""}${x!==racine?'<button class="btn g" data-o="centrer">Son arbre seul</button>':""}${D.role==="admin"?'<button class="btn g" data-o="liens">Corriger les liens</button>':""}${D.role==="admin"&&x!==D.moi?'<button class="btn g sup" data-o="supprimer">Supprimer</button>':""}${D.role==="admin"&&!p.m&&x!==D.moi?'<button class="btn g" data-o="inviter">Inviter</button>':""}</div></details></div>
+  <details class="plus"><summary class="btn g">Plus…</summary><div class="acts">${x!==D.moi?'<button class="btn g" data-o="parente">Comment on est liés ?</button>':""}${origine(x)&&origine(x).k!==origine(famRef)?.k?`<button class="btn g" data-o="safamille">Voir sa famille en couleur</button>`:""}${x!==racine?'<button class="btn g" data-o="centrer">Son arbre seul</button>':""}${D.role==="admin"?'<button class="btn g" data-o="liens">Corriger les liens</button>':""}${D.role==="admin"&&x!==D.moi?'<button class="btn g sup" data-o="supprimer">Supprimer</button>':""}${D.role==="admin"&&!p.m&&x!==D.moi?'<button class="btn g" data-o="inviter">Inviter</button>':""}${trous(p).length?'<button class="btn g" data-o="demander">Demander à la famille</button>':""}${x===D.moi&&D.role!=="admin"?'<button class="btn g" data-o="accueil">Questions guidées</button>':""}</div></details></div>
   ${p.c||x===D.moi&&!mineur(p)?`<h2>${x===D.moi?"Mes coordonnées":"Coordonnées"}</h2><div id="cont" data-x="${esc(x)}"><p class="mute">Chargement…</p></div>`:""}
   ${p.k?"":`<div class="sect"><h2>Anecdotes</h2><div id="anec" data-x="${esc(x)}"><p class="mute">Chargement…</p></div><button class="btn g" data-o="anecdote">Écrire une anecdote</button></div><div class="sect"><h2>Souvenirs audio</h2><div id="sons" data-x="${esc(x)}"></div><button class="btn g" data-o="audio">Enregistrer un souvenir</button></div>`}
   ${grp("Parents",parents(x).map(y=>carte(y)))}
@@ -486,7 +493,7 @@ const trous=p=>[!p.p&&"prénom",!p.n&&"nom",!p.k&&!p.b&&!p.bb&&"date de naissanc
 function vCompleter(){
   const noms={};for(const p of P.values())if(p.n)noms[p.n]=(noms[p.n]||0)+1;
   const opt=[["proche","Ma famille proche"],["tout","Tout l'arbre"],["seuls","Personnes non reliées"],...(D.role==="admin"?[["verif","À vérifier (doublons, dates)"]]:[]),...Object.entries(noms).filter(e=>e[1]>4).sort((a,b)=>b[1]-a[1]).map(([n,k])=>["n:"+n,`Branche ${n} (${k})`])];
-  page(`<h1>À compléter</h1><label for="fl" class="mute">Quelle branche ?</label><select id="fl" class="inp">${opt.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("")}</select><div id="res" class="liste"></div>`);
+  page(`<h1>À compléter</h1><div class="bloc" style="margin-bottom:14px"><b>Saisie rapide</b><p>Complète les noms et les dates à la chaîne, famille par famille.</p><div class="acts"><button class="btn" data-v="saisie">Commencer</button></div></div><label for="fl" class="mute">Quelle branche ?</label><select id="fl" class="inp">${opt.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("")}</select><div id="res" class="liste"></div>`);
   const s=$("#fl");s.value=filtre;
   const go=()=>{filtre=s.value;let l;
     if(filtre==="verif")l=verifier();
@@ -525,16 +532,16 @@ async function changerCode(b){
   catch(e){b.disabled=false;erreur(e)}
 }
 async function erreur(e){if(e.message==="refus"&&D&&!e.fin){ // droit retiré, ou accès vraiment coupé ?
-  try{await recharger();edite=false;if(!ONG.some(o=>o[0]===vue)||vue==="invitations")vue="arbre";rendre();dire("Tu n'as pas ce droit");return}catch(z){if(z.message!=="refus"){dire("Connexion impossible. Vérifie internet puis réessaie.");return}}}
+  try{await recharger();edite=false;if(!ONG.some(o=>o[0]===(SOUS[vue]||vue))||(SOUS[vue]||vue)==="invitations")vue="arbre";rendre();dire("Tu n'as pas ce droit");return}catch(z){if(z.message!=="refus"){dire("Connexion impossible. Vérifie internet puis réessaie.");return}}}
   if(e.message==="refus"){garde.ecrire("");entree("Ce lien n'est plus valable. Demande un nouveau lien à Rachid.")}else dire({donnees:"Une valeur n'est pas valable, vérifie la fiche",famille:"Tu peux corriger seulement ta famille proche",impossible:"Impossible : la fiche ou la demande a changé entre-temps",parents:"Cette personne a déjà des parents",deja:"Ces deux personnes sont déjà reliées",lien:"Ce lien n'est pas possible entre ces deux personnes",dabord:"Ajoute d'abord un parent",invite:"Cette personne a un accès : retire-le d'abord dans Invitations",jeune:"Les coordonnées sont réservées aux personnes de 18 ans et plus",dejaphoto:"Cette photo est déjà dans l'album",place:"Espace gratuit presque plein : supprime des photos ou passe par l'export",trop:"Trop de demandes en attente : Rachid doit d'abord les valider"}[e.message]||"Connexion impossible. Vérifie internet puis réessaie.")}
 
-const IC={installer:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7m-3-3 3 3 3-3M10.5 18.5h3"/>',retour:'<path d="M10 5 3 12l7 7M3 12h18"/>',arbre:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',cherche:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',completer:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',valider:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',anniv:'<path d="M4 21V13h16v8zM4 17c2 1.5 3 1.5 4 0 1 1.5 3 1.5 4 0 1 1.5 3 1.5 4 0 1 1.5 2 1.5 4 0M12 13V8M12 5V4"/>',parente:'<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a5 5 0 0 0 5 5h4"/>',nouveautes:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',carte:'<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',livre:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17v.01"/>',corbeille:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',langue:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',anecdotes:'<path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/>',invitations:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',imprimer:'<path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/>',moi:'<path d="m3 11 9-8 9 8M6 9v11h12V9"/>',plein:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',menu:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};
+const IC={decouvrir:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',frise:'<path d="M6 3v18M6 7h12M6 12h8M6 17h10"/>',chiffres:'<path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/>',traditions:'<path d="M4 11h16a8 8 0 0 1-5 7.4V20H9v-1.6A8 8 0 0 1 4 11zM8 7c0-1.5 1-1.5 1-3M12 7c0-1.5 1-1.5 1-3M16 7c0-1.5 1-1.5 1-3"/>',installer:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7m-3-3 3 3 3-3M10.5 18.5h3"/>',retour:'<path d="M10 5 3 12l7 7M3 12h18"/>',arbre:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',cherche:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',completer:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',valider:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',anniv:'<path d="M4 21V13h16v8zM4 17c2 1.5 3 1.5 4 0 1 1.5 3 1.5 4 0 1 1.5 3 1.5 4 0 1 1.5 2 1.5 4 0M12 13V8M12 5V4"/>',parente:'<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v4a5 5 0 0 0 5 5h4"/>',nouveautes:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',carte:'<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',livre:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17v.01"/>',corbeille:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',langue:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',anecdotes:'<path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/>',invitations:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',imprimer:'<path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/>',moi:'<path d="m3 11 9-8 9 8M6 9v11h12V9"/>',plein:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',menu:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
-const ONG=[["arbre","Arbre"],["cherche","Chercher"],["completer","À compléter",1],["valider","À valider"],["parente","Parenté",1],["anniv","Anniversaires",1],["anecdotes","Anecdotes",1],["carte","Carte",1],["quiz","Quiz",1],["livre","Livre",1],["nouveautes","Nouveautés",1],["imprimer","Imprimer",1],["invitations","Invitations",1],["corbeille","Corbeille",1],["installer","Installer l'appli",1]];
+const ONG=[["arbre","Arbre"],["cherche","Chercher"],["completer","À compléter",1],["valider","À valider"],["parente","Parenté",1],["anniv","Anniversaires",1],["anecdotes","Anecdotes",1],["decouvrir","Découvrir",1],["livre","Livre",1],["nouveautes","Nouveautés",1],["imprimer","Imprimer",1],["invitations","Invitations",1],["corbeille","Corbeille",1],["installer","Installer l'appli",1]];
 function onglets(){
   document.body.classList.remove("dehors");$("#nav").hidden=$("#haut").hidden=$("#titre").hidden=false;const adm=D.role==="admin",l=ONG.filter(o=>(!["invitations","corbeille"].includes(o[0])||adm)&&(o[0]!=="installer"||!installee()));
-  setTimeout(majRetour);pastille();const b=([v,t,s],k)=>`<button class="${s&&!k?"sec":""}" ${["imprimer","installer"].includes(v)?`data-o="${v}"`:`data-v="${v}"`} ${v===vue?'aria-current="page"':""}>${ic(v)}<span>${v==="valider"&&!adm?"Corrections":t}</span>${v==="valider"&&D.attente?`<span class="n" aria-label="${Number(D.attente)} en attente">${Number(D.attente)}</span>`:""}${v==="nouveautes"&&D.neuf>vuJusqua()?'<span class="pt"></span>':""}</button>`;
-  $("#nav div").innerHTML='<span class="ti">Arbre Mazouz</span>'+l.map(o=>b(o)).join("")+`<button class="pl" data-o="menu" aria-expanded="false" ${l.some(o=>o[2]&&o[0]===vue)?'aria-current="page"':""}>${ic("menu")}<span>Plus</span></button>`;
+  setTimeout(majRetour);pastille();const b=([v,t,s],k)=>`<button class="${s&&!k?"sec":""}" ${["imprimer","installer"].includes(v)?`data-o="${v}"`:`data-v="${v}"`} ${v===(SOUS[vue]||vue)?'aria-current="page"':""}>${ic(v)}<span>${v==="valider"&&!adm?"Corrections":t}</span>${v==="valider"&&D.attente?`<span class="n" aria-label="${Number(D.attente)} en attente">${Number(D.attente)}</span>`:""}${v==="nouveautes"&&D.neuf>vuJusqua()?'<span class="pt"></span>':""}</button>`;
+  $("#nav div").innerHTML='<span class="ti">Arbre Mazouz</span>'+l.map(o=>b(o)).join("")+`<button class="pl" data-o="menu" aria-expanded="false" ${l.some(o=>o[2]&&o[0]===(SOUS[vue]||vue))?'aria-current="page"':""}>${ic("menu")}<span>Plus</span></button>`;
   $("#menu").hidden=true;$("#menu").innerHTML=l.filter(o=>o[2]).map(o=>b(o,true)).join("")+`<button data-o="signaler">${ic("anecdotes")}<span>Un problème, une idée ?</span></button>`+drapeaux();bandeau();
   if(!$("#qh")){
     $("#haut").innerHTML=`<div class="ch"><input id="qh" class="inp" type="search" autocomplete="off" placeholder="Chercher une personne" aria-label="Chercher une personne"><div id="qr" hidden></div></div><button class="sw" id="fc" role="switch" aria-checked="true" title="Montrer ou cacher les maris et femmes"><i></i><span>Conjoints</span></button>${drapeaux()}<button class="btn g" data-o="retour" aria-label="Retour" title="Revenir à la personne vue juste avant">${ic("retour")}<span>Retour</span></button><button class="btn g" data-o="moi" aria-label="Revenir à moi" title="Revenir à moi">${ic("moi")}<span>Moi</span></button>`;
@@ -555,7 +562,7 @@ app.addEventListener("pointermove",e=>{const b=$("#bulle");if(!b||e.pointerType!
 function poignee(){const f=$("#fiche");let y0=null;const met=()=>{if(!f.firstElementChild?.classList.contains("poi")){const d=document.createElement("div");d.className="poi";f.prepend(d)}};new MutationObserver(met).observe(f,{childList:true});new MutationObserver(()=>ajuster(f)).observe(f,{childList:true,subtree:true});f.addEventListener("click",e=>{if(e.target.closest("summary"))f.dataset.main=1});
   f.addEventListener("pointerdown",e=>{if(e.target.classList.contains("poi")){y0=e.clientY;e.target.setPointerCapture(e.pointerId)}});
   f.addEventListener("pointerup",e=>{if(y0===null)return;const d=e.clientY-y0;y0=null;if(d<-25||Math.abs(d)<6&&!f.classList.contains("haute"))f.classList.add("haute");else if(f.classList.contains("haute"))f.classList.remove("haute");else if(d>25){ficheOuverte=edite=false;vFiche()}})}
-function rendre(){onglets();({arbre:vArbre,cherche:vCherche,completer:vCompleter,valider:vValider,invitations:vInvitations,anniv:vAnniv,import:vImport,export:vExport,anecdotes:vAnecdotes,parente:vParente,nouveautes:vNouveautes,corbeille:vCorbeille,carte:vCarte,quiz:vQuiz,livre:vLivre})[vue]();if(vue!=="arbre")app.scrollTop=0}
+function rendre(){onglets();({arbre:vArbre,cherche:vCherche,completer:vCompleter,valider:vValider,invitations:vInvitations,anniv:vAnniv,import:vImport,export:vExport,anecdotes:vAnecdotes,parente:vParente,nouveautes:vNouveautes,corbeille:vCorbeille,carte:vCarte,quiz:vQuiz,livre:vLivre,decouvrir:vDecouvrir,frise:vFrise,chiffres:vChiffres,traditions:vTraditions,saisie:vSaisie})[vue]();if(vue!=="arbre")app.scrollTop=0}
 function aller(v,x){
   noter(v,x||foyer,v==="arbre"&&seuleFratrie&&(!x||!!dessin?.pose.has(x)));edite=false;
   if(v==="arbre"&&x){if(vue!=="arbre"){vue=v;if(!dessin?.pose.has(x))foyer=x;rendre()}choisir(x)}else{vue=v;rendre()}
@@ -573,6 +580,8 @@ document.addEventListener("click",async e=>{
   else if(d.cq){const u=dessin.unions.find(u=>u.f===d.cq),a=u.a.id,c=u.b.id,z=u.haut&&membres.has(c)&&!membres.has(a)?a:c,g=z===a?c:a;caches.add(z);montres.delete(z);if(foyer===z)foyer=g;const v=refaire(g);if(!dessin.pose.has(foyer)){foyer=g;dessiner()}vFiche();if(!v)amener(foyer,true);dire((STATUT[D.unions?.[d.cq]]||"Statut non précisé")+" · Conjoint caché, le signe le fait revenir")}
   else if(d.o==="groupe")inviterGroupe();
   else if(d.o==="reprendre")envoiGroupe();
+  else if(d.o==="demander")demander(foyer);
+  else if(d.o==="accueil")accueil();
   else if(d.o==="signaler"){$("#menu").hidden=true;signaler()}
   else if(d.nm!==undefined){const z=$(d.cible?"#"+d.cible:"#en");if(d.pere!==undefined)$("#en").value=d.pere;z.value=d.nm;z.focus();dire("Nom repris : pense à enregistrer")}
   else if(d.o==="nomenfants")nommerEnfants(b);
@@ -622,7 +631,8 @@ async function ouvrir(c){
     else if(e.message==="refus")erreur(e);else{page('<p>Connexion impossible. Vérifie internet.</p><button class="btn" id="re">Réessayer</button>');$("#re").onclick=()=>ouvrir(c)}}
 }
 const rouvreLivre=()=>{try{if(sessionStorage.getItem("arbre_livre")){sessionStorage.removeItem("arbre_livre");aller("livre")}}catch{}};
-const vueDemandee=()=>{const u=new URL(location.href);if(u.searchParams.get("vue")!=="valider")return;u.searchParams.delete("vue");history.replaceState(history.state,"",u);if(D)aller("valider")};
+const vueDemandee=()=>{const u=new URL(location.href),v=u.searchParams.get("vue"),p=u.searchParams.get("p");if(!v&&!p){if(D.role==="famille"&&LG&&!accueilVu())setTimeout(accueil,400);return}
+  u.searchParams.delete("vue");u.searchParams.delete("p");history.replaceState(history.state,"",u);if(p&&P.has(p))aller("arbre",p);else if(["valider","anniv"].includes(v)||v==="export"&&D.role==="admin")aller(v)};
 const debut=lireCode(location.hash)||garde.lire();debut?ouvrir(debut).then(()=>{if(D){rouvreLivre();vueDemandee()}}):entree();
 </script>
 </body>

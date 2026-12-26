@@ -603,12 +603,107 @@ Copie impossible sur cet appareil|تعذر النسخ على هذا الجهاز
 Certains liens ne sont pas envoyés : terminer quand même ?|بعض الروابط لم تُرسل: هل تريد الإنهاء؟|Sommige links zijn niet verstuurd: toch afronden?
 2e prénom|الاسم الشخصي الثاني|Tweede voornaam
 2e prénom :|الاسم الشخصي الثاني:|Tweede voornaam:
+Découvrir|اكتشف|Ontdekken
+Recettes et traditions|وصفات وتقاليد|Recepten en tradities
+Les plats et coutumes de la famille|أطباق العائلة وعاداتها|Gerechten en gebruiken van de familie
+Frise de la famille|الخط الزمني للعائلة|Tijdlijn van de familie
+Naissances et décès, décennie par décennie|المواليد والوفيات، عقدا بعد عقد|Geboorten en overlijdens per decennium
+La famille en chiffres|العائلة بالأرقام|De familie in cijfers
+Prénoms, générations, villes…|أسماء وأجيال ومدن…|Voornamen, generaties, steden…
+Où la famille est née, où elle vit|أين وُلدت العائلة وأين تعيش|Waar de familie geboren is en woont
+10 questions pour jouer ensemble|10 أسئلة للعب معا|10 vragen om samen te spelen
+Tout l'arbre, pas seulement mes proches et cousins|كل الشجرة، لا الأقارب وأبناء العمومة فقط|De hele stamboom, niet alleen naasten en neven
+Les dates de mariage ne sont pas dans l'arbre.|تواريخ الزواج غير موجودة في الشجرة.|Trouwdatums staan niet in de stamboom.
+Aucune date pour l'instant.|لا توجد تواريخ حتى الآن.|Nog geen datums.
+personnes|أشخاص|personen
+générations|أجيال|generaties
+foyers|أسر|gezinnen
+personnes décédées|متوفون|overleden personen
+avec une date de naissance|لهم تاريخ ميلاد|met een geboortedatum
+avec une photo visible|لهم صورة ظاهرة|met een zichtbare foto
+La plus grande fratrie|أكبر مجموعة إخوة|Het grootste gezin
+Doyen ou doyenne|الأكبر سنا|De oudste
+Parmi les personnes dont la date est connue.|من بين الأشخاص المعروف تاريخ ميلادهم.|Onder de personen met een bekende datum.
+Prénoms féminins les plus donnés|أكثر الأسماء النسائية شيوعا|Populairste vrouwennamen
+Prénoms masculins les plus donnés|أكثر الأسماء الرجالية شيوعا|Populairste mannennamen
+Noms de famille|الأسماء العائلية|Achternamen
+Naissances par décennie|المواليد حسب العقد|Geboorten per decennium
+Recette|وصفة|Recept
+Tradition|تقليد|Traditie
+Rien pour l'instant. Commence par le plat que tout le monde réclame !|لا شيء حتى الآن. ابدأ بالطبق الذي يطلبه الجميع!|Nog niets. Begin met het gerecht waar iedereen om vraagt!
+Transmis par|نقله إلينا|Doorgegeven door
+Enregistrer sa voix|تسجيل صوته(ا)|Zijn of haar stem opnemen
+Supprimé|حُذف|Verwijderd
+Ajouter une recette ou une tradition|إضافة وصفة أو تقليد|Een recept of traditie toevoegen
+C'est…|هذا…|Dit is…
+Une recette|وصفة|Een recept
+Une tradition|تقليد|Een traditie
+Ingrédients, étapes, ou l'histoire de cette coutume|المكونات والمراحل، أو قصة هذه العادة|Ingrediënten, stappen, of het verhaal achter dit gebruik
+Qui l'a transmise ? (facultatif)|من نقلها؟ (اختياري)|Wie gaf het door? (optioneel)
+Photo (facultatif)|صورة (اختياري)|Foto (optioneel)
+Toute la famille invitée verra cette photo : évite d'y montrer des enfants.|سترى كل العائلة المدعوة هذه الصورة: تجنب إظهار الأطفال فيها.|De hele uitgenodigde familie ziet deze foto: laat er liever geen kinderen op zien.
+Photo prête.|الصورة جاهزة.|Foto klaar.
+Nouvelle recette ou tradition :|وصفة جديدة أو تقليد جديد:|Nieuw recept of nieuwe traditie:
+Recette ou tradition supprimée :|وصفة أو تقليد محذوف:|Recept of traditie verwijderd:
+Voir en entier|عرض كامل|Volledig bekijken
+Saisie rapide|إدخال سريع|Snel invullen
+Complète les noms et les dates à la chaîne, famille par famille.|أكمل الأسماء والتواريخ تباعا، عائلة بعد عائلة.|Vul namen en datums achter elkaar aan, gezin per gezin.
+C'était la dernière famille. Merci !|كانت هذه آخر عائلة. شكرا!|Dat was het laatste gezin. Bedankt!
+Rien à compléter pour l'instant.|لا شيء لإكماله حاليا.|Niets aan te vullen op dit moment.
+Naissance : l'année suffit (1977), ou la date entière (20/06/1977). Laisse vide si tu ne sais pas.|الميلاد: السنة تكفي (1977) أو التاريخ الكامل (20/06/1977). اتركه فارغا إن لم تعرف.|Geboorte: het jaar is genoeg (1977), of de volledige datum (20/06/1977). Laat leeg als je het niet weet.
+Nom du père pour tous :|اسم الأب للجميع:|Naam van de vader voor iedereen:
+Enregistrer et suivant|حفظ والتالي|Opslaan en volgende
+Passer|تخطٍّ|Overslaan
+Précédent|السابق|Vorige
+Voir dans l'arbre|عرض في الشجرة|Bekijken in de stamboom
+Date non reconnue : écris 1977 ou 20/06/1977|تاريخ غير مفهوم: اكتب 1977 أو 20/06/1977|Datum niet herkend: schrijf 1977 of 20/06/1977
+Enregistré|تم الحفظ|Opgeslagen
+Demander à la famille|سؤال العائلة|Vraag het de familie
+Que veux-tu demander ?|ماذا تريد أن تسأل؟|Wat wil je vragen?
+Date de naissance|تاريخ الميلاد|Geboortedatum
+Message, que tu peux modifier|الرسالة، ويمكنك تعديلها|Bericht, dat je kunt aanpassen
+La personne peut te répondre sur WhatsApp, ou compléter la fiche elle-même si elle a un accès.|يمكن للشخص أن يرد على واتساب، أو أن يكمل البطاقة بنفسه إن كان له رابط دخول.|De persoon kan antwoorden via WhatsApp, of de kaart zelf aanvullen als die toegang heeft.
+Questions guidées|أسئلة موجَّهة|Begeleide vragen
+Bienvenue|مرحبا|Welkom
+Bonjour|السلام عليكم|Hallo
+Quelques petites questions pour compléter l'arbre. Une minute, et tu peux passer celles que tu veux.|بعض الأسئلة الصغيرة لإكمال الشجرة. دقيقة واحدة، ويمكنك تخطي ما تشاء.|Een paar korte vragen om de stamboom aan te vullen. Eén minuut, en je mag vragen overslaan.
+Tes réponses sont vérifiées avant d'être publiées.|تُراجع إجاباتك قبل نشرها.|Je antwoorden worden gecontroleerd voordat ze verschijnen.
+Plus tard|لاحقا|Later
+Ta date de naissance ?|تاريخ ميلادك؟|Je geboortedatum?
+Année ou date entière (1950 ou 12/05/1950)|السنة أو التاريخ الكامل (1950 أو 12/05/1950)|Jaar of volledige datum (1950 of 12/05/1950)
+Où es-tu né(e) ?|أين وُلدت؟|Waar ben je geboren?
+Ville, pays|المدينة، البلد|Stad, land
+L'année de naissance de ta mère ?|سنة ميلاد والدتك؟|Het geboortejaar van je moeder?
+L'année de naissance de ton père ?|سنة ميلاد والدك؟|Het geboortejaar van je vader?
+L'année de naissance de ton parent ?|سنة ميلاد والدك أو والدتك؟|Het geboortejaar van je ouder?
+Tes enfants|أبناؤك|Je kinderen
+Déjà notés :|المسجَّلون:|Al genoteerd:
+Aucun enfant noté pour l'instant.|لا يوجد أبناء مسجَّلون حتى الآن.|Nog geen kinderen genoteerd.
+S'il en manque un, ajoute-le ici. Sinon, passe à la suite.|إن كان أحدهم ناقصا فأضفه هنا، وإلا فتابع.|Ontbreekt er een, voeg die hier toe. Ga anders verder.
+Avec|مع|Met
+Ajouter cet enfant|إضافة هذا الابن|Dit kind toevoegen
+Envoi…|جارٍ الإرسال…|Versturen…
+L'envoi n'est pas terminé. Tes réponses sont encore là.|لم يكتمل الإرسال. ما زالت إجاباتك محفوظة هنا.|Het versturen is niet klaar. Je antwoorden staan er nog.
+Merci ! Tes réponses sont enregistrées.|شكرا! حُفظت إجاباتك.|Bedankt! Je antwoorden zijn opgeslagen.
+C'est tout, merci !|هذا كل شيء، شكرا!|Dat was alles, bedankt!
+Elles apparaîtront dans l'arbre après validation.|ستظهر في الشجرة بعد المصادقة.|Ze verschijnen in de stamboom na goedkeuring.
+Tu peux aussi ajouter ta photo, écrire un souvenir ou corriger une fiche en la touchant.|يمكنك أيضا إضافة صورتك أو كتابة ذكرى أو تصحيح بطاقة بالضغط عليها.|Je kunt ook je foto toevoegen, een herinnering schrijven of een kaart verbeteren door erop te tikken.
+Ajouter ma photo|إضافة صورتي|Mijn foto toevoegen
+Voir l'arbre|عرض الشجرة|Stamboom bekijken
+Souhaiter par WhatsApp|تهنئة عبر واتساب|Feliciteren via WhatsApp
+Activées sur cet appareil.|مفعّلة على هذا الجهاز.|Aan op dit apparaat.
+Anniversaires, le matin|أعياد الميلاد، صباحا|Verjaardagen, 's ochtends
+Jamais|أبدا|Nooit
+Sois prévenu sur cet appareil : modifications à valider, et anniversaires le matin.|احصل على إشعارات على هذا الجهاز: تعديلات للمصادقة، وأعياد الميلاد صباحا.|Krijg bericht op dit apparaat: goed te keuren wijzigingen, en verjaardagen 's ochtends.
+Sois prévenu sur cet appareil le matin des anniversaires.|احصل على إشعار على هذا الجهاز صباح أعياد الميلاد.|Krijg 's ochtends op dit apparaat bericht bij verjaardagen.
+Recommencer|البدء من جديد|Opnieuw beginnen
 première année|السنة الأولى|eerste jaar`;
 const DICO=new Map();if(LG==="ar"||LG==="nl")for(const l of TEXTES.split("\n")){const e=l.split("|");if(e.length!==3)console.warn("Traduction",l);DICO.set(e[0],e[LG==="ar"?1:2])}
 const AR=LG==="ar",tr2=(a,n)=>AR?a:n;
 const LIENS={"parents":["والدا","ouders van"],"grands-parents":["أجداد","grootouders van"],"oncles et tantes":["أعمام وأخوال","ooms en tantes van"],"frères et sœurs":["إخوة","broers en zussen van"],"demi-frères et sœurs":["إخوة غير أشقاء لـ","halfbroers en -zussen van"],"enfants":["أبناء","kinderen van"],"petits-enfants":["أحفاد","kleinkinderen van"],"neveux et nièces":["أبناء إخوة","neven en nichten van"],"cousins":["أبناء أعمام وأخوال","neven en nichten van"],"fils":["ابن","zoon van"],"fille":["ابنة","dochter van"],"enfant":["ابن أو ابنة","kind van"],"Père":["أب","Vader van"],"Mère":["أم","Moeder van"],"Conjoint(e)":["زوج(ة)","Partner van"],"Enfant":["ابن أو ابنة","Kind van"],"Frère ou sœur":["أخ أو أخت","Broer of zus van"],"Photos":["صور","Foto's van"],"Nouvelle photo":["صورة جديدة لـ","Nieuwe foto van"],"Ajouter à la famille":["إضافة إلى عائلة","Toevoegen aan de familie van"],"Descendants":["ذرية","Nakomelingen van"],"Liens":["روابط","Verbanden van"]};
 const et=s=>s.replace(/ et /g,tr2(" و"," en "));
 const MOTIFS=[
+  [/^Famille (\d+) sur (\d+)$/,(_,a,b)=>tr2("العائلة "+a+" من "+b,"Gezin "+a+" van "+b)],
   [/^Lien avec toi : (.+)$/,(_,a)=>tr2("صلته بك: ","Verwantschap met jou: ")+T(a)],
   [/^(née|né|naissance) (le |en )?(.+)$/,(_,g,l,d)=>AR?(g==="née"?"وُلدت ":g==="né"?"وُلد ":"الميلاد ")+(g==="naissance"?"":l==="le "?"يوم ":"سنة ").replace("سنة ",/^\d{4}$/.test(d)?"سنة ":"في ")+d:"geboren "+(l==="le "?"op ":l?"in ":"")+d],
   [/^(.+?) (?:de |d')(.+)$/,(m,a,b)=>LIENS[a]?LIENS[a][AR?0:1]+" "+et(b):null],
@@ -635,6 +730,7 @@ const MOTIFS=[
   [/^Confirmer pour (\d+) enfants :$/,(_,n)=>tr2("تأكيد لعدد الأبناء "+n+":","Bevestigen voor "+n+" kinderen:")],
   [/^Inviter (.+)$/,(_,a)=>tr2("دعوة ","")+a+tr2(""," uitnodigen")],[/^(\d+) à valider$/,(_,n)=>tr2(n+" للمصادقة",n+" goed te keuren")],[/^(\d+) publiées, (\d+) à vérifier une par une$/,(_,a,b)=>tr2("نُشر "+a+"، و"+b+" للمراجعة واحدا واحدا",a+" gepubliceerd, "+b+" één voor één na te kijken")],
   [/^Créer (\d+) liens$/,(_,n)=>tr2("إنشاء "+n+" روابط",n+" links maken")],
+  [/^(\d+) naissances?$/,(_,n)=>tr2(n+" ولادات",n+" geboorten")],[/^(\d+) décès$/,(_,n)=>tr2(n+" وفيات",n+" overlijdens")],[/^(\d+) enfants$/,(_,n)=>tr2(n+" أبناء",n+" kinderen")],
   [/^p\. (\d+)$/,(_,n)=>tr2("ص "+n,"p. "+n)],[/^Génération (\d+)$/,(_,n)=>tr2("الجيل "+n,"Generatie "+n)],[/^(\d+) foyers$/,(_,n)=>tr2(n+" أسرة",n+" gezinnen")],[/^(\d+) personnes$/,(_,n)=>tr2(n+" شخصا",n+" personen")],[/^Livre prêt : (\d+) pages$/,(_,n)=>tr2("الكتاب جاهز: "+n+" صفحة","Boek klaar: "+n+" pagina's")],[/^Mise en pages (.+)$/,(_,n)=>tr2("ترتيب الصفحات ","Opmaak ")+n],[/^(Photos des albums|Photos|Anecdotes) (\d.*)$/,(_,a,n)=>T(a)+" "+n],[/^(\d+) sur 2000$/,(_,n)=>tr2(n+" من 2000",n+" van 2000")],[/^Optimisée : (.+)$/,(_,a)=>tr2("بعد التحسين: ","Geoptimaliseerd: ")+a],[/^(Naissance|Décès) \(noté « (.+) »\)$/,(_,a,b)=>T(a)+" («"+b+"»)"],[/^fusionnée avec (.+)$/,(_,a)=>tr2("مدمجة مع ","samengevoegd met ")+a],[/^Dernière visite le (.+)$/,(_,a)=>tr2("آخر زيارة ","Laatste bezoek ")+a],
   [/^(Prénom|Prénom en arabe|Métier|Ville actuelle|Nom|Sexe|Naissance|Lieu de naissance|Décédé\(e\)|Décès|Lieu du décès) :$/,(_,a)=>T(a)+":"],[/^Nouvelle personne :$/,()=>tr2("شخص جديد:","Nieuwe persoon:")],
   [/^Voir les parents (?:de |d')(.+)$/,(_,a)=>tr2("عرض والدي ","Toon ouders van ")+a],[/^Ouvrir : (\d+) enfants?$/,(_,n)=>tr2("فتح: "+n+" أبناء","Openen: "+n+" kinderen")],[/^Afficher (.+), masqué\(e\)$/,(_,a)=>tr2("عرض ","Toon ")+a],[/^(\d+) en attente$/,(_,n)=>tr2(n+" في الانتظار",n+" in afwachting")],

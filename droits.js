@@ -59,17 +59,19 @@ const pushOk=()=>"serviceWorker"in navigator&&"PushManager"in window&&"Notificat
 const pastille=()=>{if(D?.role==="admin"&&navigator.setAppBadge&&installee())(D.attente?navigator.setAppBadge(D.attente):navigator.clearAppBadge()).catch(()=>{})};
 const abonne=async()=>{const r=await navigator.serviceWorker.getRegistration();return r?r.pushManager.getSubscription():null};
 const cleB64=k=>btoa(String.fromCharCode(...new Uint8Array(k))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-const envSub=s=>rpc("arbre_push",{p_action:"ajouter",p_sub:{endpoint:s.endpoint,p256dh:cleB64(s.getKey("p256dh")),auth:cleB64(s.getKey("auth")),langue:LG||"fr"}});
+const envSub=(s,an)=>rpc("arbre_push",{p_action:"ajouter",p_sub:{endpoint:s.endpoint,p256dh:cleB64(s.getKey("p256dh")),auth:cleB64(s.getKey("auth")),langue:LG||"fr",...(an?{anniv:an}:{})}});
 async function blocNotif(){
   const z=$("#nt");if(!z)return;const t=(h,a="")=>{z.innerHTML=`<b>🔔 Notifications</b><p>${h}</p>${a?`<div class="acts">${a}</div>`:""}`};
   if(!pushOk()){t(iOS&&!installee()?"Sur iPhone, installe d'abord l'appli, puis ouvre-la avec son icône pour activer les notifications.":"Ce navigateur ne permet pas les notifications.",iOS&&!installee()?`<button class="btn g" data-o="installer">Installer l'appli</button>`:"");return}
   if(Notification.permission==="denied"){t("Les notifications sont bloquées pour ce site : autorise-les dans les réglages du navigateur.");return}
   let s=null;try{s=await abonne()}catch{}if(!$("#nt"))return;
-  if(s&&Notification.permission==="granted"){envSub(s).catch(()=>{});
-    t("Activées sur cet appareil : tu es prévenu quand il y a des modifications à valider.",'<button class="btn g" id="nte">Envoyer un essai</button><button class="btn g" id="ntr">Désactiver</button>');
+  const adm=D.role==="admin";
+  if(s&&Notification.permission==="granted"){let an="";try{an=(await envSub(s)).anniv||""}catch{}if(!$("#nt"))return;
+    t(adm?"Activées sur cet appareil : tu es prévenu quand il y a des modifications à valider.":"Activées sur cet appareil.",'<button class="btn g" id="nte">Envoyer un essai</button><button class="btn g" id="ntr">Désactiver</button>');
+    if(an){$("#nt p").insertAdjacentHTML("afterend",'<label for="nan">Anniversaires, le matin</label><select class="inp" id="nan"><option value="proches">Ma famille proche</option><option value="tous">Tout l\'arbre</option><option value="non">Jamais</option></select>');$("#nan").value=an;$("#nan").onchange=async e=>{try{await envSub(s,e.target.value);dire("Enregistré")}catch(x){erreur(x)}}}
     $("#nte").onclick=async e=>{e.target.disabled=true;try{await envSub(s);await rpc("arbre_push",{p_action:"essai",p_sub:{endpoint:s.endpoint}});dire("Essai envoyé : la notification arrive dans quelques secondes")}catch(x){erreur(x)}setTimeout(()=>e.target.disabled=false,4000)};
     $("#ntr").onclick=async e=>{e.target.disabled=true;try{await rpc("arbre_push",{p_action:"retirer",p_sub:{endpoint:s.endpoint}});await s.unsubscribe()}catch(x){erreur(x)}blocNotif()};return}
-  t("Sois prévenu sur cet appareil quand il y a des modifications à valider.",'<button class="btn" id="nta">Activer les notifications</button>');
+  t(!D.lot12?"Sois prévenu sur cet appareil quand il y a des modifications à valider.":adm?"Sois prévenu sur cet appareil : modifications à valider, et anniversaires le matin.":"Sois prévenu sur cet appareil le matin des anniversaires.",'<button class="btn" id="nta">Activer les notifications</button>');
   $("#nta").onclick=async e=>{e.target.disabled=true;
     try{const p=await Notification.requestPermission();if(p!=="granted"){blocNotif();return}
       let c=null;for(let i=0;i<6&&!c;i++){c=(await rpc("arbre_push",{p_action:"cle"})).cle;if(!c)await new Promise(o=>setTimeout(o,2500))}
@@ -79,4 +81,4 @@ async function blocNotif(){
       await envSub(await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k}));dire("Notifications activées");blocNotif()}
     catch(x){if($("#nta"))$("#nta").disabled=false;["refus","reseau","donnees"].includes(x.message)?erreur(x):dire("Activation impossible sur cet appareil")}};
 }
-if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message",async e=>{if(e.data==="valider"&&D){try{await recharger()}catch{}aller("valider")}});
+if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message",async e=>{const v=e.data;if(D&&(["valider","anniv"].includes(v)||v==="export"&&D.role==="admin")){try{await recharger()}catch{}aller(v)}});
