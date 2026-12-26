@@ -11,7 +11,7 @@ function lireGed(t){ // personne -> photo principale {titre, taille, cadre}
     else if(n1==="OBJE"&&ph){if(n==="2"){cad=null;if(k==="_PRIM")ph.prim=v==="Y";if(k==="_CROP")cad=ph.cadre={}}else if(cad)cad[k]=+v}
   }
   const R=new Map();
-  for(const[x,l]of Object.entries(I)){const p=l.find(e=>e.prim)||l[0],o=p&&O[p.o];if(o)R.set(x,{o:p.o,titre:o.TITL||"",taille:+o._SIZE||0,l:+o._WDTH||0,h:+o._HGHT||0,cadre:p.cadre})}
+  for(const[x,l]of Object.entries(I)){const p=l.find(e=>e.prim)||l[0],o=p&&O[p.o];if(o)R.set(x,{o:p.o,autres:l.filter(e=>e!==p&&O[e.o]).map(e=>e.o),titre:o.TITL||"",taille:+o._SIZE||0,l:+o._WDTH||0,h:+o._HGHT||0,cadre:p.cadre})}
   R.toutes=Object.entries(O).map(([id,o])=>({id,titre:o.TITL||"",taille:+o._SIZE||0,l:+o._WDTH||0,h:+o._HGHT||0}));
   return R;
 }
@@ -36,7 +36,7 @@ async function associer(R,fichiers,dim=dimensions){
   }
   const ok=[],non=[];
   for(const[x,r]of R){let f=M.get(r.o);if(!f){const t=fichiers.filter(q=>q.size===r.taille);if(t.length===1)f=t[0]}f?ok.push({x,f,r}):non.push(x)}
-  return{ok,non};
+  return{ok,non,M};
 }
 async function vignette(f,r){
   const u=URL.createObjectURL(f);
@@ -52,31 +52,34 @@ async function vignette(f,r){
 function vImport(){
   if(D.role!=="admin"){aller("arbre");return}
   let ged=null,fic=null,plan=null,stop=false;
-  page(`<h1>Importer les photos Ancestry</h1><p>À faire sur l'ordinateur où se trouvent les photos. Les originaux ne bougent pas : seules de petites copies sont envoyées.</p>
+  page(`<h1>Importer les photos Ancestry</h1><p>Tu peux relancer l'import sans créer de doublon. À faire sur l'ordinateur où se trouvent les photos. Les originaux ne bougent pas : seules de petites copies sont envoyées.</p>
   <div class="bloc"><b>1. Le fichier Ancestry</b><p class="mute">Famille Mazouz.ged (dézippé) ou le .zip d'Ancestry</p><input class="inp" type="file" id="ig" accept=".ged,.zip"></div>
   <div class="bloc" style="margin-top:8px"><b>2. Le dossier des photos</b><p class="mute">Choisis Famille Mazouz_media. Le navigateur demande une confirmation : accepte.</p><input class="inp" type="file" id="id" webkitdirectory multiple></div>
   <p id="ie" role="status"></p><div class="acts"><button class="btn" id="ib" disabled>Importer</button><button class="btn g" id="ia" hidden>Arrêter</button></div><div id="ia2" class="liste" style="margin-top:12px"></div>`);
   const etat=t=>$("#ie")&&($("#ie").textContent=t);
   const prep=async()=>{if(!ged||!fic)return;etat("Association des photos aux personnes…");const g0=ged,f0=fic;
-    const{ok,non}=await associer(ged,fic);if(vue!=="import"||g0!==ged||f0!==fic)return;const conn=ok.filter(e=>P.has(e.x));plan=conn.filter(e=>!P.get(e.x).f);
-    const abs=non.filter(x=>P.has(x));
-    etat(`${plan.length} photos prêtes${conn.length-plan.length?`, ${conn.length-plan.length} fiches ont déjà une photo (gardée)`:""}${abs.length?`, ${abs.length} non trouvées`:""}.`);
-    $("#ib").disabled=!plan.length;$("#ib").textContent=`Importer ${plan.length} photos`;
+    const{ok,non,M}=await associer(ged,fic);if(vue!=="import"||g0!==ged||f0!==fic)return;
+    const conn=ok.filter(e=>P.has(e.x)),nv=conn.filter(e=>!P.get(e.x).f),hd=conn.filter(e=>P.get(e.x).f&&!P.get(e.x).fg),au=[];
+    for(const[x,r]of ged)if(P.has(x))for(const o of new Set(r.autres)){const f=M.get(o);if(f)au.push({x,f,r:{o},fond:true})}
+    plan=[...nv,...hd.map(e=>({...e,hd:true})),...au];
+    const abs=non.filter(x=>P.has(x)&&!P.get(x).f);
+    etat(`${nv.length} nouvelles photos principales, ${hd.length} à passer en haute définition, ${au.length} photos secondaires pour les albums${abs.length?`, ${abs.length} personnes sans photo trouvée`:""}.`);
+    $("#ib").disabled=!plan.length;$("#ib").textContent=`Envoyer ${plan.length} photos`;
     $("#ia2").innerHTML=abs.length?`<h2>Non trouvées, à ajouter à la main</h2>`+abs.map(x=>carte(x)).join(""):""};
   $("#ig").onchange=async e=>{const f=e.target.files[0];if(!f)return;ged=null;$("#ib").disabled=true;
     try{const t=await texteGed(f);ged=lireGed(t);if(!ged.size)throw 0;etat(`Fichier lu : ${ged.size} personnes avec photo.`)}catch{etat("Fichier non reconnu : choisis Famille Mazouz.ged ou le .zip d'Ancestry.");return}prep()};
   $("#id").onchange=async e=>{fic=[...e.target.files].filter(f=>/\.(jpe?g|png)$/i.test(f.name));if(!fic.length){etat("Aucune photo dans ce dossier.");fic=null;return}etat(`${fic.length} photos dans le dossier.`);await prep()};
   $("#ia").onclick=()=>{stop=true};
   $("#ib").onclick=async()=>{
-    $("#ib").disabled=$("#ig").disabled=$("#id").disabled=true;$("#ia").hidden=false;stop=false;let n=0;const rate=[];let arret="";
+    $("#ib").disabled=$("#ig").disabled=$("#id").disabled=true;$("#ia").hidden=false;stop=false;let n=0;const rate=[];let arret="",deja=0;
     for(const e of plan){if(stop||vue!=="import")break;etat(`${n} sur ${plan.length}… Garde cette page ouverte.`);
-      let d;try{d=await vignette(e.f,e.r)}catch{rate.push(e.x);n++;continue}
-      let fait=false;for(let k=0;k<3&&!fait;k++)try{await rpc("arbre_action",{p_type:"photo",p_personne:e.x,p_champs:{image:d}});fait=true}catch(z){if(z.message==="refus"){erreur(z);return}if(z.message!=="reseau")break;await new Promise(r=>setTimeout(r,1500))}
+      let d,g,t;try{d=await vignette(e.f,e.r);g=optimiser(source(await ouvrirImage(e.f),0)).d;t=await lireDebut(e.f)}catch{rate.push(e.x);n++;continue}
+      let fait=false;for(let k=0;k<3&&!fait;k++)try{if(e.hd){if(!await rpc("arbre_hd",{p_personne:e.x,p_vignette:d,p_grande:g,p_source:e.r.o}))deja++}else await rpc("arbre_action",{p_type:"photo",p_personne:e.x,p_champs:{vignette:d,grande:g,date:t||null,source:e.r.o,fond:!!e.fond}});fait=true}catch(z){if(z.message==="refus"){erreur(z);return}if(z.message==="dejaphoto"){deja++;fait=true;break}if(z.message==="place"){arret=" Espace gratuit presque plein : import arrêté.";stop=true;break}if(z.message!=="reseau")break;await new Promise(r=>setTimeout(r,1500))}
       if(!fait){rate.push(e.x);if(rate.length>5&&rate.length>n/2){arret=" Trop d'erreurs : vérifie internet puis recommence, les photos déjà envoyées sont gardées.";break}}n++}
     try{await recharger();dessin=null}catch{}
     if(vue!=="import")return;
     $("#ia").hidden=true;$("#ig").disabled=$("#id").disabled=false;await prep();if(vue!=="import")return;
-    etat(`Terminé : ${n-rate.length} photos importées.${rate.length?" "+rate.length+" en erreur.":""}${arret}`);
+    etat(`Terminé : ${Math.max(0,n-rate.length-deja)} photos envoyées${deja?`, ${deja} laissées telles quelles (déjà là ou choisies par toi)`:""}.${rate.length?" "+rate.length+" en erreur.":""}${arret}`);
   };
 }
 async function texteGed(f){

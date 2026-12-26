@@ -13,28 +13,12 @@ async function chargerPhotos(){
   catch{ok=false}
   phEnCours=false;if(ok)chargerPhotos();
 }
-function vPhoto(f){
-  const x=foyer,T=280;let im=null,k=1,k0=1,ox=0,oy=0,pt=null;
-  f.innerHTML=`<h1>Photo de ${esc(prenom(P.get(x)))}</h1><label for="pf" class="mute">Prends une photo ou choisis-en une</label><input class="inp" type="file" id="pf" accept="image/*">
-  <div id="cad" hidden><canvas id="cv" width="${T}" height="${T}" aria-label="Cadrage : fais glisser la photo"></canvas><label for="zo" class="mute">Fais glisser pour cadrer. Zoom :</label><input type="range" id="zo" min="1" max="5" step="0.01" value="1" style="width:100%"></div>
-  <div class="acts"><button class="btn" id="po" disabled>Enregistrer</button>${P.get(x).f?'<button class="btn g" data-act="photo">Supprimer la photo</button>':""}<button class="btn g" data-o="abandon">Annuler</button></div>
-  <p class="mute">Moins de 18 ans, ou date de naissance inconnue : photo visible seulement par l'administrateur et la famille proche.</p>`;
-  const cv=$("#cv"),dess=()=>{const w=im.naturalWidth*k,h=im.naturalHeight*k;ox=Math.min(0,Math.max(T-w,ox));oy=Math.min(0,Math.max(T-h,oy));const c=cv.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,T,T);c.drawImage(im,ox,oy,w,h)};
-  $("#pf").onchange=e=>{const g=e.target.files[0];if(!g)return;const u=URL.createObjectURL(g),i=new Image();
-    i.onload=()=>{im=i;k=k0=Math.max(T/i.naturalWidth,T/i.naturalHeight);ox=(T-i.naturalWidth*k)/2;oy=(T-i.naturalHeight*k)/2;$("#zo").value=1;$("#cad").hidden=false;$("#po").disabled=false;dess();URL.revokeObjectURL(u)};
-    i.onerror=()=>{URL.revokeObjectURL(u);dire("Image illisible : essaie en JPG ou PNG")};i.src=u};
-  $("#zo").oninput=e=>{const n=k0*e.target.value;ox=T/2-(T/2-ox)*n/k;oy=T/2-(T/2-oy)*n/k;k=n;dess()};
-  cv.onpointerdown=e=>{pt=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
-  cv.onpointermove=e=>{if(!pt||!im)return;const r=T/cv.getBoundingClientRect().width;ox+=(e.clientX-pt[0])*r;oy+=(e.clientY-pt[1])*r;pt=[e.clientX,e.clientY];dess()};
-  cv.onpointerup=cv.onpointercancel=()=>pt=null;
-  $("#po").onclick=e=>{let q=.82,d;do{d=cv.toDataURL("image/jpeg",q);q-=.12}while(d.length>88000&&q>.2);agir(e.target,"photo",x,{image:d},"Photo enregistrée")};
-}
 
 /* ---- Envoyer une action ---- */
 async function agir(b,type,x,champs,fait,suite){
   b.disabled=true;
   try{const r=await rpc("arbre_action",{p_type:type,p_personne:x,p_champs:champs});await recharger();
-    edite=false;if(r==="publie"&&suite&&P.has(suite))foyer=suite;majArbre();dire(r==="publie"?fait:"Envoyé à Rachid pour validation")}
+    edite=false;if(r==="publie"&&suite&&P.has(suite))foyer=suite;majArbre();dire(r==="publie"?fait:"Envoyé pour validation")}
   catch(e){b.disabled=false;erreur(e)}
 }
 function majArbre(){
@@ -99,7 +83,6 @@ function agirLien(b){
   if(!d.ok){d.ok=1;(b.querySelector("small")||b).textContent="Confirmer ?";return}
   if(d.act==="retrait")agir(b,"retrait",d.per,{famille:d.fam,role:d.role},"Lien retiré");
   else if(d.act==="fusion")agir(b,"fusion",foyer,{autre:d.autre},"Doublon fusionné");
-  else if(d.act==="photo")agir(b,"photo",foyer,{image:null},"Photo supprimée");
   else if(d.act==="suppression")agir(b,"suppression",foyer,{},"Fiche supprimée",[...parents(foyer),...conjointsDe(foyer).map(e=>e[1]),...enfantsDe(foyer),D.moi][0]);
 }
 
@@ -111,7 +94,13 @@ function texteDemande(i){
   if(i.type==="retrait")return`<p>${qui} : lien retiré</p>`;
   if(i.type==="suppression")return`<p>Fiche supprimée</p>`;
   if(i.type==="fusion")return`<p>Doublon <b>${esc(i.autre_nom)}</b> fusionné dans cette fiche</p>`;
-  if(i.type==="photo")return/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.image||"")?`<p>Nouvelle photo :</p><img src="${esc(c.image)}" alt="Photo proposée" width="120" height="120" style="border-radius:10px">`:`<p>Photo ${i.statut==="attente"?"à supprimer":"modifiée"}</p>`;
+  const ph=imgOk(i.vignette)?`<img src="${esc(i.vignette)}" alt="Photo concernée" width="120" height="120" style="border-radius:10px">`:"",lg=[date(i.date_photo),i.legende].filter(Boolean).join(", ");
+  if(i.type==="photo")return`<p>Nouvelle photo${lg?" : "+esc(lg):""}</p>${ph}${i.statut==="attente"&&c.photo?`<div class="acts"><button class="btn g" data-gd="${Number(c.photo)}">Voir en grand</button></div>`:""}`;
+  if(i.type==="photo_suppr")return`<p>Photo supprimée</p>${ph}`;
+  if(i.type==="photo_maj")return`<p>${"principale"in c?(c.principale?"Photo épinglée":"Photo désépinglée"):`Date et légende : <b>${esc([date(c.date),c.legende].filter(Boolean).join(", ")||"vides")}</b>`}</p>${ph}`;
+  if(i.type==="anecdote")return`<p>Nouvelle anecdote :</p><p class="tx">${esc(i.texte)}</p>`;
+  if(i.type==="anecdote_suppr")return`<p>Anecdote supprimée :</p><p class="tx">${esc(i.texte)}</p>`;
+  if(i.type==="anecdote_maj")return`<p>Anecdote modifiée. Avant :</p><p class="tx mute">${esc(i.texte)}</p><p>Après :</p><p class="tx">${esc(c.texte)}</p>`;
   return"";
 }
 
@@ -135,16 +124,17 @@ function imprimer(){
 }
 
 /* ---- Sauvegarde au format GEDCOM (relisible par Ancestry, Geneanet...) ---- */
-function gedcom(){
+function gedcom(ex={}){
   const MG=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],n=s=>String(s||"").replace(/[\r\n]+/g," ").replace(/@/g,"@@");
   const dt=(i,b)=>{if(!i)return b?`2 DATE (${n(b)})`:"";const[a,m,j]=i.split("-");return"2 DATE "+[j&&+j,m&&MG[m-1],a].filter(Boolean).join(" ")};
   const l=["0 HEAD","1 SOUR ArbreMazouz","1 GEDC","2 VERS 5.5.1","2 FORM LINEAGE-LINKED","1 CHAR UTF-8","1 SUBM @S1@","0 @S1@ SUBM","1 NAME Arbre Mazouz"],ii=new Map([...P.keys()].map((x,i)=>[x,"@I"+(i+1)+"@"])),ff=new Map([...FA.keys()].map((x,i)=>[x,"@F"+(i+1)+"@"]));
   for(const p of P.values()){l.push(`0 ${ii.get(p.id)} INDI`,`1 NAME ${n(p.p)} /${n(p.n).replace(/\//g," ")}/`);if(p.s)l.push("1 SEX "+p.s);
     if(p.b||p.bb||p.bl)l.push("1 BIRT",dt(p.b,p.bb),p.bl?"2 PLAC "+n(p.bl):"");
     if(p.m){const d=dt(p.d,p.db);l.push(d||p.dl?"1 DEAT":"1 DEAT Y",d,p.dl?"2 PLAC "+n(p.dl):"")}
+    for(const t of ex.notes?.get(p.id)||[]){t.split(/\r?\n/).forEach((g,i)=>{const m=n(g).match(/.{1,200}/gsu)||[""];l.push((i?"2 CONT ":"1 NOTE ")+m[0]);m.slice(1).forEach(r=>l.push("2 CONC "+r))})}
+    for(const i of[...(ex.photos?.get(p.id)||[])].sort((a,b)=>b.prim-a.prim))l.push("1 OBJE","2 FILE "+i.nom.replace(/\//g,"\\"),"3 FORM "+i.nom.slice(-3),"2 TITL "+n([nom(p),date(i.date),i.legende].filter(Boolean).join(", ")),i.prim?"2 _PRIM Y":"");
     famsE(p.id).forEach(f=>l.push("1 FAMC "+ff.get(f)));famsP(p.id).forEach(f=>l.push("1 FAMS "+ff.get(f)))}
   for(const[f,v]of FA){l.push(`0 ${ff.get(f)} FAM`);const h=v.P.find(x=>P.get(x).s==="M")||v.P.find(x=>P.get(x).s!=="F");v.P.forEach(x=>l.push((x===h?"1 HUSB ":"1 WIFE ")+ii.get(x)));v.E.forEach(x=>l.push("1 CHIL "+ii.get(x)));
     if(D.unions?.[f]==="maries"||D.unions?.[f]==="divorces")l.push("1 MARR Y");if(D.unions?.[f]==="divorces")l.push("1 DIV Y")}
   return l.filter(Boolean).concat("0 TRLR").join("\r\n")+"\r\n";
 }
-function sauver(){const a=document.createElement("a"),u=URL.createObjectURL(new Blob(["\ufeff"+gedcom()],{type:"text/plain;charset=utf-8"}));a.href=u;a.download="arbre-mazouz-"+new Date().toLocaleDateString("sv")+".ged";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
