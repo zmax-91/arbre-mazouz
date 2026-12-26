@@ -1,11 +1,7 @@
 // Lot 12 : saisie rapide par famille, demande à la famille, questions guidées pour les invités
 /* ---- Saisie rapide ---- */
 const versTexte=i=>{if(!i)return"";const[a,m,j]=i.split("-");return[j,m,a].filter(Boolean).join("/")};
-function versIso(t){ // « 1977 », « 6/1977 », « 20/06/1977 »
-  t=t.trim();if(!t)return"";const m=/^(?:(?:(\d{1,2})[\/.\- ])?(\d{1,2})[\/.\- ])?((?:1[5-9]|20)\d\d)$/.exec(t);if(!m)return null;
-  const j=m[1]&&+m[1],mo=m[2]&&+m[2],a=+m[3];if(a>new Date().getFullYear()||mo&&(mo<1||mo>12)||j&&(j<1||j>new Date(a,mo,0).getDate()))return null;
-  return[m[3],mo&&String(mo).padStart(2,"0"),j&&String(j).padStart(2,"0")].filter(Boolean).join("-");
-}
+const versIso=t=>{try{return lisDate(t)}catch{return null}}; // null si la date n'est pas reconnue
 let sFam=null,sN=0;
 const incomplet=p=>!p.k&&(!p.p||!p.n||!p.b&&!p.bb);
 function famillesASaisir(){
@@ -23,7 +19,7 @@ function vSaisie(){
   <div class="acts">${pere&&f.E.some(x=>M.includes(x)&&!P.get(x).n)?`<button type="button" class="btn g" id="sp"><span>Nom du père pour tous :</span> <span class="tx">${esc(pere.n)}</span></button>`:""}</div>
   <div class="acts"><button class="btn">Enregistrer et suivant</button><button type="button" class="btn g" id="ss">Passer</button>${sN?'<button type="button" class="btn g" id="sr">Précédent</button>':""}<button type="button" class="btn g" id="sv2">Voir dans l'arbre</button></div></form>`);
   const Q=$("#sf");Q.querySelector('[data-vide]:not([data-k=p2])')?.focus({preventScroll:true});
-  Q.addEventListener("focusout",e=>{const z=e.target,k=z.dataset?.k;if(k==="p"||k==="p2")z.value=cp1(z.value);if(k==="n")z.value=cpN(z.value);if(k==="b")z.setAttribute("aria-invalid",versIso(z.value)===null)});
+  Q.addEventListener("focusout",e=>{const z=e.target,k=z.dataset?.k;if(k==="p"||k==="p2")z.value=cp1(z.value);if(k==="n")z.value=cpN(z.value);if(k==="b"){const i=versIso(z.value);z.setAttribute("aria-invalid",i===null);if(i)z.value=versTexte(i)}});
   if($("#sp"))$("#sp").onclick=()=>f.E.forEach(x=>{const z=Q.querySelector(`[data-k=n][data-x="${CSS.escape(x)}"]`);if(z&&!z.value)z.value=pere.n});
   $("#ss").onclick=()=>{sN++;vSaisie()};if($("#sr"))$("#sr").onclick=()=>{sN--;vSaisie()};$("#sv2").onclick=()=>aller("arbre",M[0]);
   Q.onsubmit=async e=>{e.preventDefault();const env=[];
@@ -61,10 +57,10 @@ function accueil(){
   const d=boite(),env=new Map(),aj=[],E=[],met=(x,k,v)=>{if(v)env.set(x,{...env.get(x),[k]:v})};let n=-1;
   const an4=(x,t)=>E.push({h:`<h2>${t}</h2><p class="tx"><b>${esc(nom(P.get(x)))}</b></p><label for="ga">Année ou date entière (1950 ou 12/05/1950)</label><input class="inp" id="ga" maxlength="10" autocomplete="off">`,f:()=>{const b=versIso($("#ga").value);if(b===null)throw"Date non reconnue : écris 1977 ou 20/06/1977";met(x,"naissance",b)}});
   if(!moi.b)an4(moi.id,"Ta date de naissance ?");
-  if(!moi.bl)E.push({h:'<h2>Où es-tu né(e) ?</h2><label for="gl">Ville, pays</label><input class="inp" id="gl" maxlength="120" autocomplete="off">',f:()=>met(moi.id,"naissance_lieu",$("#gl").value.trim())});
+  if(!moi.bl)E.push({h:'<h2>Où es-tu né(e) ?</h2><label for="gl">Ville</label><input class="inp" id="gl" maxlength="120" autocomplete="off">'+(D.lot14?'<label for="gy">Pays (facultatif)</label><input class="inp" id="gy" maxlength="120" autocomplete="off">':""),f:()=>{met(moi.id,"naissance_lieu",$("#gl").value.trim());if($("#gy"))met(moi.id,"naissance_pays",pays($("#gy").value.trim()))}});
   for(const y of parents(moi.id)){const p=P.get(y);if(!p.k&&!p.b&&!p.bb&&peutModifier(y))an4(y,p.s==="F"?"L'année de naissance de ta mère ?":p.s==="M"?"L'année de naissance de ton père ?":"L'année de naissance de ton parent ?")}
   if(peutModifier(moi.id)){const fs=famsP(moi.id),fn=()=>{const v=$("#gp").value.trim();if(!v)return;const b=versIso($("#gb").value);if(b===null)throw"Date non reconnue : écris 1977 ou 20/06/1977";aj.push({rel:"enfant",famille:$("#gf")?.value||fs[0]||null,fiche:{prenom:cp1(v),...(moi.n&&moi.s==="M"?{nom:moi.n}:{}),...($("#gs").value?{sexe:$("#gs").value}:{}),...(b?{naissance:b}:{})}})};
-    E.push({h:()=>{const l=[...enfantsDe(moi.id).map(y=>prenom(P.get(y))),...aj.map(a=>a.fiche.prenom)];return`<h2>Tes enfants</h2><p>${l.length?`<span>Déjà notés :</span> <b class="tx">${esc(l.join(", "))}</b>`:"Aucun enfant noté pour l'instant."}</p><p class="mute">S'il en manque un, ajoute-le ici. Sinon, passe à la suite.</p><label for="gp">Prénom</label><input class="inp" id="gp" maxlength="120" autocomplete="off"><label for="gs">Sexe</label><select class="inp" id="gs"><option value="">Non précisé</option><option value="F">Femme</option><option value="M">Homme</option></select><label for="gb">Naissance</label><input class="inp" id="gb" maxlength="10" placeholder="2010" autocomplete="off">${fs.length>1?`<label for="gf">Avec</label><select class="inp" id="gf">${fs.map(f=>`<option value="${esc(f)}">${esc(FA.get(f).P.filter(y=>y!==moi.id).map(y=>nom(P.get(y))).join(", ")||"?")}</option>`).join("")}</select>`:""}<div class="acts"><button class="btn g" id="gx">Ajouter cet enfant</button></div>`},f:fn,
+    E.push({h:()=>{const l=[...enfantsDe(moi.id).map(y=>prenom(P.get(y))),...aj.map(a=>a.fiche.prenom)];return`<h2>Tes enfants</h2><p>${l.length?`<span>Déjà notés :</span> <b class="tx">${esc(l.join(", "))}</b>`:"Aucun enfant noté pour l'instant."}</p><p class="mute">S'il en manque un, ajoute-le ici. Sinon, passe à la suite.</p><label for="gp">Prénom</label><input class="inp" id="gp" maxlength="120" autocomplete="off">${champSexe("","gs")}<label for="gb">Naissance</label><input class="inp" id="gb" maxlength="10" placeholder="2010" autocomplete="off">${fs.length>1?`<label for="gf">Avec</label><select class="inp" id="gf">${fs.map(f=>`<option value="${esc(f)}">${esc(FA.get(f).P.filter(y=>y!==moi.id).map(y=>nom(P.get(y))).join(", ")||"?")}</option>`).join("")}</select>`:""}<div class="acts"><button class="btn g" id="gx">Ajouter cet enfant</button></div>`},f:fn,
       apres:()=>$("#gx").onclick=()=>{try{if(!$("#gp").value.trim()){$("#gp").focus();return}fn();dess()}catch(z){dire(z)}}})}
   const tete='<div class="vt"><b>Bienvenue</b><button data-fx class="btn g" aria-label="Fermer">✕</button></div>';
   const dess=()=>{

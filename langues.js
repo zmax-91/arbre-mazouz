@@ -52,6 +52,22 @@ C'est toi|هذا أنت|Dit ben jij
 Pas de lien direct trouvé avec toi|لم يُعثر على صلة مباشرة بك|Geen directe verwantschap met jou gevonden
 Naissance|الميلاد|Geboorte
 Lieu|المكان|Plaats
+Ville de naissance|مدينة الميلاد|Geboorteplaats
+Pays (facultatif)|البلد (اختياري)|Land (optioneel)
+Pays de naissance|بلد الميلاد|Geboorteland
+Ville|المدينة|Stad
+Situation|الوضعية|Situatie
+Retraité|متقاعد|Gepensioneerd
+Retraitée|متقاعدة|Gepensioneerd
+Étudiant|طالب|Student
+Étudiante|طالبة|Studente
+Ouvrir le calendrier|فتح التقويم|Kalender openen
+Effacer|مسح|Wissen
+20-06-77 ou 1977|20-06-77 أو 1977|20-06-77 of 1977
+Date non reconnue : écris 20-06-77, 20/06/1977 ou 1977|تاريخ غير مفهوم: اكتب 20-06-77 أو 20/06/1977 أو 1977|Datum niet herkend: schrijf 20-06-77, 20/06/1977 of 1977
+Cette date est dans le futur|هذا التاريخ في المستقبل|Deze datum ligt in de toekomst
+moins d'un an|أقل من سنة|jonger dan 1 jaar
+1 an|سنة واحدة|1 jaar
 Décès|الوفاة|Overlijden
 Lieu décès|مكان الوفاة|Plaats overlijden
 à compléter|يُرجى الإكمال|aan te vullen
@@ -739,7 +755,7 @@ const MOTIFS=[
   [/^((?:arrière-)+)(.+)$/,(_,a,b)=>{const n=a.length/8;return AR?T(b)+" (الجيل +"+n+")":"over".repeat(n)+T(b)}],
   [/^(.+) par alliance$/,(_,a)=>T(a)+tr2(" (بالمصاهرة)"," (aangetrouwd)")],[/^(.+) éloignée?$/,(_,a)=>T(a)+tr2(" بعيد"," (ver)")],
   [/^(ex-)?conjointe? (?:de |d')(.+) \((.+)\)$/,(_,x,a,b)=>tr2((x?"زوج سابق لـ":"زوج(ة) ")+a,(x?"ex-":"")+"partner van "+a)+" ("+T(b)+")"],
-  [/^à (\d+) ans$/,(_,n)=>tr2("في سن "+n,"op "+n+" jaar")],[/^vers (\d+) ans?$/,(_,n)=>tr2("حوالي "+n+" سنة","rond "+n+" jaar")],[/^à (\d+) mois$/,(_,n)=>tr2("في عمر "+n+" شهرا","op "+n+" maanden")],[/^(\d+) ans$/,(_,n)=>tr2(n+" سنة",n+" jaar")],
+  [/^≈ (\d+) ans?$/,(_,n)=>"≈ "+n+tr2(" سنة"," jaar")],[/^Arbre de (.+)$/,(_,a)=>tr2("شجرة ","Stamboom van ")+a],[/^à (\d+) ans$/,(_,n)=>tr2("في سن "+n,"op "+n+" jaar")],[/^vers (\d+) ans?$/,(_,n)=>tr2("حوالي "+n+" سنة","rond "+n+" jaar")],[/^à (\d+) mois$/,(_,n)=>tr2("في عمر "+n+" شهرا","op "+n+" maanden")],[/^(\d+) ans$/,(_,n)=>tr2(n+" سنة",n+" jaar")],
   [/^(.+), dans (\d+) jours$/,(_,a,n)=>a+tr2("، بعد "+n+" يوما",", over "+n+" dagen")],
   [/^Par (.+), le (.+)$/,(_,a,b)=>tr2("من ","Door ")+a+tr2("، في ",", op ")+b],[/^(.+), le (\d.+)$/,(_,a,b)=>a+tr2("، في ",", op ")+b],
   [/^(\d+) personnes dans l'arbre\.$/,(_,n)=>tr2(n+" شخصا في الشجرة.",n+" personen in de stamboom.")],[/^(\d+) résultats?(, 60 affichés : précise le nom)?$/,(_,n,p)=>tr2(n+" نتيجة",n+" resultaten")+(p?tr2("، تظهر 60: دقّق الاسم",", 60 getoond: verfijn de naam"):"")],
@@ -762,7 +778,7 @@ const MOTIFS=[
   [/^Génération \+?(-?\d+)$/,(_,n)=>tr2("الجيل "+n,"Generatie "+n)],
   [/^(\d+) personnes dans l'arbre$/,(_,n)=>tr2(n+" شخصا في الشجرة",n+" personen in de stamboom")],
   [/^p\. (\d+)$/,(_,n)=>tr2("ص "+n,"p. "+n)],[/^Génération (\d+)$/,(_,n)=>tr2("الجيل "+n,"Generatie "+n)],[/^(\d+) foyers$/,(_,n)=>tr2(n+" أسرة",n+" gezinnen")],[/^(\d+) personnes$/,(_,n)=>tr2(n+" شخصا",n+" personen")],[/^Livre prêt : (\d+) pages$/,(_,n)=>tr2("الكتاب جاهز: "+n+" صفحة","Boek klaar: "+n+" pagina's")],[/^Mise en pages (.+)$/,(_,n)=>tr2("ترتيب الصفحات ","Opmaak ")+n],[/^(Photos des albums|Photos|Anecdotes) (\d.*)$/,(_,a,n)=>T(a)+" "+n],[/^(\d+) sur 2000$/,(_,n)=>tr2(n+" من 2000",n+" van 2000")],[/^Optimisée : (.+)$/,(_,a)=>tr2("بعد التحسين: ","Geoptimaliseerd: ")+a],[/^(Naissance|Décès) \(noté « (.+) »\)$/,(_,a,b)=>T(a)+" («"+b+"»)"],[/^fusionnée avec (.+)$/,(_,a)=>tr2("مدمجة مع ","samengevoegd met ")+a],[/^Dernière visite le (.+)$/,(_,a)=>tr2("آخر زيارة ","Laatste bezoek ")+a],
-  [/^(Prénom|Prénom en arabe|Métier|Ville actuelle|Nom|Sexe|Naissance|Lieu de naissance|Décédé\(e\)|Décès|Lieu du décès) :$/,(_,a)=>T(a)+":"],[/^Nouvelle personne :$/,()=>tr2("شخص جديد:","Nieuwe persoon:")],
+  [/^(Prénom|Prénom en arabe|Métier|Ville actuelle|Nom|Sexe|Naissance|Lieu de naissance|Pays de naissance|Situation|Décédé\(e\)|Décès|Lieu du décès) :$/,(_,a)=>T(a)+":"],[/^Nouvelle personne :$/,()=>tr2("شخص جديد:","Nieuwe persoon:")],
   [/^Voir les parents (?:de |d')(.+)$/,(_,a)=>tr2("عرض والدي ","Toon ouders van ")+a],[/^Ouvrir : (\d+) enfants?$/,(_,n)=>tr2("فتح: "+n+" أبناء","Openen: "+n+" kinderen")],[/^Afficher (.+), masqué\(e\)$/,(_,a)=>tr2("عرض ","Toon ")+a],[/^(\d+) en attente$/,(_,n)=>tr2(n+" في الانتظار",n+" in afwachting")],
   [/^([^\/]+)\/([^\/ ]+)$/,(_,a,b)=>{const x=T(a),y=T(b);return x===a||y===b?null:x+" / "+y}],
   [/^(.+?) (?:de |d')(.+)$/,(_,a,b)=>{const t=T(a);return t===a?null:t+tr2(" لـ"," van ")+b}]

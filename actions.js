@@ -38,17 +38,18 @@ function vAjout(f){
   if(!R){relation=null;f.innerHTML=`<h1>Ajouter à la famille ${esc(de(prenom(p)))}</h1><p class="mute">Qui veux-tu ajouter ?</p><div class="liste">${pos.map(r=>`<button class="btn g" data-rel="${r[0]}">${r[1]}</button>`).join("")}<button class="btn g" data-o="abandon">Annuler</button></div>${pa.length?"":'<p class="mute">Pour ajouter un frère ou une sœur, ajoute d\'abord un parent.</p>'}`;return}
   const rel=R[2],s=seuls(x),noms=l=>l.map(y=>prenom(P.get(y))).join(", "),pere=p.s==="M"?p:conjointsDe(x).map(e=>P.get(e[1])).find(q=>q.s==="M");
   const nomP=rel==="enfant"?pere?.n:R[0]==="pere"||rel==="fratrie"?p.n:"",fr=rel==="parent"?fratrie(x):[];
-  let choix="";
+  let choix="";const mari=rel==="conjoint"?(p.s==="M"&&p.n?p:null):R[0]==="mere"?pa.map(y=>P.get(y)).find(q=>q.s==="M"&&q.n):null;
   if(rel==="enfant"&&conjointsDe(x).length)choix=`<label for="af">Avec qui ?</label><select class="inp" id="af">${conjointsDe(x).map(([u,y])=>`<option value="${esc(u)}">${esc(nom(P.get(y)))}</option>`).join("")}<option value="">Autre parent inconnu</option></select>`;
   if(rel==="conjoint"&&s.some(u=>FA.get(u).E.length))choix=`<label for="af">Est aussi le parent de…</label><select class="inp" id="af"><option value="">Aucun enfant déjà affiché</option>${s.filter(u=>FA.get(u).E.length).map(u=>`<option value="${esc(u)}">${esc(noms(FA.get(u).E))}</option>`).join("")}</select>`;
   f.innerHTML=`<h1>${R[1]} ${esc(de(prenom(p)))}</h1>${fr.length?`<p class="mute">Sera aussi parent de : ${esc(noms(fr))}</p>`:""}<form>
-  <label for="ep">Prénom</label><input class="inp" id="ep" maxlength="120" autocomplete="off">${D.lot11?'<label for="ep2">2e prénom</label><input class="inp" id="ep2" maxlength="120" autocomplete="off">':""}<label for="en">Nom</label><input class="inp" id="en" maxlength="120" autocomplete="off" value="${esc(nomP)}">
+  <label for="ep">Prénom</label><input class="inp" id="ep" maxlength="120" autocomplete="off">${D.lot11?'<label for="ep2">2e prénom</label><input class="inp" id="ep2" maxlength="120" autocomplete="off">':""}${LG==="ar"?`<label for="ea">Prénom en arabe</label><input class="inp" id="ea" dir="rtl" lang="ar" maxlength="120" autocomplete="off">`:""}<label for="en"><span id="enl">Nom</span></label><input class="inp" id="en" maxlength="120" autocomplete="off" value="${esc(nomP)}">${mari&&D.lot10?`<div id="ned" hidden><label for="ene">Nom d'épouse</label><input class="inp" id="ene" maxlength="120" autocomplete="off" value="${esc(mari.n)}"></div>`:""}
   <div id="dbl"></div>${choix}
-  ${R[3]?"":'<label for="es">Sexe</label><select class="inp" id="es"><option value="">Non précisé</option><option value="M">Homme</option><option value="F">Femme</option></select>'}
-  ${champDate("b","Naissance")}<label for="ebl">Lieu de naissance</label><input class="inp" id="ebl" maxlength="120" autocomplete="off">
+  ${R[3]?"":champSexe(rel==="conjoint"?{M:"F",F:"M"}[p.s]:"")}
+  ${champDate("b","Naissance")}${champLieu("","")}
   <label class="coche"><input type="checkbox" id="em"> Personne décédée</label><div id="dec" hidden>${champDate("d","Décès")}</div>
   <div class="acts"><button class="btn" id="ok">Ajouter</button><button type="button" class="btn g" data-o="abandon">Annuler</button></div></form>`;
   $("#em").onchange=e=>$("#dec").hidden=!e.target.checked;
+  const fe=()=>{if(!$("#ned"))return;const o=(R[3]||$("#es").value)==="F";$("#ned").hidden=!o;$("#enl").textContent=o?"Nom de jeune fille":"Nom"};fe();if($("#es"))$("#es").onchange=fe;
   const fam=()=>$("#af")?.value||null;
   // La personne est peut-être déjà dans l'arbre
   const cher=()=>{const l=$("#ep").value.trim().length<2?[]:trouver($("#ep").value+" "+$("#en").value,x);
@@ -57,8 +58,8 @@ function vAjout(f){
   $("#dbl").onclick=e=>{const b=e.target.closest("[data-ex]");if(!b)return;if(!b.dataset.ok){b.dataset.ok=1;b.querySelector("small").textContent="Touche encore pour confirmer le lien";return}
     agir(b,"lien",x,{rel,autre:b.dataset.ex,famille:fam()},"Lien ajouté")};
   f.querySelector("form").onsubmit=e=>{e.preventDefault();const v=i=>$("#"+i).value.replace(/\s+/g," ").trim(),c={};
-    try{if(v("ep"))c.prenom=cp1(v("ep"));if($("#ep2")&&v("ep2"))c.prenom2=cp1(v("ep2"));if(v("en"))c.nom=cpN(v("en"));if(!v("ep"))throw"Indique au moins le prénom";const sx=R[3]||v("es");if(sx)c.sexe=sx;
-      const b=lireDate("b");if(b)c.naissance=b;if(v("ebl"))c.naissance_lieu=v("ebl");
+    try{if(v("ep"))c.prenom=cp1(v("ep"));if($("#ep2")&&v("ep2"))c.prenom2=cp1(v("ep2"));if(v("en"))c.nom=cpN(v("en"));if($("#ned")&&!$("#ned").hidden&&v("ene"))c.nom_epouse=cpN(v("ene"));if($("#ea")&&v("ea"))c.prenom_ar=v("ea");if(!v("ep"))throw"Indique au moins le prénom";const sx=R[3]||v("es");if(sx)c.sexe=sx;
+      const b=lireDate("b");if(b)c.naissance=b;if(v("ebl"))c.naissance_lieu=v("ebl");if($("#ebp")&&v("ebp"))c.naissance_pays=pays(v("ebp"));
       if($("#em").checked){c.decede=true;const d=lireDate("d");if(d)c.deces=d}}catch(t){dire(String(t));return}
     agir($("#ok"),"ajout",x,{rel,famille:fam(),fiche:c},"Personne ajoutée")};
 }
@@ -134,7 +135,7 @@ function gedcom(ex={}){
   const dt=(i,b)=>{if(!i)return b?`2 DATE (${n(b)})`:"";const[a,m,j]=i.split("-");return"2 DATE "+[j&&+j,m&&MG[m-1],a].filter(Boolean).join(" ")};
   const l=["0 HEAD","1 SOUR ArbreMazouz","1 GEDC","2 VERS 5.5.1","2 FORM LINEAGE-LINKED","1 CHAR UTF-8","1 SUBM @S1@","0 @S1@ SUBM","1 NAME Arbre Mazouz"],ii=new Map([...P.keys()].map((x,i)=>[x,"@I"+(i+1)+"@"])),ff=new Map([...FA.keys()].map((x,i)=>[x,"@F"+(i+1)+"@"]));
   for(const p of P.values()){l.push(`0 ${ii.get(p.id)} INDI`,`1 NAME ${n([p.p,p.p2].filter(Boolean).join(" "))} /${n(p.n).replace(/\//g," ")}/`);if(p.ne)l.push("2 _MARNM "+n(p.ne));if(p.s)l.push("1 SEX "+p.s);
-    if(p.b||p.bb||p.bl)l.push("1 BIRT",dt(p.b,p.bb),p.bl?"2 PLAC "+n(p.bl):"");
+    if(p.b||p.bb||lieuN(p))l.push("1 BIRT",dt(p.b,p.bb),lieuN(p)?"2 PLAC "+n(lieuN(p)):"");
     if(p.m){const d=dt(p.d,p.db);l.push(d||p.dl?"1 DEAT":"1 DEAT Y",d,p.dl?"2 PLAC "+n(p.dl):"")}
     for(const t of ex.notes?.get(p.id)||[]){t.split(/\r?\n/).forEach((g,i)=>{const m=n(g).match(/.{1,200}/gsu)||[""];l.push((i?"2 CONT ":"1 NOTE ")+m[0]);m.slice(1).forEach(r=>l.push("2 CONC "+r))})}
     for(const i of[...(ex.photos?.get(p.id)||[])].sort((a,b)=>b.prim-a.prim))l.push("1 OBJE","2 FILE "+i.nom.replace(/\//g,"\\"),"3 FORM "+i.nom.slice(-3),"2 TITL "+n([nom(p),date(i.date),i.legende].filter(Boolean).join(", ")),i.prim?"2 _PRIM Y":"");
