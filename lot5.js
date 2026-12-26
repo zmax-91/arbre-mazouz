@@ -48,7 +48,7 @@ function vParente(){
   const l=chemin(paA,paB);if(!l.length){z.innerHTML="<p>Aucun chemin trouvé entre ces deux personnes.</p>";return}
   const li=lienAff(paA,paB);
   z.innerHTML=(li?`<div class="bloc res"><b>${esc(nom(P.get(paB)))}</b><p>${esc(li)}</p></div>`:"")+l.map((x,i)=>(i?`<div class="fl"><span>${esc(lienAff(l[i-1],x))}</span></div>`:"")+carte(x)).join("")+`<div class="acts"><button class="btn" id="vch">Voir ce chemin dans l'arbre</button></div>`;
-  $("#vch").onclick=()=>{filtreC="tous";if($("#fc"))$("#fc").value="tous";centrerSur(paA);l.forEach(deplier);foyer=paB;ficheOuverte=false;vue="arbre";dessin=null;history.pushState({v:vue,x:paB},"");app.className="";chemMarque=new Set(l);racine=paA;calcul();vArbre2()};
+  $("#vch").onclick=()=>{sansConj=seuleFratrie=false;caches.clear();majConj();centrerSur(paA);l.forEach(deplier);foyer=paB;ficheOuverte=false;vue="arbre";dessin=null;noter(vue,paB);app.className="";chemMarque=new Set(l);racine=paA;calcul();vArbre2()};
 }
 let chemMarque=null;
 function vArbre2(){onglets();vArbre();cadrer(dessin.cartes.filter(c=>chemMarque.has(c.id)))}

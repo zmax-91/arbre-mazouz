@@ -406,6 +406,29 @@ HEIC converti en JPG.|حُوّل HEIC إلى JPG.|HEIC omgezet naar JPG.
 TIFF converti en JPG.|حُوّل TIFF إلى JPG.|TIFF omgezet naar JPG.
 RAW converti, mais son aperçu est petit : un export JPG sera plus net.|حُوّل RAW لكن الصورة المضمّنة صغيرة: تصدير JPG أوضح.|RAW omgezet, maar het voorbeeld is klein: een JPG-export is scherper.
 Ce RAW ne contient pas d'aperçu JPG : exporte-le en JPG|لا يحتوي هذا RAW على صورة JPG: صدّره بصيغة JPG|Deze RAW bevat geen JPG-voorbeeld: exporteer als JPG
+Conjoints|الأزواج|Partners
+Montrer ou cacher les maris et femmes|إظهار الأزواج والزوجات أو إخفاؤهم|Echtgenoten tonen of verbergen
+Retour|رجوع|Terug
+Moi|أنا|Ik
+Revenir à la personne vue juste avant|العودة إلى الشخص السابق|Terug naar de vorige persoon
+Revenir à l'arbre|العودة إلى الشجرة|Terug naar de stamboom
+← Revenir à l'arbre|العودة إلى الشجرة|← Terug naar de stamboom
+Voir ses frères et sœurs|عرض إخوته وأخواته|Broers en zussen tonen
+Voir mes frères et sœurs|عرض إخوتي وأخواتي|Mijn broers en zussen tonen
+Fratrie|الترتيب بين الإخوة|Plaats in het gezin
+Statut non précisé|الحالة غير محددة|Status niet opgegeven
+montrer le conjoint|إظهار الزوج(ة)|partner tonen
+cacher le conjoint|إخفاء الزوج(ة)|partner verbergen
+Conjoint caché, le signe le fait revenir|أُخفي الزوج(ة)، اضغط العلامة لإظهاره|Partner verborgen, tik op het teken om te tonen
+Divorcé|مطلّق|Gescheiden
+Divorcée|مطلّقة|Gescheiden
+Divorcé(e)|مطلّق(ة)|Gescheiden
+Séparé|منفصل|Uit elkaar
+Séparée|منفصلة|Uit elkaar
+Séparé(e)|منفصل(ة)|Uit elkaar
+Formule رحمه الله :|عبارة رحمه الله:|Formule رحمه الله:
+affichée|ظاهرة|getoond
+retirée|محذوفة|verwijderd
 première année|السنة الأولى|eerste jaar`;
 const DICO=new Map();if(LG==="ar"||LG==="nl")for(const l of TEXTES.split("\n")){const e=l.split("|");if(e.length!==3)console.warn("Traduction",l);DICO.set(e[0],e[LG==="ar"?1:2])}
 const AR=LG==="ar",tr2=(a,n)=>AR?a:n;
@@ -426,6 +449,7 @@ const MOTIFS=[
   [/^(\d+) fiches?(, 150 affichées)?$/,(_,n)=>tr2(n+" بطاقة",n+" kaarten")],[/^Manque : (.+)$/,(_,l)=>tr2("ينقص: ","Ontbreekt: ")+l.split(", ").map(T).join(tr2("، ",", "))],
   [/^Branche (.+)$/,(_,a)=>tr2("فرع ","Tak ")+a],[/^Famille (.+)$/,(_,a)=>tr2("عائلة ","Familie ")+a],[/^\+ (\d+) autres$/,(_,n)=>tr2("+ "+n+" أخرى","+ "+n+" andere")],[/^Photos \((\d+)\)$/,(_,n)=>T("Photos")+" ("+n+")"],
   [/^Union avec (.*)$/,(_,a)=>tr2("الزواج مع ","Relatie met ")+a],[/^(\d+) lieux ne sont pas encore sur la carte\.$/,(_,n)=>tr2(n+" أماكن ليست على الخريطة بعد.",n+" plaatsen staan nog niet op de kaart.")],[/^Enregistre la voix de (.+), ou un souvenir sur cette personne\. 10 minutes au plus\.$/,(_,a)=>tr2("سجّل صوت "+a+" أو ذكرى عن هذا الشخص. 10 دقائق على الأكثر.","Neem de stem van "+a+" op, of een herinnering aan deze persoon. Maximaal 10 minuten.")],[/^avec (.+)$/,(_,a)=>tr2("مع ","met ")+a],[/^Sera aussi parent de : (.+)$/,(_,a)=>tr2("سيكون أيضا والد: ","Wordt ook ouder van: ")+a],[/^Une anecdote sur (.+)$/,(_,a)=>tr2("ذكرى عن ","Een anekdote over ")+a],[/^(.+) : avant \/ après$/,(_,a)=>a+": "+T("Avant / après")],
+  [/^(\d+)(?:er|re|e) sur (\d+)$/,(_,a,b)=>tr2(a+" من "+b,a+"e van "+b)],
   [/^p\. (\d+)$/,(_,n)=>tr2("ص "+n,"p. "+n)],[/^Génération (\d+)$/,(_,n)=>tr2("الجيل "+n,"Generatie "+n)],[/^(\d+) foyers$/,(_,n)=>tr2(n+" أسرة",n+" gezinnen")],[/^(\d+) personnes$/,(_,n)=>tr2(n+" شخصا",n+" personen")],[/^Livre prêt : (\d+) pages$/,(_,n)=>tr2("الكتاب جاهز: "+n+" صفحة","Boek klaar: "+n+" pagina's")],[/^Mise en pages (.+)$/,(_,n)=>tr2("ترتيب الصفحات ","Opmaak ")+n],[/^(Photos des albums|Photos|Anecdotes) (\d.*)$/,(_,a,n)=>T(a)+" "+n],[/^(\d+) sur 2000$/,(_,n)=>tr2(n+" من 2000",n+" van 2000")],[/^Optimisée : (.+)$/,(_,a)=>tr2("بعد التحسين: ","Geoptimaliseerd: ")+a],[/^(Naissance|Décès) \(noté « (.+) »\)$/,(_,a,b)=>T(a)+" («"+b+"»)"],[/^fusionnée avec (.+)$/,(_,a)=>tr2("مدمجة مع ","samengevoegd met ")+a],[/^Dernière visite le (.+)$/,(_,a)=>tr2("آخر زيارة ","Laatste bezoek ")+a],
   [/^(Prénom|Prénom en arabe|Métier|Ville actuelle|Nom|Sexe|Naissance|Lieu de naissance|Décédé\(e\)|Décès|Lieu du décès) :$/,(_,a)=>T(a)+":"],[/^Nouvelle personne :$/,()=>tr2("شخص جديد:","Nieuwe persoon:")],
   [/^Voir les parents (?:de |d')(.+)$/,(_,a)=>tr2("عرض والدي ","Toon ouders van ")+a],[/^Ouvrir : (\d+) enfants?$/,(_,n)=>tr2("فتح: "+n+" أبناء","Openen: "+n+" kinderen")],[/^Afficher (.+), masqué\(e\)$/,(_,a)=>tr2("عرض ","Toon ")+a],[/^(\d+) en attente$/,(_,n)=>tr2(n+" في الانتظار",n+" in afwachting")],
