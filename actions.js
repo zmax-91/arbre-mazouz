@@ -109,7 +109,7 @@ let annivTout=false;
 function vAnniv(){
   const pr=annivTout?null:autour(D.moi,2),a=new Date();a.setHours(0,0,0,0);
   const l=[...P.values()].filter(p=>!p.m&&p.b?.length===10&&(!pr||pr.has(p.id))).map(p=>{const[y,m,j]=p.b.split("-").map(Number);let d=new Date(a.getFullYear(),m-1,j);if(d<a)d=new Date(a.getFullYear()+1,m-1,j);return{p,d,n:Math.round((d-a)/864e5),age:d.getFullYear()-y}}).filter(e=>e.age<111).sort((x,y)=>x.d-y.d);
-  page(`<h1>🎂 Anniversaires</h1><label class="coche"><input type="checkbox" id="at" ${annivTout?"checked":""}> Tout l'arbre, pas seulement ma famille proche</label><p class="mute">Seulement les personnes vivantes dont le jour de naissance est connu.</p><div class="liste">${l.slice(0,60).map(e=>carte(e.p.id,`${e.n===0?"Aujourd'hui !":e.n===1?"Demain":e.d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+(e.n<31?", dans "+e.n+" jours":"")} · ${e.age} ans`)).join("")||"<p>Aucune date complète pour l'instant.</p>"}</div>`);
+  page(`<h1>Anniversaires</h1><label class="coche"><input type="checkbox" id="at" ${annivTout?"checked":""}> Tout l'arbre, pas seulement ma famille proche</label><p class="mute">Seulement les personnes vivantes dont le jour de naissance est connu.</p><div class="liste">${l.slice(0,60).map(e=>carte(e.p.id,`${e.n===0?"Aujourd'hui !":e.n===1?"Demain":e.d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+(e.n<31?", dans "+e.n+" jours":"")} · ${e.age} ans`)).join("")||"<p>Aucune date complète pour l'instant.</p>"}</div>`);
   $("#at").onchange=e=>{annivTout=e.target.checked;vAnniv()};
 }
 

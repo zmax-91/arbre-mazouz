@@ -129,7 +129,7 @@ function vAnecdote(f){
   f.querySelector("form").onsubmit=e=>{e.preventDefault();const t=$("#at").value.trim();if(!t){dire("Écris d'abord ton texte");return}envAnec(e.target.querySelector(".btn"),a?"modifier":"ajouter",x,a?.id,t,$("#ap")?.checked)};
 }
 async function vAnecdotes(){
-  page(`<h1>💬 Dernières anecdotes</h1><p class="mute">Pour en écrire une : ouvre une fiche, puis « Écrire une anecdote ».</p><div id="res" class="liste"><p>Chargement…</p></div>`);
+  page(`<h1>Dernières anecdotes</h1><p class="mute">Pour en écrire une : ouvre une fiche, puis « Écrire une anecdote ».</p><div id="res" class="liste"><p>Chargement…</p></div>`);
   try{const l=await rpc("arbre_anecdotes",{p_personne:null});if(vue!=="anecdotes")return;$("#res").innerHTML=l.map(a=>blocAnec(a,true)).join("")||"<p>Aucune anecdote pour l'instant.</p>"}catch(e){erreur(e)}
 }
 

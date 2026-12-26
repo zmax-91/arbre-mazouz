@@ -1,7 +1,7 @@
 // Calcul des positions de l'arbre (aucune donnée ici). Chaque personne n'a qu'une fiche principale ;
 // si elle apparaît une 2e fois (mariage entre cousins...), c'est un simple renvoi.
 const W=124,H=132,GC=34,GS=16,GF=36;
-function disposer({FA,DE,sexe,exUnion,haut=()=>H},racine,hautO,basO,autres){
+function disposer({FA,DE,sexe,exUnion,haut=()=>H,cache=()=>false},racine,hautO,basO,autres){
   const pose=new Map(),vus=new Set(),cartes=[],unions=[];
   const bloc=()=>({c:[],L:{},R:{}});
   const met=(b,c,x)=>{c.x=x;b.c.push(c);b.L[c.g]=Math.min(b.L[c.g]??1e9,x);b.R[c.g]=Math.max(b.R[c.g]??-1e9,x+W)};
@@ -20,7 +20,8 @@ function disposer({FA,DE,sexe,exUnion,haut=()=>H},racine,hautO,basO,autres){
       if(vus.has(f))continue;vus.add(f);
       const u={f,a:c,b:null,enfants:[],g:c.g};us.push(u);unions.push(u);
       const o=FA.get(f).P.find(x=>x!==c.id);
-      if(o){u.b=carte(o,c.g);cote==="R"?row.push(u.b):row.unshift(u.b);
+      if(o&&cache(o)){u.masque=o;u.cote=cote}
+      else if(o){u.b=carte(o,c.g);cote==="R"?row.push(u.b):row.unshift(u.b);
         if(!u.b.dup&&autres.has(o))conjoints(row,u.b,cote,famsDe(o),us)}
     }
   };
@@ -52,8 +53,9 @@ function disposer({FA,DE,sexe,exUnion,haut=()=>H},racine,hautO,basO,autres){
       const pose1=(e,s)=>{const d=pose.get(e);if(d&&d.g===g){u.enfants.push(d);return}const b=desc(e,g);u.enfants.push(b.ancre);colle(B,b,s,GS)};
       const gauche=cote==="R"?[]:cote==="L"?F.E.filter(e=>e!==c.id):F.E.slice(0,i),droite=cote==="L"?[]:cote==="R"?F.E.filter(e=>e!==c.id):F.E.slice(i+1);
       gauche.reverse().forEach(e=>pose1(e,"L"));droite.forEach(e=>pose1(e,"R"));
-      const P=[...F.P].sort((a,b)=>(sexe(a)==="F")-(sexe(b)==="F"));
+      const PT=[...F.P].sort((a,b)=>(sexe(a)==="F")-(sexe(b)==="F")),gardes=PT.filter(x=>!cache(x)),P=gardes.length?gardes:PT;
       if(!P.length)continue;
+      if(P.length<PT.length){u.masque=PT.find(x=>!P.includes(x));u.cote=PT.indexOf(u.masque)?"R":"L"}
       const pa=carte(P[0],g-1),ma=P[1]?carte(P[1],g-1):null,row=ma?[pa,ma]:[pa],us=[];
       u.a=pa;u.b=ma;
       if(!pa.dup)conjoints(row,pa,"L",famsDe(P[0]),us);
@@ -85,5 +87,11 @@ function disposer({FA,DE,sexe,exUnion,haut=()=>H},racine,hautO,basO,autres){
   }
   for(const c of cartes){c.y=Y[c.g];c.h=HG[c.g]}
   return{cartes,unions:unions.filter(u=>u.a),pose,vus};
+}
+// Vue « frères et sœurs seulement » : une seule ligne
+function disposerFratrie(x,ids,haut){
+  const l=ids.length?ids:[x],h=Math.max(H,...l.map(haut)),cartes=l.map((id,i)=>({id,g:0,x:i*(W+GS+8),y:0,h,dup:false}));
+  const xs=cartes.map(c=>c.x+W/2);
+  return{cartes,unions:[],pose:new Map(cartes.map(c=>[c.id,c])),vus:new Set(),barre:l.length>1?{d:xs[0],f:xs[xs.length-1],y:-34,xs}:null};
 }
 if(typeof module!=="undefined")module.exports={disposer,W,H};

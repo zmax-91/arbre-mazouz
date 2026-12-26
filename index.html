@@ -5,47 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#2F5D46">
+<meta name="theme-color" content="#2563EB">
 <meta name="apple-mobile-web-app-title" content="Arbre">
 <title>Arbre Mazouz</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>">
 <style>
-:root{--bg:#F1F4EE;--card:#fff;--ink:#1D2A22;--mute:#5B6B60;--line:#CFD9CF;--vert:#2F5D46;--sur:#fff;--ocre:#A85F12;--h:#2C6E9B;--f:#A8446B;--trait:#87988C;--fond:#E4EBE4}
-@media (prefers-color-scheme:dark){:root{--bg:#121A15;--card:#1D2822;--ink:#EAF1EB;--mute:#9DB0A3;--line:#33443A;--vert:#7CC29C;--sur:#10201A;--ocre:#E5A55A;--h:#7DB9E0;--f:#E892B4;--trait:#6F8577;--fond:#2B3A32;color-scheme:dark}}
+:root{--bg:#EAF3FD;--card:#fff;--ink:#12263A;--mute:#52657A;--line:#BFD4EA;--vert:#2563EB;--sur:#fff;--ocre:#6D4BD8;--h:#2563EB;--f:#0D8F83;--trait:#86AEDB;--fond:#DBEAFE;--nuit:#1E3A8A;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 html,body{height:100%}
-body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-main{flex:1;min-height:0;overflow:auto;position:relative}
+body{height:100dvh;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr)/212px minmax(0,1fr);grid-template-areas:"nav haut" "nav app"}
+main{grid-area:app;min-height:0;min-width:0;overflow:auto;position:relative}
+body.dehors{display:block}body.dehors main{height:100%}
+#haut{grid-area:haut;display:flex;gap:10px;align-items:center;background:var(--card);border-bottom:1px solid var(--line);padding:9px 14px;padding-top:calc(9px + env(safe-area-inset-top));padding-right:calc(14px + env(safe-area-inset-right))}
+#haut .ch{position:relative;flex:1;max-width:460px;min-width:0}#haut .inp{margin:0}#qr{position:absolute;z-index:8;left:0;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(30,58,138,.18);padding:8px;display:grid;gap:6px;max-height:70vh;overflow:auto}
+#haut label.af{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;white-space:nowrap}#haut select{width:auto;color:var(--ink);font-size:15px}
+#haut .btn{white-space:nowrap;display:flex;gap:7px;align-items:center;margin-left:auto}
+.ic{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .page{max-width:680px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 30px}
 h1{font-size:22px;margin:4px 0 12px}h2{font-size:15px;margin:18px 0 6px;color:var(--mute);font-weight:600}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
 .btn{border:0;border-radius:10px;background:var(--vert);color:var(--sur);font-weight:700;padding:9px 14px;min-height:44px}
-.btn.g{background:none;color:var(--vert);border:2px solid var(--vert)}.btn:disabled{opacity:.5}
+.btn.g{background:var(--fond);color:var(--nuit)}.btn:hover{filter:brightness(.96)}.btn:disabled{opacity:.5}
 .inp{width:100%;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;min-height:44px;margin-bottom:10px}
-.p{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--mute);border-radius:10px;padding:9px 11px;min-height:48px;overflow-wrap:anywhere}
-.p.M{border-left-color:var(--h)}.p.F{border-left-color:var(--f)}.p b,.p small{display:block}.p small{color:var(--mute);font-size:14px}
+.p{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--fa,var(--line));border-radius:10px;padding:8px 11px;min-height:48px;overflow-wrap:anywhere}
+.p b,.p small{display:block}.p small{color:var(--mute);font-size:14px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0}dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
 .vide{color:var(--ocre)}.mute{color:var(--mute);font-size:14px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.liste{display:grid;gap:8px}
 .bloc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
 .bloc s{color:var(--mute)}.bloc p{margin:4px 0}
-nav{flex:none;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav div{max-width:760px;margin:0 auto;display:flex}
-nav button{flex:1;border:0;background:none;padding:6px 2px;min-height:52px;font-size:13px;color:var(--mute);border-top:3px solid transparent}
-nav button[aria-current=page]{color:var(--ink);font-weight:700;border-top-color:var(--vert)}
-.n{background:var(--ocre);color:var(--bg);border-radius:99px;padding:0 6px;font-weight:700}
+nav{grid-area:nav;background:var(--card);border-right:1px solid var(--line);padding:14px 10px calc(14px + env(safe-area-inset-bottom));padding-left:calc(10px + env(safe-area-inset-left));overflow:auto;z-index:5}
+nav .ti{font-weight:700;color:var(--nuit);font-size:18px;padding:2px 10px 14px}
+nav div{display:flex;flex-direction:column;gap:3px}
+nav button{display:flex;align-items:center;gap:11px;border:0;border-radius:10px;background:none;padding:9px 11px;min-height:44px;font-size:15px;text-align:left;color:var(--ink)}
+nav button:hover{background:var(--bg)}nav button[aria-current=page]{background:var(--vert);color:var(--sur);font-weight:600}nav button.pl{display:none}
+.n{background:var(--ocre);color:#fff;border-radius:99px;padding:0 7px;font-weight:700;font-size:13px;margin-left:auto}
 .inv{flex-wrap:wrap;display:flex;gap:10px;align-items:center}.inv>span:first-child{flex:1 1 180px;min-width:0}.inv small{display:block;color:var(--mute)}
-#msg{position:fixed;left:14px;right:14px;bottom:80px;max-width:560px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 14px;z-index:9}
+#msg{position:fixed;left:14px;right:14px;bottom:84px;max-width:560px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 14px;z-index:9}
 /* Arbre */
 main.scene{overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 main.scene.glisse{cursor:grabbing}
 #plan{position:absolute;left:0;top:0;transform-origin:0 0}
 #plan svg.tr{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;fill:none;stroke:var(--trait);stroke-width:2}
 #plan .on{stroke:var(--vert);stroke-width:3.5}#plan .ex{stroke-dasharray:6 5}
-.c{position:absolute;width:124px;padding:6px 5px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--mute);border-radius:9px;text-align:center;font-size:12.5px;line-height:1.2;display:flex;flex-direction:column;align-items:center}
-.c.M{border-top-color:var(--h)}.c.F{border-top-color:var(--f)}
+.c{position:absolute;width:124px;padding:11px 5px 6px;background:var(--card);border:1px solid var(--line);border-radius:11px;text-align:center;font-size:12.5px;line-height:1.2;display:flex;flex-direction:column;align-items:center;overflow:hidden;box-shadow:0 2px 6px rgba(30,58,138,.10)}
+.c::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(6px,calc(4px*var(--inv,1)),18px);background:var(--fa,#C3D5E8)}
+.c.fam{background:var(--ff,#DCEBFF);border-color:var(--fa,var(--line))}
 .av{display:block;width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--fond);color:var(--mute);flex:none;margin-bottom:4px}.av svg,.av img{display:block;width:100%;height:100%;object-fit:cover}.M .av,.av.M{color:var(--h)}.F .av,.av.F{color:var(--f)}.av.gd{width:110px;height:110px;margin:0 0 8px}
 .ed{max-width:100%;border-radius:10px;touch-action:none;cursor:move;display:block;border:1px solid var(--line)}#cv{width:min(280px,100%)}#cr{width:100%;max-height:52vh;object-fit:contain}
 button.av{border:0;padding:0;cursor:pointer}.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.gal button{border:0;background:none;padding:0;text-align:center}.gal img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.gal small{display:block;color:var(--mute);font-size:12.5px;line-height:1.25;margin-top:3px}
@@ -53,35 +60,62 @@ button.av{border:0;padding:0;cursor:pointer}.gal{display:grid;grid-template-colu
 #vis{border:0;border-radius:14px;padding:14px;background:var(--card);color:var(--ink);width:min(1100px,96vw);max-width:none;max-height:96vh;overflow:auto}#vis::backdrop{background:rgba(0,0,0,.75)}.vt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.vg{display:block;margin:auto;max-width:100%;max-height:68vh;min-width:min(280px,100%);object-fit:contain;border-radius:8px}#vis p{margin:10px 0}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo img{width:100%;height:62vh;object-fit:contain;background:var(--fond);border-radius:8px;margin-bottom:8px}
 .c b,.c span,.c small{max-width:100%;overflow-wrap:anywhere;flex:none}.c small{color:var(--mute);font-size:12px;line-height:15px;margin-top:auto}.c b,.c span{line-height:16px}
-.c.moi{box-shadow:0 0 0 2px var(--ocre)}.c.sel{background:var(--vert);color:var(--sur);border-color:var(--vert)}.c.sel small{color:inherit}.c.dup{border-style:dashed}
+.c.moi{outline:calc(2px*var(--inv,1)) solid var(--nuit)}.c.sel{background:var(--vert);color:var(--sur);border-color:var(--vert);z-index:1;outline:calc(3px*var(--inv,1)) solid #93C1FF}.c.sel small{color:inherit}.c.dup{border-style:dashed}
+.c .co{display:none}
+.z2 .c .lo,.z3 .c .lo,.z4 .c .lo,.z2 .c small,.z3 .c small,.z4 .c small,.z3 .c .av,.z4 .c .av,.z3 .bul,.z4 .bul,.z4 .c .cn,.z3 .l,.z4 .l,.z4 .t{display:none}
+.z2 .c .co,.z3 .c .co,.z4 .c .cp{display:block}
+.z2 .c,.z3 .c,.z4 .c{justify-content:center}.z2 .c .co,.z3 .c .co,.z4 .c .co{line-height:1.12;max-width:114px;overflow:hidden;white-space:nowrap}
+.z2 .cp,.z3 .cp{font-size:min(calc(12.5px*var(--inv)),var(--tp))}.z2 .cn,.z3 .cn{font-size:min(calc(11.5px*var(--inv)),var(--tn))}.z4 .cp{font-size:var(--tp)}
+.z2 .l{transform:translate(-50%,-50%) scale(1.25)}.z2 .t,.z3 .t{transform:translate(-50%,-50%) scale(min(var(--inv),2))}
+#bulle{position:absolute;z-index:4;pointer-events:none;background:var(--nuit);color:#fff;border-radius:10px;padding:8px 12px;font-size:16px;font-weight:600;max-width:280px;transform:translate(-50%,-100%)}#bulle small{display:block;font-weight:400;font-size:14px}
+#leg{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px;max-width:min(520px,calc(100% - 200px))}#leg span{display:flex;align-items:center;gap:6px}#leg i{width:16px;height:9px;border-radius:3px;display:block}#leg i.fd{height:14px;border:1px solid}
+.fiche-ouverte #leg{max-width:calc(100% - 540px)}
+
 .t{position:absolute;transform:translate(-50%,-50%);min-width:28px;height:28px;padding:0 6px;border-radius:99px;border:2px solid var(--trait);background:var(--card);font-size:13px;font-weight:700;line-height:1}
 .t::after{content:"";position:absolute;inset:-7px}
 .l{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:12.5px;color:var(--ink);background:var(--bg);padding:1px 7px;border-radius:99px}
 .l.ex{color:var(--ocre);font-size:11px;padding:0 2px}
-#outils{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px;z-index:2;margin-left:env(safe-area-inset-left)}
-#outils button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:19px;padding:0}
+#outils{position:absolute;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(30,58,138,.12)}
+.fiche-ouverte #outils{right:352px}
+#outils button{width:46px;height:44px;border:0;border-left:1px solid var(--line);background:var(--card);color:var(--nuit);font-size:21px;padding:0;display:grid;place-items:center}#outils button:first-child{border-left:0}#outils button:hover{background:var(--bg)}
+.plus summary{list-style:none;cursor:pointer}.plus summary::-webkit-details-marker{display:none}.plus{margin-top:8px}.plus summary.btn{display:inline-flex;align-items:center}.plus[open] summary{margin-bottom:0}
+.poi{display:none}
 #fiche{position:absolute;z-index:3;right:0;top:0;bottom:0;width:340px;overflow:auto;overscroll-behavior:contain;background:var(--card);border-left:1px solid var(--line);padding:14px 16px calc(16px + env(safe-area-inset-bottom));padding-right:calc(16px + env(safe-area-inset-right));cursor:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text}
 #fiche h1{margin:0 46px 2px 0;font-size:20px;overflow-wrap:anywhere}#fiche .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:22px}
 #fiche dl{margin-top:12px}#fiche .p{margin-bottom:6px}
 .date{display:grid;grid-template-columns:64px 1fr 84px;gap:6px}
 fieldset{border:0;padding:0;margin:0}legend,form label{color:var(--mute);font-size:14px;padding:0}
 .coche{display:flex;gap:10px;align-items:center;min-height:44px}.coche input{width:22px;height:22px}
-@media (max-width:640px) and (orientation:portrait){#fiche{left:0;top:auto;width:auto;max-height:52%;border-left:0;border-top:2px solid var(--vert);border-radius:16px 16px 0 0}nav button{font-size:11.5px}}
-@media (orientation:landscape) and (max-height:520px){nav button{min-height:36px;padding:2px;font-size:12.5px}nav br{display:none}#fiche{width:min(320px,46vw)}#outils{flex-direction:row}#outils button{width:40px;height:40px}}
+@media (max-width:1000px){body{grid-template-columns:62px minmax(0,1fr)}nav{padding-left:calc(7px + env(safe-area-inset-left));padding-right:7px}nav .ti,nav button span:not(.n){display:none}nav button{justify-content:center;position:relative;padding:9px 0}nav .n{position:absolute;right:1px;top:1px;padding:0 5px;font-size:11.5px}#haut .btn span,#haut .af span{display:none}}
+@media (max-width:760px) and (orientation:portrait){
+body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"haut" "app" "nav"}
+#haut{padding:7px 10px;padding-top:calc(7px + env(safe-area-inset-top))}#haut .ch{display:none}#haut .af{flex:1}#haut .af span{display:inline}#haut select{flex:1;min-width:0}
+nav{border-right:0;border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));overflow:visible}nav div{flex-direction:row;gap:2px}
+nav button{flex:1;flex-direction:column;gap:2px;padding:5px 2px;min-height:54px;font-size:12px;justify-content:center;text-align:center}nav button span:not(.n){display:block}nav button.sec{display:none}nav button.pl{display:flex}nav .n{right:18%;top:2px}
+#menu{left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom))}
+#outils .zz{display:none}#outils button:not(.zz){border-left:0}#leg{max-width:calc(100% - 84px);font-size:12px;padding:6px 10px}
+#fiche{left:0;top:auto;width:auto;height:50%;border-left:0;border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(30,58,138,.2);transition:height .2s;padding-top:0}#fiche.haute{height:94%}.fiche-ouverte #outils,.fiche-ouverte #leg{display:none}
+.poi{display:block;position:sticky;top:0;z-index:2;margin:0 -16px 4px;height:28px;background:var(--card);touch-action:none;cursor:grab;border-radius:18px 18px 0 0}.poi::before{content:"";position:absolute;left:50%;top:10px;width:48px;height:5px;margin-left:-24px;border-radius:9px;background:var(--line)}#fiche .x{top:18px}
+}
+@media (orientation:landscape) and (max-height:520px){#haut{padding-top:4px;padding-bottom:4px}#haut .inp{min-height:38px;padding:4px 10px}#haut .btn{min-height:38px;padding:4px 12px}nav button{min-height:38px;padding:5px 0}nav{padding-top:6px}#fiche{width:min(320px,44vw)}.fiche-ouverte #outils{right:calc(min(320px,44vw) + 12px)}#leg{display:none}}
+@media (prefers-reduced-motion:reduce){#fiche{transition:none}}
+#menu{position:fixed;z-index:7;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(30,58,138,.25);padding:10px;display:grid;gap:4px}#menu button{display:flex;gap:12px;align-items:center;border:0;background:none;border-radius:10px;min-height:48px;padding:8px 12px;font-size:16px;text-align:left}#menu button:hover{background:var(--bg)}
 [hidden]{display:none!important}
 @page{size:A3 landscape;margin:8mm}
-@media print{:root{--bg:#fff;--card:#fff;--ink:#1D2A22;--mute:#5B6B60;--line:#CFD9CF;--vert:#2F5D46;--sur:#fff;--ocre:#A85F12;--h:#2C6E9B;--f:#A8446B;--trait:#87988C;--fond:#E4EBE4}
-*{print-color-adjust:exact;-webkit-print-color-adjust:exact}nav,#outils,#fiche,#msg,.t{display:none!important}html,body{height:auto}body{display:block;overflow:visible}main.scene{width:1500px;height:1030px;overflow:hidden}}
+@media print{:root{--bg:#fff}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}nav,#haut,#menu,#bulle,#outils,#leg,#fiche,#msg,.t{display:none!important}html,body{height:auto}body{display:block;overflow:visible}main.scene{width:1500px;height:1030px;overflow:hidden}}
 </style>
 </head>
-<body>
+<body class="dehors">
 <main id="app"><p class="page">Chargement…</p></main>
-<nav id="nav" hidden><div></div></nav>
+<nav id="nav" hidden aria-label="Menu"><div></div></nav>
+<header id="haut" hidden></header>
+<div id="menu" hidden></div>
 <div id="msg" role="status" hidden></div>
-<script src="arbre.js?v=5"></script>
-<script src="actions.js?v=5"></script>
-<script src="photos.js?v=5"></script>
-<script src="album.js?v=5"></script>
+<script src="arbre.js?v=8"></script>
+<script src="actions.js?v=8"></script>
+<script src="photos.js?v=8"></script>
+<script src="album.js?v=8"></script>
 <script>
 // Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
 const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
@@ -113,14 +147,15 @@ function indexer(){
     if(!FA.has(f))FA.set(f,{P:[],E:[]});FA.get(f)[r].push(x);
     if(!DE.has(x))DE.set(x,{P:[],E:[]});DE.get(x)[r].push(f);
   }
+  preparerFamilles();
 }
 const uniq=a=>[...new Set(a)];
 const parents=x=>uniq((DE.get(x)?.E||[]).flatMap(f=>FA.get(f).P));
 const fratrie=x=>uniq((DE.get(x)?.E||[]).flatMap(f=>FA.get(f).E)).filter(y=>y!==x);
 function autour(x,n){let s=new Set([x]);while(n--){for(const y of[...s]){const d=DE.get(y);if(d)for(const f of[...d.P,...d.E]){FA.get(f).P.forEach(z=>s.add(z));FA.get(f).E.forEach(z=>s.add(z))}}}return s}
 
-const carte=(x,plus)=>{const p=P.get(x);return`<button class="p ${p.s==="M"||p.s==="F"?p.s:""}" data-p="${esc(x)}"><b>${esc(nom(p))}</b><small>${esc(plus??vie(p))}</small></button>`};
-const page=h=>{app.className="";app.innerHTML=`<div class="page">${h}</div>`};
+const carte=(x,plus)=>{const p=P.get(x),k=couleur(x);return`<button class="p" ${k?`style="--fa:${k}"`:""} data-p="${esc(x)}"><b>${esc(nom(p))}</b><small>${esc(plus??vie(p))}</small></button>`};
+const page=h=>{app.className="";$("#menu").hidden=true;app.innerHTML=`<div class="page">${h}</div>`};
 const STATUT={maries:"Mariés",partenaires:"En couple",separes:"Séparés",divorces:"Divorcés"};
 const exU=f=>+["separes","divorces"].includes(D.unions?.[f]);
 const de=n=>/^[aeiouéèêëàâîïôûh]/i.test(n)&&!/^h/i.test(n)?"d'"+n:"de "+n;
@@ -173,13 +208,37 @@ function centrerSur(x){racine=foyer=x;hautO=new Set();basO=new Set();autres=new 
 // Hauteur d'une carte : le nom complet passe à la ligne autant que nécessaire
 const regle=(()=>{try{return document.createElement("canvas").getContext("2d")}catch{return null}})();
 function lignes(t,gras){
-  if(!t)return 0;if(regle)regle.font=(gras?"700":"400")+" 12.5px "+getComputedStyle(document.body).fontFamily;
+  if(!t)return 0;if(regle)regle.font=(gras?"700":"400")+" 12.5px "+police();
   const l=s=>regle?regle.measureText(s).width:s.length*7,max=W-16;let n=1,c="";
   for(const m of t.split(" ")){const e=c?c+" "+m:m;if(l(e)<=max){c=e;continue}if(c)n++;c=m;const k=Math.ceil(l(m)/max);if(k>1){n+=k-1;c=""}}
   return n;
 }
-function hauteur(x){const p=P.get(x);return 80+16*(lignes(p.p||"prénom ?",true)+lignes(p.n||"nom ?"))+15*(p.m?2:1)}
-const calcul=()=>dessin=disposer({FA,DE,sexe:x=>P.get(x).s,exUnion:exU,haut:hauteur},racine,hautO,basO,autres);
+function hauteur(x){const p=P.get(x);return 84+16*(lignes(p.p||"prénom ?",true)+lignes(p.n||"nom ?"))+15*(p.m?2:1)}
+/* ---- Famille d'origine : une couleur par nom de naissance ---- */
+const TEINTES=["#2563EB","#14B8A6","#8B78F6","#06BEE1","#E16EC8","#10B981","#1E3A8A","#A855F7","#5AA9E6","#4AC86E","#6366F1","#0E7490","#F472B6","#3B82F6","#0F766E","#7C3AED"];
+let couleurs=new Map(),origines=new Map(),famRef=null,membres=new Set(),filtreC="tous",montres=new Set();
+function origine(x,n=0){ // nom de naissance, sinon celui du père, sinon celui de la mère
+  if(origines.has(x))return origines.get(x);const p=P.get(x),k=plat(p.n).replace(/[^\p{L}]/gu,"");let o=k?{k,n:p.n}:null;
+  if(!o&&n<6){const l=parents(x).sort((a,b)=>(P.get(a).s==="F")-(P.get(b).s==="F"));for(const y of l){o=origine(y,n+1);if(o)break}}
+  origines.set(x,o);return o;
+}
+function preparerFamilles(){
+  origines=new Map();const nb=new Map();for(const x of P.keys()){const o=origine(x);if(o)nb.set(o.k,(nb.get(o.k)||0)+1)}
+  // les familles proches de la personne connectée reçoivent les couleurs les plus différentes
+  const pres=new Map();[1,2,3,4].forEach(n=>autour(D.moi,n).forEach(x=>{const k=origine(x)?.k;if(k&&!pres.has(k))pres.set(k,n)}));
+  const teinte=i=>{if(i<TEINTES.length)return TEINTES[i];const h=(150+(i*47)%185)/360,l=[.42,.55,.34][i%3],q=.7,f=n=>{const k=(n+h*12)%12,a=q*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,"0")};return"#"+f(0)+f(8)+f(4)};
+  couleurs=new Map([...nb].sort((a,b)=>(pres.get(a[0])||9)-(pres.get(b[0])||9)||b[1]-a[1]||a[0].localeCompare(b[0])).map(([k],i)=>[k,teinte(i)]));
+  if(!famRef||!P.has(famRef))famRef=D.moi;membresDe(famRef);
+}
+function membresDe(x){ // tous ceux nés dans cette famille, et leurs descendants
+  famRef=x;const o=origine(x);membres=new Set([x]);if(o)for(const y of P.keys())if(origine(y)?.k===o.k&&plat(P.get(y).n))membres.add(y);
+  let l=[...membres];while(l.length){const s=[];for(const y of l)for(const e of enfantsDe(y))if(!membres.has(e)){membres.add(e);s.push(e)}l=s}
+}
+const couleur=x=>couleurs.get(origine(x)?.k)||"";
+const clair=h=>{const n=parseInt(h.slice(1),16),m=v=>Math.round(v+(255-v)*.82);return`rgb(${m(n>>16)},${m(n>>8&255)},${m(n&255)})`};
+const cache=x=>{if(filtreC==="tous"||montres.has(x)||membres.has(x)||x===foyer)return false;const s=P.get(x).s;return filtreC==="aucun"||filtreC==="M"&&s==="M"||filtreC==="F"&&s==="F"};
+const FILTRES=[["tous","Tout le monde"],["M","Sans les maris"],["F","Sans les épouses"],["aucun","Famille seule, sans conjoints"],["fratrie","Frères et sœurs seulement"]];
+const calcul=()=>dessin=filtreC==="fratrie"?disposerFratrie(foyer,uniq(famsE(foyer).flatMap(f=>FA.get(f).E)),hauteur):disposer({FA,DE,sexe:x=>P.get(x).s,exUnion:exU,haut:hauteur,cache},racine,hautO,basO,autres);
 const SILH='<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="18" r="8.5" fill="currentColor"/><path d="M6 46c0-11 8-16 17-16s17 5 17 16z" fill="currentColor"/></svg>';
 
 function etiquettes(){
@@ -210,18 +269,30 @@ function dessiner(){
     }else if(nb)l+=`<path d="M${u.x} ${depart}V${bas+14}"/>`;
     if(on)tr2+=l;else tr+=l;
     if(nb){const o=u.enfants.length;h+=`<button class="t" data-u="${esc(u.f)}" data-h="${u.haut?1:""}" style="left:${u.x}px;top:${bas+16}px" aria-label="${o?"Fermer cette branche":"Ouvrir : "+nb+" enfant"+(nb>1?"s":"")}">${o?"−":"+"+nb}</button>`}
-    if(E.haut[u.f]&&u.b)h+=`<span class="l" style="left:${u.x}px;top:${bas+38}px">${esc(E.haut[u.f])}</span>`;
-    if(u.enfants.length&&E.bas[u.f]){const m=(u.d+u.fin)/2;h+=`<span class="l" style="left:${Math.abs(m-u.x)<90&&E.haut[u.f]?u.x+130:m}px;top:${u.yb+(E.haut[u.f]&&u.fin-u.d<260?14:0)}px">${esc(E.bas[u.f])}</span>`}
+    if(E.haut[u.f])h+=`<span class="l" style="left:${u.x}px;top:${bas+38}px">${esc(E.haut[u.f])}</span>`;
+    if(u.masque)h+=`<button class="t mq" data-mq="${esc(u.masque)}" style="left:${u.a.x+(u.cote==="L"?-4:W+4)}px;top:${yc}px" title="${esc(nom(P.get(u.masque)))}" aria-label="Afficher ${esc(nom(P.get(u.masque)))}, masqué(e)">⚭</button>`;
+    if(u.enfants.length&&E.bas[u.f]){const m=(u.d+u.fin)/2,large=((E.haut[u.f]||"").length+E.bas[u.f].length)*4.2+24;h+=`<span class="l" style="left:${E.haut[u.f]&&Math.abs(m-u.x)<large?u.x+large:m}px;top:${u.yb+(E.haut[u.f]&&u.fin-u.d<260?14:0)}px">${esc(E.bas[u.f])}</span>`}
   }
+  if(dessin.barre){const b=dessin.barre;tr2+=`<path class="on" d="M${b.d} ${b.y}H${b.f}${b.xs.map(x=>`M${x} ${b.y}V0`).join("")}"/>`;h+=`<span class="l" style="left:${(b.d+b.f)/2}px;top:${b.y}px">frères et sœurs</span>`}
+  const kr=couleur(famRef);
   for(const c of cartes){
-    const p=P.get(c.id);
-    h+=`<button class="c ${p.s==="M"||p.s==="F"?p.s:""} ${c.id===foyer?"sel":""} ${c.id===D.moi?"moi":""} ${c.dup?"dup":""}" data-c="${esc(c.id)}" style="left:${c.x}px;top:${c.y}px;height:${c.h}px" title="${esc(nom(p))}">${avatar(c.id)}${p.a?'<em class="bul" title="Anecdotes">💬</em>':""}<b>${esc(p.p||"prénom ?")}</b><span>${esc(p.n||"nom ?")}</span><small>${c.dup?"↗ déjà affiché":court(p)}</small></button>`;
-    if(!c.dup&&famsE(c.id).some(f=>!vus.has(f)&&FA.get(f).P.length))h+=`<button class="t" data-m="${esc(c.id)}" style="left:${c.x+W/2}px;top:${c.y-16}px" aria-label="Voir les parents ${esc(de(nom(p)))}">▲</button>`;
+    const p=P.get(c.id),k=couleur(c.id),cp=premier(p),cn=p.n||"?";
+    h+=`<button class="c ${p.s==="M"||p.s==="F"?p.s:""} ${membres.has(c.id)?"fam":""} ${c.id===foyer?"sel":""} ${c.id===D.moi?"moi":""} ${c.dup?"dup":""}" data-c="${esc(c.id)}" style="left:${c.x}px;top:${c.y}px;height:${c.h}px;--tp:${taille(cp,true)}px;--tn:${taille(cn)}px${k?`;--fa:${k}`:""}${kr?`;--ff:${clair(kr)}`:""}">${avatar(c.id)}${p.a?'<em class="bul" title="Anecdotes">💬</em>':""}<b class="lo">${esc(p.p||"prénom ?")}</b><span class="lo">${esc(p.n||"nom ?")}</span><b class="co cp">${esc(cp)}</b><span class="co cn">${esc(cn)}</span><small>${c.dup?"↗ déjà affiché":court(p)}</small></button>`;
+    if(!c.dup&&!dessin.barre&&famsE(c.id).some(f=>!vus.has(f)&&FA.get(f).P.length))h+=`<button class="t" data-m="${esc(c.id)}" style="left:${c.x+W/2}px;top:${c.y-16}px" aria-label="Voir les parents ${esc(de(nom(p)))}">▲</button>`;
   }
-  $("#plan").innerHTML=`<svg class="tr">${tr}${tr2}</svg>`+h;chargerPhotos();
+  $("#plan").innerHTML=`<svg class="tr">${tr}${tr2}</svg>`+h;legende();chargerPhotos();
 }
 function court(p){const n=esc(date(p.b,p.bb)||(p.k?"date masquée":""));return p.m?(n||"?")+"<br>† "+esc(date(p.d,p.db)||"?"):n}
-const poserVue=()=>{const e=$("#plan");if(e)e.style.transform=`translate(${vx}px,${vy}px) scale(${vk})`};
+const premier=p=>(p.p||p.n||"?").split(/[ ,]/)[0];
+// Plus grande taille de lettre qui tient dans la carte
+function taille(t,gras){let l=t.length*.62;if(regle){regle.font=(gras?"700":"400")+" 20px "+police();l=regle.measureText(t).width/20}return Math.min(46,Math.floor(1100/Math.max(l,.5))/10)}
+const police=()=>police.v??=getComputedStyle(document.body).fontFamily;
+// En dézoomant, la carte se simplifie et les lettres grossissent pour rester lisibles
+const niveau=()=>imprime&&vk>=.5?1:vk>=.8?1:vk>=.5?2:vk>=.3?3:4;
+const poserVue=()=>{const e=$("#plan");if(!e)return;vx=Math.round(vx);vy=Math.round(vy);e.style.transform=`translate(${vx}px,${vy}px) scale(${vk})`;e.style.setProperty("--inv",(1/vk).toFixed(3));const z="z"+niveau();if(e.className!==z)e.className=z;const b=$("#bulle");if(b)b.hidden=true};
+function legende(){const l=$("#leg");if(!l)return;const n=new Map();for(const c of dessin.cartes){const o=origine(c.id);if(o){const e=n.get(o.k)||{n:o.n,q:0};e.q++;n.set(o.k,e)}}
+  const r=origine(famRef),t=[...n].sort((a,b)=>b[1].q-a[1].q).slice(0,innerWidth<760?3:6);
+  l.innerHTML=(r?`<span><i class="fd" style="background:${clair(couleurs.get(r.k))};border-color:${couleurs.get(r.k)}"></i>Famille ${esc(r.n)}</span>`:"")+t.map(([k,e])=>`<span><i style="background:${couleurs.get(k)}"></i>${esc(e.n)}</span>`).join("")+(n.size>t.length?`<span class="mute">+ ${n.size-t.length} autres</span>`:"")}
 // Partie de l'écran non couverte par la fiche
 function libre(){const r=app.getBoundingClientRect(),f=$("#fiche");let w=r.width,h=r.height;if(f&&!f.hidden){const q=f.getBoundingClientRect();if(q.width>r.width*.9)h-=q.height;else w-=q.width}return{w,h}}
 function amener(x,force){const c=dessin.pose.get(x);if(!c)return;const{w,h}=libre(),X=vx+c.x*vk,Y=vy+c.y*vk;
@@ -233,12 +304,14 @@ function refaire(x){ // garde la personne x au même endroit de l'écran
 function choisir(x){
   if(!P.has(x))x=D.moi;
   const la=dessin?.pose.has(x);edite=false;ficheOuverte=true;
-  if(la){foyer=x;deplier(x);refaire(x);vFiche();amener(x)}
+  if(la||filtreC==="fratrie"){foyer=x;deplier(x);const v=refaire(x);vFiche();!v&&filtreC==="fratrie"?cadrer():amener(x,!v)}
   else{centrerSur(x);calcul();dessiner();vFiche();amener(x,true)}
 }
+function cadrer(){const c=dessin.cartes,x0=Math.min(...c.map(k=>k.x)),x1=Math.max(...c.map(k=>k.x))+W,y0=Math.min(...c.map(k=>k.y))-60,y1=Math.max(...c.map(k=>k.y+k.h)),{w,h}=libre();
+  vk=Math.max(.32,Math.min(1.15,(w-40)/(x1-x0),(h-130)/(y1-y0)));vx=(w-(x0+x1)*vk)/2;vy=(h-60-(y0+y1)*vk)/2;poserVue()}
 function vArbre(){
   app.className="scene";
-  app.innerHTML=`<div id="plan"></div><div id="outils"><button data-o="plus" aria-label="Agrandir">+</button><button data-o="moins" aria-label="Réduire">−</button><button data-o="moi" aria-label="Revenir à moi" title="Revenir à moi">🏠</button>${document.fullscreenEnabled?'<button data-o="plein" aria-label="Plein écran, en paysage sur téléphone" title="Plein écran / paysage">⛶</button>':""}<button data-o="anniv" aria-label="Anniversaires" title="Anniversaires">🎂</button><button data-o="anecdotes" aria-label="Dernières anecdotes" title="Dernières anecdotes">💬</button><button data-o="imprimer" aria-label="Imprimer l'arbre affiché" title="Imprimer / PDF">🖨</button></div><aside id="fiche" hidden></aside>`;
+  app.innerHTML=`<div id="plan"></div><div id="bulle" hidden></div><div id="leg" aria-label="Couleurs des familles"></div><div id="outils"><button class="zz" data-o="moins" aria-label="Réduire">−</button><button class="zz" data-o="plus" aria-label="Agrandir">+</button>${document.fullscreenEnabled?`<button data-o="plein" aria-label="Plein écran, en paysage sur téléphone" title="Plein écran">${ic("plein")}</button>`:""}</div><aside id="fiche" hidden></aside>`;poignee();
   if(!vk)vk=innerWidth<700||innerHeight<520?.8:1;
   if(!P.has(foyer))foyer=D.moi;if(!racine||!P.has(racine))centrerSur(foyer);
   if(!dessin||!dessin.pose.has(foyer)){if(foyer!==racine)centrerSur(foyer);dessin=null}
@@ -249,7 +322,7 @@ async function pleinEcran(){
   try{if(document.fullscreenElement){await document.exitFullscreen();return}
     await document.documentElement.requestFullscreen();try{await screen.orientation.lock("landscape")}catch{}}catch{dire("Plein écran refusé par ce navigateur")}
 }
-addEventListener("resize",()=>{if(D&&vue==="arbre"&&dessin&&!edite&&!imprime)amener(foyer)});
+addEventListener("resize",()=>{if(D&&vue==="arbre"&&dessin&&!imprime)legende();if(D&&vue==="arbre"&&dessin&&!edite&&!imprime)amener(foyer)});
 /* Déplacer (souris, doigt), zoomer (molette, deux doigts) */
 {const pts=new Map();let bouge=false,dep=0;
 app.addEventListener("pointerdown",e=>{if(vue!=="arbre"||!D||e.target.closest("#fiche,#outils"))return;if(!pts.size){bouge=false;dep=0}pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
@@ -267,7 +340,7 @@ app.addEventListener("wheel",e=>{if(vue!=="arbre"||!D||e.target.closest("#fiche"
 /* ---- La fiche ---- */
 const peutModifier=x=>D.role==="admin"||(D.proches||[]).includes(x);
 function vFiche(){
-  const f=$("#fiche");if(!f)return;f.hidden=!ficheOuverte;if(!ficheOuverte)return;f.scrollTop=0;
+  const f=$("#fiche");if(!f)return;f.hidden=!ficheOuverte;app.classList.toggle("fiche-ouverte",ficheOuverte);if(!ficheOuverte)f.classList.remove("haute");if(!ficheOuverte)return;f.scrollTop=0;
   if(edite)return({ajout:vAjout,photo:vPhoto,liens:vLiens,album:vAlbum,anecdote:vAnecdote}[edite]||vEdition)(f);
   const x=foyer,p=P.get(x),li=lien(D.moi,x),manque='<span class="vide">à compléter</span>',grp=(t,l)=>l.length?`<h2>${t}</h2>${l.join("")}`:"";
   f.innerHTML=`<button class="x" data-o="fermer" aria-label="Fermer la fiche">✕</button>${p.f?`<button class="av gd" data-o="album" data-ph="${esc(x)}" aria-label="Ouvrir l'album">${image(x)}</button>`:""}<h1>${esc(nom(p))}</h1>
@@ -275,7 +348,8 @@ function vFiche(){
   <dl><dt>Naissance</dt><dd>${p.k?'<span class="mute">masquée (moins de 18 ans)</span>':esc(date(p.b,p.bb))||manque}</dd>
   <dt>Lieu</dt><dd>${p.k?'<span class="mute">masqué</span>':esc(p.bl)||manque}</dd>
   ${p.m?`<dt>Décès</dt><dd>${esc(date(p.d,p.db))||manque}</dd><dt>Lieu décès</dt><dd>${esc(p.dl)||manque}</dd>`:""}</dl>
-  <div class="acts">${peutModifier(x)?'<button class="btn" data-o="modifier">Modifier</button><button class="btn" data-o="ajout">Ajouter</button>':""}${p.fn||peutModifier(x)?`<button class="btn g" data-o="album">Photos${p.fn?" ("+Number(p.fn)+")":""}</button>`:""}${D.role==="admin"?'<button class="btn g" data-o="liens">Liens</button>':""}${x!==racine?'<button class="btn g" data-o="centrer">Son arbre seul</button>':""}${D.role==="admin"&&!p.m&&x!==D.moi?'<button class="btn g" data-o="inviter">Inviter</button>':""}</div>
+  <div class="acts">${peutModifier(x)?'<button class="btn" data-o="modifier">Modifier</button><button class="btn g" data-o="ajout">Ajouter</button>':""}${p.fn||peutModifier(x)?`<button class="btn g" data-o="album">Photos${p.fn?" ("+Number(p.fn)+")":""}</button>`:""}</div>
+  <details class="plus"><summary class="btn g">Plus…</summary><div class="acts">${origine(x)&&origine(x).k!==origine(famRef)?.k?`<button class="btn g" data-o="safamille">Voir sa famille en couleur</button>`:""}${x!==racine?'<button class="btn g" data-o="centrer">Son arbre seul</button>':""}${D.role==="admin"?'<button class="btn g" data-o="liens">Corriger les liens</button>':""}${D.role==="admin"&&!p.m&&x!==D.moi?'<button class="btn g" data-o="inviter">Inviter</button>':""}</div></details>
   ${p.k?"":`<h2>Anecdotes</h2><div id="anec" data-x="${esc(x)}"><p class="mute">Chargement…</p></div><button class="btn g" data-o="anecdote">Écrire une anecdote</button>`}
   ${grp("Parents",parents(x).map(y=>carte(y)))}
   ${grp("Unions",conjointsDe(x).map(([u,y])=>carte(y,[STATUT[D.unions?.[u]],vie(P.get(y))].filter(Boolean).join(" · "))))}
@@ -395,11 +469,31 @@ async function erreur(e){if(e.message==="refus"&&D&&!e.fin){ // droit retiré, o
   try{await recharger();edite=false;if(!ONG.some(o=>o[0]===vue)||vue==="invitations")vue="arbre";rendre();dire("Tu n'as pas ce droit");return}catch(z){if(z.message!=="refus"){dire("Connexion impossible. Vérifie internet puis réessaie.");return}}}
   if(e.message==="refus"){garde.ecrire("");entree("Ce lien n'est plus valable. Demande un nouveau lien à Rachid.")}else dire({donnees:"Une valeur n'est pas valable, vérifie la fiche",famille:"Tu peux corriger seulement ta famille proche",impossible:"Impossible : la fiche ou la demande a changé entre-temps",parents:"Cette personne a déjà des parents",deja:"Ces deux personnes sont déjà reliées",lien:"Ce lien n'est pas possible entre ces deux personnes",dabord:"Ajoute d'abord un parent",invite:"Cette personne a un accès : retire-le d'abord dans Invitations",dejaphoto:"Cette photo est déjà dans l'album",place:"Espace gratuit presque plein : supprime des photos ou passe par l'export",trop:"Trop de demandes en attente : Rachid doit d'abord les valider"}[e.message]||"Connexion impossible. Vérifie internet puis réessaie.")}
 
-const ONG=[["arbre","🌳","Arbre"],["cherche","🔍","Chercher"],["completer","✏️","À compléter"],["valider","✅","À valider"],["invitations","✉️","Invitations"]];
+const IC={arbre:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',cherche:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',completer:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',valider:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',anniv:'<path d="M4 21V13h16v8zM4 17c2 1.5 3 1.5 4 0 1 1.5 3 1.5 4 0 1 1.5 3 1.5 4 0 1 1.5 2 1.5 4 0M12 13V8M12 5V4"/>',anecdotes:'<path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/>',invitations:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',imprimer:'<path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/>',moi:'<path d="m3 11 9-8 9 8M6 9v11h12V9"/>',plein:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',menu:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const ONG=[["arbre","Arbre"],["cherche","Chercher"],["completer","À compléter",1],["valider","À valider"],["anniv","Anniversaires",1],["anecdotes","Anecdotes",1],["imprimer","Imprimer",1],["invitations","Invitations",1]];
 function onglets(){
-  $("#nav").hidden=false;const adm=D.role==="admin";
-  $("#nav div").innerHTML=ONG.filter(o=>o[0]!=="invitations"||adm).map(([v,i,t])=>`<button data-v="${v}" ${v===vue?'aria-current="page"':""}>${i}<br> ${v==="valider"&&!adm?"Mes corrections":t}${v==="valider"&&D.attente?` <span class="n">${Number(D.attente)}</span>`:""}</button>`).join("");
+  document.body.classList.remove("dehors");$("#nav").hidden=$("#haut").hidden=false;const adm=D.role==="admin",l=ONG.filter(o=>o[0]!=="invitations"||adm);
+  const b=([v,t,s],k)=>`<button class="${s&&!k?"sec":""}" ${v==="imprimer"?'data-o="imprimer"':`data-v="${v}"`} ${v===vue?'aria-current="page"':""}>${ic(v)}<span>${v==="valider"&&!adm?"Corrections":t}</span>${v==="valider"&&D.attente?`<span class="n" aria-label="${Number(D.attente)} en attente">${Number(D.attente)}</span>`:""}</button>`;
+  $("#nav div").innerHTML='<span class="ti">Arbre Mazouz</span>'+l.map(o=>b(o)).join("")+`<button class="pl" data-o="menu" aria-expanded="false" ${l.some(o=>o[2]&&o[0]===vue)?'aria-current="page"':""}>${ic("menu")}<span>Plus</span></button>`;
+  $("#menu").hidden=true;$("#menu").innerHTML=l.filter(o=>o[2]).map(o=>b(o,true)).join("");
+  if(!$("#qh")){
+    $("#haut").innerHTML=`<div class="ch"><input id="qh" class="inp" type="search" autocomplete="off" placeholder="Chercher une personne" aria-label="Chercher une personne"><div id="qr" hidden></div></div><label class="af"><span>Afficher</span><select id="fc" class="inp" aria-label="Qui afficher dans l'arbre">${FILTRES.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select></label><button class="btn g" data-o="moi" aria-label="Revenir à moi">${ic("moi")}<span>Revenir à moi</span></button>`;
+    const q=$("#qh"),z=$("#qr"),go=()=>{const m=plat(q.value).split(/\s+/).filter(Boolean);if(!m.length){z.hidden=true;return}
+      const l=[...P.values()].filter(p=>{const n=plat(nom(p));return m.every(w=>n.includes(w))}).sort((a,b)=>plat(b.p).startsWith(m[0])-plat(a.p).startsWith(m[0])||nom(a).localeCompare(nom(b),"fr")).slice(0,8);
+      z.innerHTML=l.map(p=>carte(p.id,filiation(p.id))).join("")||'<p class="mute" style="margin:6px">Personne à ce nom</p>';z.hidden=false};
+    q.oninput=go;q.onfocus=go;q.onkeydown=e=>{if(e.key==="Escape"){z.hidden=true;q.blur()}if(e.key==="Enter")z.querySelector("[data-p]")?.click()};
+    $("#fc").onchange=e=>{filtreC=e.target.value;montres.clear();if(vue!=="arbre"){aller("arbre");return}edite=false;const v=refaire(foyer);vFiche();filtreC==="fratrie"?cadrer():amener(foyer,!v)};
+  }
 }
+document.addEventListener("pointerdown",e=>{if($("#qr")&&!e.target.closest(".ch"))$("#qr").hidden=true;if(!e.target.closest("#menu,.pl"))$("#menu").hidden=true});
+// Survol : le nom complet en grand quand les cartes sont petites
+app.addEventListener("pointermove",e=>{const b=$("#bulle");if(!b||e.pointerType!=="mouse")return;const c=niveau()>1&&!e.buttons&&e.target.closest(".c");if(!c){b.hidden=true;return}
+  const p=P.get(c.dataset.c),r=app.getBoundingClientRect(),q=c.getBoundingClientRect();b.innerHTML=esc(nom(p))+`<small>${esc(vie(p))}</small>`;b.hidden=false;b.style.left=Math.max(120,Math.min(r.width-120,q.left+q.width/2-r.left))+"px";const h=q.top-r.top-8;b.style.top=(h<70?q.bottom-r.top+8+b.offsetHeight:h)+"px"});
+// Téléphone : tirer la fiche vers le haut ou vers le bas
+function poignee(){const f=$("#fiche");let y0=null;const met=()=>{if(!f.firstElementChild?.classList.contains("poi")){const d=document.createElement("div");d.className="poi";f.prepend(d)}};new MutationObserver(met).observe(f,{childList:true});
+  f.addEventListener("pointerdown",e=>{if(e.target.classList.contains("poi")){y0=e.clientY;e.target.setPointerCapture(e.pointerId)}});
+  f.addEventListener("pointerup",e=>{if(y0===null)return;const d=e.clientY-y0;y0=null;if(d<-25||Math.abs(d)<6&&!f.classList.contains("haute"))f.classList.add("haute");else if(f.classList.contains("haute"))f.classList.remove("haute");else if(d>25){ficheOuverte=edite=false;vFiche()}})}
 function rendre(){onglets();({arbre:vArbre,cherche:vCherche,completer:vCompleter,valider:vValider,invitations:vInvitations,anniv:vAnniv,import:vImport,export:vExport,anecdotes:vAnecdotes})[vue]();if(vue!=="arbre")app.scrollTop=0}
 function aller(v,x){
   history.pushState({v,x:x||foyer},"");edite=false;
@@ -411,15 +505,19 @@ addEventListener("hashchange",()=>{const c=lireCode(location.hash);if(c&&c!==cod
 document.addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;
   const d=b.dataset;
+  if(b.closest("#qr")){$("#qr").hidden=true;$("#qh").value=""}
   if(d.p||d.c){if(d.c&&dessin?.cartes.some(c=>c.dup&&c.id===d.c)&&b.classList.contains("dup")){choisir(d.c);amener(d.c,true)}else aller("arbre",d.p||d.c)}
   else if(d.v)aller(d.v);
+  else if(d.mq){montres.add(d.mq);const u=dessin.unions.find(u=>u.masque===d.mq);refaire(u.a.id);vFiche()}
+  else if(d.o==="menu"){const m=$("#menu");m.hidden=!m.hidden;b.setAttribute("aria-expanded",!m.hidden)}
+  else if(d.o==="safamille"){membresDe(foyer);refaire(foyer);vFiche()}
   else if(d.u){if(d.h)hautO.delete(d.u);else basO.has(d.u)?basO.delete(d.u):basO.add(d.u);
     const u=dessin.unions.find(u=>u.f===d.u);refaire(d.h?u.enfants[0].id:u.a.id);vFiche()}
   else if(d.m){famsE(d.m).forEach(f=>hautO.add(f));refaire(d.m);const f=famsE(d.m)[0],u=dessin.unions.find(u=>u.f===f);if(u?.a)amener(u.a.id)}
   else if(d.t){b.disabled=true;try{await rpc("arbre_traiter",{p_id:+d.i,p_action:d.t});await recharger();majArbre();if(vue==="valider")vValider()}catch(x){b.disabled=false;erreur(x)}}
   else if(d.o==="plus")zoomer(1.3);else if(d.o==="moins")zoomer(1/1.3);
-  else if(d.o==="moi"){centrerSur(D.moi);edite=false;calcul();dessiner();vFiche();amener(D.moi,true)}
-  else if(d.o==="plein")pleinEcran();else if(d.o==="anniv")aller("anniv");else if(d.o==="imprimer")imprimer();else if(d.o==="sauver")sauver(b);else if(d.o==="export"||d.o==="anecdotes")aller(d.o);
+  else if(d.o==="moi"){if(vue!=="arbre"){vue="arbre";history.pushState({v:vue,x:D.moi},"");rendre()}membresDe(D.moi);centrerSur(D.moi);edite=false;calcul();dessiner();vFiche();amener(D.moi,true)}
+  else if(d.o==="plein")pleinEcran();else if(d.o==="anniv")aller("anniv");else if(d.o==="imprimer"){if(vue!=="arbre")aller("arbre");imprimer()}else if(d.o==="sauver")sauver(b);else if(d.o==="export"||d.o==="anecdotes")aller(d.o);
   else if(d.gd){b.disabled=true;try{const g=await grande(+d.gd),z=boite();z.innerHTML=`<div class="vt"><b>Photo proposée</b><button data-fx class="btn g" aria-label="Fermer">✕</button></div><img class="vg" src="${esc(g)}" alt="Photo proposée">`}catch(x){erreur(x)}b.disabled=false}
   else if(d.dc){if(!d.ok){d.ok=1;b.textContent="Confirmer ?";return}b.disabled=true;try{await rpc("arbre_droits",{p_id:+d.dc,p_complet:d.on==="1"});vInvitations();dire(d.on==="1"?"Droits complets donnés":"Droits complets retirés")}catch(x){b.disabled=false;erreur(x)}}else if(d.o==="import")aller("import");
   else if(d.rel){relation=d.rel;vFiche()}else if(d.act)agirLien(b);
@@ -434,8 +532,8 @@ document.addEventListener("click",async e=>{
 });
 const lireCode=t=>(String(t).match(/[0-9a-f]{32}/i)||[""])[0].toLowerCase();
 function entree(t,retour){
-  D=null;$("#nav").hidden=true;
-  page(`<h1>🌳 Arbre Mazouz</h1><p>${esc(t||"Arbre privé, réservé à la famille.")}</p><form><label for="c" class="mute">Colle ton lien ou ton code d'invitation</label><input id="c" class="inp" autocomplete="off"><div class="acts"><button class="btn">Entrer</button>${retour?'<button type="button" class="btn g" id="ret">Annuler</button>':""}</div></form>`);
+  D=null;$("#nav").hidden=$("#haut").hidden=$("#menu").hidden=true;document.body.classList.add("dehors");
+  page(`<h1>Arbre Mazouz</h1><p>${esc(t||"Arbre privé, réservé à la famille.")}</p><form><label for="c" class="mute">Colle ton lien ou ton code d'invitation</label><input id="c" class="inp" autocomplete="off"><div class="acts"><button class="btn">Entrer</button>${retour?'<button type="button" class="btn g" id="ret">Annuler</button>':""}</div></form>`);
   if(retour)$("#ret").onclick=()=>ouvrir(garde.lire()||code);
   $("form").onsubmit=e=>{e.preventDefault();const c=lireCode($("#c").value);c?ouvrir(c):dire("Code non reconnu")};
 }
