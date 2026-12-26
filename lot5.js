@@ -1,6 +1,10 @@
 // Lot 5 : coordonnées, parenté, calendrier, nouveautés, choix de la langue
 /* ---- Langue ---- */
-const boutonsLangue=()=>Object.entries(LANGUES).map(([k,v])=>`<button class="btn ${k===(LG||"fr")?"":"g"}" data-lg="${k}" lang="${k}">${v}</button>`).join("");
+// Drapeaux dessinés : Windows n'affiche pas les drapeaux des émojis
+const DRAP={fr:'<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#0055A4" d="M0 0h10v20H0z"/><path fill="#EF4135" d="M20 0h10v20H20z"/>',ar:'<path fill="#C1272D" d="M0 0h30v20H0z"/><path fill="none" stroke="#006233" stroke-width="1.3" stroke-linejoin="miter" d="M15 4.200 18.410 14.690 9.480 8.210H20.520L11.590 14.690z"/>',nl:'<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#AE1C28" d="M0 0h30v6.670H0z"/><path fill="#21468B" d="M0 13.330h30V20H0z"/>'};
+const drap=k=>`<svg class="dr" viewBox="0 0 30 20" aria-hidden="true">${DRAP[k]}</svg>`;
+const drapeaux=()=>`<div class="drs" role="group" aria-label="Langue">${["fr","nl","ar"].map(k=>`<button data-lg="${k}" lang="${k}" title="${LANGUES[k]}" aria-label="${LANGUES[k]}" aria-pressed="${k===(LG||"fr")}">${drap(k)}</button>`).join("")}</div>`;
+const boutonsLangue=()=>Object.entries(LANGUES).map(([k,v])=>`<button class="btn ${k===(LG||"fr")?"":"g"}" data-lg="${k}" lang="${k}">${drap(k)}${v}</button>`).join("");
 function demanderLangue(){const d=boite();d.innerHTML=`<div class="vt"><b>Langue · اللغة · Taal</b>${LG?'<button data-fx class="btn g" aria-label="Fermer">✕</button>':""}</div><div class="liste">${boutonsLangue()}</div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lg]");if(b)choisirLangue(b.dataset.lg)});
 

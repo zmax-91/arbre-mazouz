@@ -443,6 +443,106 @@ Dans Chrome ou Edge, ouvre le menu du navigateur|في Chrome أو Edge، افت�
 Choisis « Installer » ou « Créer un raccourci »|اختر «تثبيت» أو «إنشاء اختصار»|Kies ‘Installeren’ of ‘Snelkoppeling maken’
 Garde cette fenêtre ouverte pendant ces étapes : elle prépare ton accès personnel.|أبقِ هذه النافذة مفتوحة أثناء هذه الخطوات: إنها تُعدّ دخولك الشخصي.|Laat dit venster open tijdens deze stappen: het bereidt je persoonlijke toegang voor.
 Appli installée|تم تثبيت التطبيق|App geïnstalleerd
+Un problème, une idée ?|مشكلة أو اقتراح؟|Een probleem of idee?
+Signaler une erreur ou un bug|الإبلاغ عن خطأ أو عطل|Een fout of bug melden
+Explique précisément ce qui s'est passé : la fiche concernée, ce que tu as fait et ce qui s'est affiché. Ajoute si possible une capture d'écran.|اشرح بدقة ما حدث: البطاقة المعنية، وما قمت به، وما ظهر على الشاشة. وأرفق لقطة شاشة إن أمكن.|Leg precies uit wat er gebeurde: om welke kaart het gaat, wat je deed en wat er op het scherm verscheen. Voeg zo mogelijk een schermafbeelding toe.
+Sur la capture, cache l'adresse de la page : elle peut contenir ton accès personnel.|أخفِ عنوان الصفحة في اللقطة: فقد يحتوي على رابط دخولك الشخصي.|Verberg het webadres op de afbeelding: daar kan je persoonlijke toegang in staan.
+Signaler par e-mail|الإبلاغ بالبريد الإلكتروني|Melden per e-mail
+Proposer une suggestion|تقديم اقتراح|Een suggestie doen
+Une idée pour améliorer ou compléter l'application ? Toutes les suggestions sont les bienvenues.|هل لديك فكرة لتحسين التطبيق أو إكماله؟ كل الاقتراحات مرحّب بها.|Heb je een idee om de app te verbeteren of aan te vullen? Alle suggesties zijn welkom.
+Proposer par e-mail|إرسال الاقتراح بالبريد الإلكتروني|Voorstellen per e-mail
+Ou écris directement à :|أو راسلنا مباشرة على:|Of schrijf rechtstreeks naar:
+erreur ou bug|خطأ أو عطل|fout of bug
+suggestion|اقتراح|suggestie
+Fiche concernée :|البطاقة المعنية:|Betreffende kaart:
+Ce que j'ai fait :|ما قمت به:|Wat ik deed:
+Ce qui s'est affiché :|ما ظهر على الشاشة:|Wat er verscheen:
+Téléphone ou ordinateur :|هاتف أو حاسوب:|Telefoon of computer:
+Mon idée :|فكرتي:|Mijn idee:
+Reprendre le nom du père :|أخذ اسم الأب العائلي:|Achternaam van vader overnemen:
+Reprendre le nom de la mère :|أخذ اسم الأم العائلي:|Achternaam van moeder overnemen:
+Reprendre le nom du parent :|أخذ الاسم العائلي للوالد(ة):|Achternaam van ouder overnemen:
+Nom repris : pense à enregistrer|أُخذ الاسم: لا تنس الحفظ|Naam overgenomen: vergeet niet op te slaan
+Donner ce nom à ses enfants sans nom :|إعطاء هذا الاسم للأبناء الذين ليس لهم اسم عائلي:|Deze naam geven aan kinderen zonder achternaam:
+Noms enregistrés|تم حفظ الأسماء|Namen opgeslagen
+décédé(e)|متوفى(ة)|overleden
+Enfant de|ابن(ة)|Kind van
+Union avec|الزواج مع|Relatie met
+Parent de|والد(ة)|Ouder van
+Détacher ne supprime personne. Tout peut être annulé dans « À valider ».|الفصل لا يحذف أي شخص. يمكن التراجع عن كل شيء في «للمصادقة».|Losmaken verwijdert niemand. Alles kan ongedaan worden gemaakt bij ‘Goed te keuren’.
+Aucun lien.|لا توجد روابط.|Geen verbanden.
+Fusionner avec un doublon|دمج مع بطاقة مكررة|Samenvoegen met een dubbele kaart
+Cette fiche est gardée. Elle récupère les liens et les infos manquantes de l'autre, qui disparaît.|تُحفظ هذه البطاقة وتأخذ الروابط والمعلومات الناقصة من الأخرى التي تختفي.|Deze kaart blijft. Ze neemt de verbanden en ontbrekende gegevens over van de andere, die verdwijnt.
+Prénom et nom du doublon|الاسم الشخصي والعائلي للبطاقة المكررة|Voor- en achternaam van de dubbele kaart
+Détacher de ces parents|فصل عن هذين الوالدين|Losmaken van deze ouders
+Lien retiré|أُزيل الرابط|Verband verwijderd
+: lien retiré|: أُزيل الرابط|: verband verwijderd
+Fiche supprimée|حُذفت البطاقة|Kaart verwijderd
+Doublon|البطاقة المكررة|Dubbele kaart
+fusionné dans cette fiche|دُمجت في هذه البطاقة|samengevoegd met deze kaart
+Voir en grand|عرض مكبّر|Groot bekijken
+Photo concernée|الصورة المعنية|Betreffende foto
+Photo proposée|الصورة المقترحة|Voorgestelde foto
+Photo désépinglée|أُلغي تثبيت الصورة|Foto losgemaakt
+Anecdote supprimée :|ذكرى محذوفة:|Anekdote verwijderd:
+Anecdote modifiée. Avant :|ذكرى معدّلة. قبل:|Anekdote gewijzigd. Vóór:
+Après :|بعد:|Na:
+Après|بعد|Na
+Avant|قبل|Voor
+Arbre très large : ferme des branches pour un texte plus lisible|الشجرة عريضة جدا: أغلق بعض الفروع ليصبح النص أوضح|Heel brede stamboom: sluit takken voor leesbaardere tekst
+Export complet|تصدير كامل|Volledige export
+Un fichier ZIP avec l'arbre à jour, toutes les photos, les souvenirs audio et les anecdotes. Sert de sauvegarde, et pour Ancestry en passant par RootsMagic. Les notes « visible par moi seul » n'y sont pas.|ملف ZIP يضم الشجرة المحدّثة وكل الصور والتسجيلات الصوتية والذكريات. يصلح كنسخة احتياطية، ولموقع Ancestry عبر RootsMagic. ولا يتضمن الملاحظات المرئية لي وحدي.|Een ZIP-bestand met de bijgewerkte stamboom, alle foto's, geluidsopnamen en anekdotes. Dient als back-up, en voor Ancestry via RootsMagic. Notities die alleen jij ziet zitten er niet in.
+Facultatif : photos d'origine|اختياري: الصور الأصلية|Optioneel: originele foto's
+Sur ton ordinateur, choisis le fichier Ancestry (.zip ou .ged) et le dossier Famille Mazouz_media. Sinon, l'export prend les photos de l'appli.|على حاسوبك، اختر ملف Ancestry (بصيغة zip أو ged) ومجلد Famille Mazouz_media. وإلا فسيأخذ التصدير صور التطبيق.|Kies op je computer het Ancestry-bestand (.zip of .ged) en de map Famille Mazouz_media. Anders gebruikt de export de foto's uit de app.
+Préparer l'export|تحضير التصدير|Export voorbereiden
+Fichier Ancestry|ملف Ancestry|Ancestry-bestand
+Dossier des photos|مجلد الصور|Map met foto's
+Fichier Ancestry lu.|تمت قراءة ملف Ancestry.|Ancestry-bestand gelezen.
+Fichier non reconnu.|ملف غير معروف.|Bestand niet herkend.
+Création du ZIP…|جارٍ إنشاء ملف ZIP…|ZIP wordt gemaakt…
+Export interrompu : vérifie internet, puis réessaie.|توقف التصدير: تحقق من الإنترنت ثم أعد المحاولة.|Export onderbroken: controleer je internet en probeer opnieuw.
+Photo précédente|الصورة السابقة|Vorige foto
+Photo suivante|الصورة التالية|Volgende foto
+Grande photo indisponible pour l'instant|الصورة الكبيرة غير متاحة حاليا|Grote foto nu niet beschikbaar
+La plus récente s'affichera|ستظهر أحدث صورة|De nieuwste wordt getoond
+Vider la corbeille|إفراغ السلة|Prullenbak legen
+Vider la corbeille ?|إفراغ السلة؟|Prullenbak legen?
+Impossible de revenir en arrière ensuite.|لا يمكن التراجع بعد ذلك.|Daarna kun je niet meer terug.
+Les photos et anecdotes de ces fiches seront effacées aussi.|ستُمحى أيضا صور هذه البطاقات وذكرياتها.|De foto's en anekdotes van deze kaarten worden ook gewist.
+Fiche supprimée définitivement|حُذفت البطاقة نهائيا|Kaart definitief verwijderd
+Corbeille vidée|أُفرغت السلة|Prullenbak geleegd
+Droits complets : la personne voit tout, modifie tout, valide et invite. Toi seul peux donner ou retirer ces droits.|صلاحيات كاملة: يرى الشخص كل شيء ويعدّله ويصادق ويدعو. أنت وحدك تمنح هذه الصلاحيات أو تسحبها.|Volledige rechten: de persoon ziet en wijzigt alles, keurt goed en nodigt uit. Alleen jij kunt deze rechten geven of intrekken.
+Photos Ancestry|صور Ancestry|Ancestry-foto's
+Ajoute d'un coup les photos téléchargées depuis Ancestry.|أضف دفعة واحدة الصور المحمّلة من Ancestry.|Voeg in één keer de foto's toe die je van Ancestry hebt gedownload.
+Importer les photos|استيراد الصور|Foto's importeren
+Sauvegarde|نسخة احتياطية|Back-up
+Export complet, avec photos|تصدير كامل مع الصور|Volledige export, met foto's
+Arbre et anecdotes seulement (.ged)|الشجرة والذكريات فقط (ged)|Alleen stamboom en anekdotes (.ged)
+Si ton code a été vu par quelqu'un, change-le : l'ancien ne marchera plus.|إذا رأى أحد رمزك فغيّره: لن يعمل الرمز القديم بعد ذلك.|Als iemand je code heeft gezien, verander hem: de oude werkt dan niet meer.
+C'est fait. Rien à saisir ici : cet appareil est déjà à jour. Copie ce lien et garde-le en lieu sûr : il sert à ouvrir l'arbre sur un autre appareil, et ne s'affichera plus.|تم. لا شيء تدخله هنا: هذا الجهاز محدّث. انسخ هذا الرابط واحفظه في مكان آمن: يُستعمل لفتح الشجرة على جهاز آخر ولن يظهر مجددا.|Klaar. Je hoeft hier niets in te vullen: dit apparaat is al bijgewerkt. Kopieer deze link en bewaar hem veilig: je gebruikt hem om de stamboom op een ander apparaat te openen, en hij wordt niet meer getoond.
+Voici ton accès à l'arbre de la famille. Lien personnel, ne le transmets pas :|هذا رابط دخولك إلى شجرة العائلة. إنه شخصي، فلا ترسله لأحد:|Dit is je toegang tot de familiestamboom. Persoonlijke link, stuur hem niet door:
+Droits complets donnés|مُنحت الصلاحيات الكاملة|Volledige rechten gegeven
+Droits complets retirés|سُحبت الصلاحيات الكاملة|Volledige rechten ingetrokken
+Plein écran refusé par ce navigateur|هذا المتصفح يرفض ملء الشاشة|Volledig scherm geweigerd door deze browser
+Doublon possible|تكرار محتمل|Mogelijk dubbel
+Déplacer ce lieu|نقل هذا المكان|Deze plaats verplaatsen
+Le nom des lieux est envoyé à OpenStreetMap pour les trouver, jamais le nom des personnes.|تُرسل أسماء الأماكن إلى OpenStreetMap للعثور عليها، ولا تُرسل أسماء الأشخاص أبدا.|Plaatsnamen worden naar OpenStreetMap gestuurd om ze te vinden, nooit namen van personen.
+Placer automatiquement|تحديد تلقائي|Automatisch plaatsen
+Placer à la main|تحديد يدوي|Handmatig plaatsen
+Touche la carte au bon endroit|اضغط على المكان الصحيح في الخريطة|Tik op de juiste plek op de kaart
+Lieu placé|حُدّد المكان|Plaats gezet
+Importer les photos Ancestry|استيراد صور Ancestry|Ancestry-foto's importeren
+Tu peux relancer l'import sans créer de doublon. À faire sur l'ordinateur où se trouvent les photos. Les originaux ne bougent pas : seules de petites copies sont envoyées.|يمكنك إعادة الاستيراد دون إنشاء تكرار. افعل ذلك على الحاسوب الذي توجد فيه الصور. تبقى الأصول في مكانها: تُرسل نسخ صغيرة فقط.|Je kunt opnieuw importeren zonder dubbele foto's. Doe dit op de computer waar de foto's staan. De originelen blijven staan: alleen kleine kopieën worden verstuurd.
+1. Le fichier Ancestry|1. ملف Ancestry|1. Het Ancestry-bestand
+Famille Mazouz.ged (dézippé) ou le .zip d'Ancestry|Famille Mazouz.ged (بعد فك الضغط) أو ملف zip من Ancestry|Famille Mazouz.ged (uitgepakt) of het .zip-bestand van Ancestry
+2. Le dossier des photos|2. مجلد الصور|2. De map met foto's
+Choisis Famille Mazouz_media. Le navigateur demande une confirmation : accepte.|اختر Famille Mazouz_media. سيطلب المتصفح تأكيدا: وافق.|Kies Famille Mazouz_media. De browser vraagt om bevestiging: ga akkoord.
+Importer|استيراد|Importeren
+Arrêter|إيقاف|Stoppen
+Non trouvées, à ajouter à la main|غير موجودة، تُضاف يدويا|Niet gevonden, handmatig toe te voegen
+Association des photos aux personnes…|جارٍ ربط الصور بالأشخاص…|Foto's worden aan personen gekoppeld…
+Fichier non reconnu : choisis Famille Mazouz.ged ou le .zip d'Ancestry.|ملف غير معروف: اختر Famille Mazouz.ged أو ملف zip من Ancestry.|Bestand niet herkend: kies Famille Mazouz.ged of het .zip-bestand van Ancestry.
+Aucune photo dans ce dossier.|لا توجد صور في هذا المجلد.|Geen foto's in deze map.
 première année|السنة الأولى|eerste jaar`;
 const DICO=new Map();if(LG==="ar"||LG==="nl")for(const l of TEXTES.split("\n")){const e=l.split("|");if(e.length!==3)console.warn("Traduction",l);DICO.set(e[0],e[LG==="ar"?1:2])}
 const AR=LG==="ar",tr2=(a,n)=>AR?a:n;
@@ -463,7 +563,16 @@ const MOTIFS=[
   [/^(\d+) fiches?(, 150 affichées)?$/,(_,n)=>tr2(n+" بطاقة",n+" kaarten")],[/^Manque : (.+)$/,(_,l)=>tr2("ينقص: ","Ontbreekt: ")+l.split(", ").map(T).join(tr2("، ",", "))],
   [/^Branche (.+)$/,(_,a)=>tr2("فرع ","Tak ")+a],[/^Famille (.+)$/,(_,a)=>tr2("عائلة ","Familie ")+a],[/^\+ (\d+) autres$/,(_,n)=>tr2("+ "+n+" أخرى","+ "+n+" andere")],[/^Photos \((\d+)\)$/,(_,n)=>T("Photos")+" ("+n+")"],
   [/^Union avec (.*)$/,(_,a)=>tr2("الزواج مع ","Relatie met ")+a],[/^(\d+) lieux ne sont pas encore sur la carte\.$/,(_,n)=>tr2(n+" أماكن ليست على الخريطة بعد.",n+" plaatsen staan nog niet op de kaart.")],[/^Enregistre la voix de (.+), ou un souvenir sur cette personne\. 10 minutes au plus\.$/,(_,a)=>tr2("سجّل صوت "+a+" أو ذكرى عن هذا الشخص. 10 دقائق على الأكثر.","Neem de stem van "+a+" op, of een herinnering aan deze persoon. Maximaal 10 minuten.")],[/^avec (.+)$/,(_,a)=>tr2("مع ","met ")+a],[/^Sera aussi parent de : (.+)$/,(_,a)=>tr2("سيكون أيضا والد: ","Wordt ook ouder van: ")+a],[/^Une anecdote sur (.+)$/,(_,a)=>tr2("ذكرى عن ","Een anekdote over ")+a],[/^(.+) : avant \/ après$/,(_,a)=>a+": "+T("Avant / après")],
+  [/^Détacher (.+)$/,(_,a)=>tr2("فصل ","")+a+tr2(""," losmaken")],[/^Lien : (.+) de$/,(_,a)=>tr2("الرابط: ","Verband: ")+T(a)+tr2(" لـ"," van")],[/^relié\(e\) comme (.+) de$/,(_,a)=>tr2("مرتبط(ة) بصفة ","gekoppeld als ")+T(a)+tr2(" لـ"," van")],[/^et (.+)$/,(_,a)=>tr2("و","en ")+a],
+  [/^Nouvelle photo : (.+)$/,(_,a)=>T("Nouvelle photo")+": "+a],[/^fusionnée avec (.+)$/,(_,a)=>tr2("دُمجت مع ","samengevoegd met ")+a],[/^(.+) \(× (\d+)\)$/,(_,a,n)=>T(a)+" (× "+n+")"],
+  [/^Espace utilisé : (\d+) Mo sur 500\.$/,(_,n)=>tr2("المساحة المستعملة: "+n+" من 500 ميغابايت.","Gebruikte ruimte: "+n+" van 500 MB.")],
+  [/^(\d+) photos d'origine trouvées\.$/,(_,n)=>tr2("عُثر على "+n+" صورة أصلية.",n+" originele foto's gevonden.")],[/^(\d+) photos dans le dossier\.$/,(_,n)=>tr2(n+" صورة في المجلد.",n+" foto's in de map.")],[/^Fichier lu : (\d+) personnes avec photo\.$/,(_,n)=>tr2("تمت قراءة الملف: "+n+" شخصا لهم صورة.","Bestand gelezen: "+n+" personen met foto.")],
+  [/^(Photo |Souvenir audio |)(\d+) sur (\d+)…( Garde cette page ouverte\.)?$/,(_,k,a,b,g)=>(k?T(k.trim())+" ":"")+a+tr2(" من "," van ")+b+"…"+(g?tr2(" أبقِ هذه الصفحة مفتوحة."," Laat deze pagina open."):"")],
+  [/^(\d+) nouvelles photos principales, (\d+) à passer en haute définition, (\d+) photos secondaires pour les albums(?:, (\d+) personnes sans photo trouvée)?\.$/,(_,a,b,c,d)=>tr2(`${a} صورة رئيسية جديدة، ${b} للتحويل إلى دقة عالية، ${c} صورة إضافية للألبومات${d?`، ${d} شخصا دون صورة`:""}.`,`${a} nieuwe hoofdfoto's, ${b} om te verbeteren naar hoge resolutie, ${c} extra foto's voor de albums${d?`, ${d} personen zonder gevonden foto`:""}.`)],
+  [/^Terminé : (\d+) photos envoyées(?:, (\d+) laissées telles quelles \(déjà là ou choisies par toi\))?\.(?: (\d+) en erreur\.)?(.*)$/,(_,a,b,c,z)=>tr2(`انتهى: أُرسلت ${a} صورة${b?`، وتُركت ${b} كما هي`:""}.${c?` ${c} بها خطأ.`:""}`,`Klaar: ${a} foto's verstuurd${b?`, ${b} ongewijzigd gelaten`:""}.${c?` ${c} met fouten.`:""}`)+(z?" "+T(z.trim()):"")],
+  [/^Terminé : (\d+) photos(?: et (\d+) souvenirs audio)?(?:, dont (\d+) d'origine)?(?:, (\d+) en erreur)?\.$/,(_,a,b,c,d)=>tr2(`انتهى: ${a} صورة${b?` و${b} تسجيلا صوتيا`:""}${c?`، منها ${c} أصلية`:""}${d?`، و${d} بها خطأ`:""}.`,`Klaar: ${a} foto's${b?` en ${b} geluidsopnamen`:""}${c?`, waarvan ${c} origineel`:""}${d?`, ${d} met fouten`:""}.`)],
   [/^(\d+)(?:er|re|e) sur (\d+)$/,(_,a,b)=>tr2(a+" من "+b,a+"e van "+b)],
+  [/^Confirmer pour (\d+) enfants :$/,(_,n)=>tr2("تأكيد لعدد الأبناء "+n+":","Bevestigen voor "+n+" kinderen:")],
   [/^p\. (\d+)$/,(_,n)=>tr2("ص "+n,"p. "+n)],[/^Génération (\d+)$/,(_,n)=>tr2("الجيل "+n,"Generatie "+n)],[/^(\d+) foyers$/,(_,n)=>tr2(n+" أسرة",n+" gezinnen")],[/^(\d+) personnes$/,(_,n)=>tr2(n+" شخصا",n+" personen")],[/^Livre prêt : (\d+) pages$/,(_,n)=>tr2("الكتاب جاهز: "+n+" صفحة","Boek klaar: "+n+" pagina's")],[/^Mise en pages (.+)$/,(_,n)=>tr2("ترتيب الصفحات ","Opmaak ")+n],[/^(Photos des albums|Photos|Anecdotes) (\d.*)$/,(_,a,n)=>T(a)+" "+n],[/^(\d+) sur 2000$/,(_,n)=>tr2(n+" من 2000",n+" van 2000")],[/^Optimisée : (.+)$/,(_,a)=>tr2("بعد التحسين: ","Geoptimaliseerd: ")+a],[/^(Naissance|Décès) \(noté « (.+) »\)$/,(_,a,b)=>T(a)+" («"+b+"»)"],[/^fusionnée avec (.+)$/,(_,a)=>tr2("مدمجة مع ","samengevoegd met ")+a],[/^Dernière visite le (.+)$/,(_,a)=>tr2("آخر زيارة ","Laatste bezoek ")+a],
   [/^(Prénom|Prénom en arabe|Métier|Ville actuelle|Nom|Sexe|Naissance|Lieu de naissance|Décédé\(e\)|Décès|Lieu du décès) :$/,(_,a)=>T(a)+":"],[/^Nouvelle personne :$/,()=>tr2("شخص جديد:","Nieuwe persoon:")],
   [/^Voir les parents (?:de |d')(.+)$/,(_,a)=>tr2("عرض والدي ","Toon ouders van ")+a],[/^Ouvrir : (\d+) enfants?$/,(_,n)=>tr2("فتح: "+n+" أبناء","Openen: "+n+" kinderen")],[/^Afficher (.+), masqué\(e\)$/,(_,a)=>tr2("عرض ","Toon ")+a],[/^(\d+) en attente$/,(_,n)=>tr2(n+" في الانتظار",n+" in afwachting")],

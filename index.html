@@ -17,13 +17,16 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 html,body{height:100%}
-body{height:100dvh;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr)/212px minmax(0,1fr);grid-template-areas:"nav haut" "nav app"}
+body{height:100dvh;overflow:hidden;display:grid;grid-template:auto auto minmax(0,1fr)/212px minmax(0,1fr);grid-template-areas:"nav titre" "nav haut" "nav app"}
 main{grid-area:app;min-height:0;min-width:0;overflow:auto;position:relative}
 body.dehors{display:block}body.dehors main{height:100%}
-#haut{grid-area:haut;display:flex;gap:10px;align-items:center;background:var(--card);border-bottom:1px solid var(--line);padding:9px 14px;padding-top:calc(9px + env(safe-area-inset-top));padding-right:calc(14px + env(safe-area-inset-right))}
+#haut{grid-area:haut;display:flex;gap:10px;align-items:center;background:var(--card);border-bottom:1px solid var(--line);padding:9px 14px;padding-right:calc(14px + env(safe-area-inset-right))}
 #haut .ch{position:relative;flex:1;max-width:460px;min-width:0}#haut .inp{margin:0}#qr{position:absolute;z-index:8;left:0;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(30,58,138,.18);padding:8px;display:grid;gap:6px;max-height:70vh;overflow:auto}
 #haut label.af{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;white-space:nowrap}#haut select{width:auto;color:var(--ink);font-size:15px}
 #haut .btn{white-space:nowrap;display:flex;gap:7px;align-items:center;margin-left:auto}#haut .btn~.btn{margin-inline-start:0!important;margin-left:0}
+#titre{grid-area:titre;display:flex;align-items:center;gap:6px 14px;background:var(--nuit);color:#fff;font-size:14px;padding:5px 14px;padding-top:calc(5px + env(safe-area-inset-top));padding-right:calc(14px + env(safe-area-inset-right))}#titre p{margin:0;flex:1;min-width:0}#titre button{display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.55);border-radius:99px;background:none;color:#fff;font-size:13px;padding:2px 12px;min-height:30px;position:relative;flex:none}#titre button::after{content:"";position:absolute;inset:-7px 0}#titre button:hover{background:rgba(255,255,255,.16)}
+.drs{display:flex;gap:4px;margin-left:auto}html[dir=rtl] .drs{margin-left:0;margin-right:auto}.drs~.btn{margin-inline-start:0!important;margin-left:0!important;margin-right:0!important}.drs button,#menu .drs button{display:grid;place-items:center;width:44px;min-height:44px;padding:0;border:2px solid transparent;border-radius:10px;background:none}.drs button:hover{background:var(--bg)}.drs button[aria-pressed=true]{border-color:var(--vert);background:var(--fond)}#menu .drs{margin:4px auto 0;gap:14px}#menu .drs button{width:60px}
+.dr{width:28px;height:19px;border-radius:3px;box-shadow:0 0 0 1px rgba(18,38,58,.22);display:block;flex:none}.btn .dr{display:inline-block;vertical-align:-4px;margin-inline-end:9px}
 .ic{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .page{max-width:680px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 30px}
 h1{font-size:22px;margin:4px 0 12px}h2{font-size:15px;margin:18px 0 6px;color:var(--mute);font-weight:600}
@@ -94,20 +97,20 @@ button.av{border:0;padding:0;cursor:pointer}.gal{display:grid;grid-template-colu
 .date{display:grid;grid-template-columns:64px 1fr 84px;gap:6px}
 fieldset{border:0;padding:0;margin:0}legend,form label{color:var(--mute);font-size:14px;padding:0}
 .coche{display:flex;gap:10px;align-items:center;min-height:44px}.coche input{width:22px;height:22px}
-.sec{display:grid}.grp summary{font-size:15px;margin:18px 0 6px;color:var(--mute);font-weight:600;cursor:pointer}
+.sect{display:grid}.grp summary{font-size:15px;margin:18px 0 6px;color:var(--mute);font-weight:600;cursor:pointer}
 /* Ordinateur : la fiche est resserrée pour tenir sans défiler. Le téléphone garde ses grands boutons */
 @media (min-width:761px) and (pointer:fine){
 #fiche{padding:12px 14px;font-size:14px;line-height:1.35;scrollbar-width:thin}#fiche .tete{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;padding-right:30px}#fiche .tete>div{min-width:0}#fiche .tete .av.gd{width:68px;height:68px;margin:0}#fiche h1{font-size:18px;line-height:1.2;margin:0 0 1px}#fiche .tete>h1{grid-column:1/-1}#fiche .x{top:4px;right:4px;width:36px;height:36px;font-size:18px}
 #fiche .mute{font-size:13px}#fiche .duag{font-size:19px;line-height:27px;padding:0 12px 3px;margin:3px 0 1px}#fiche dl{margin-top:9px;gap:2px 12px}
 #fiche .btn{min-height:32px;padding:4px 11px;font-size:13.5px;font-weight:600;border-radius:8px}#fiche .acts{gap:6px;margin-top:9px}#fiche .ba{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}#fiche .ba>.acts{display:contents}#fiche .ba>.plus{margin:0}#fiche .ba>.plus[open]{flex-basis:100%}
-#fiche h2,#fiche .grp summary{font-size:13px;margin:10px 0 4px}#fiche .sec{grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-top:8px}#fiche .sec h2{margin:0}#fiche .sec>div{grid-area:2/1/3/3}#fiche .sec>div:not(:empty){margin-top:3px}#fiche .sec>.btn{grid-area:1/2;min-height:28px;padding:2px 10px}#fiche .sec p{margin:0}#fiche .bloc{padding:8px 10px}
+#fiche h2,#fiche .grp summary{font-size:13px;margin:10px 0 4px}#fiche .sect{grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-top:8px}#fiche .sect h2{margin:0}#fiche .sect>div{grid-area:2/1/3/3}#fiche .sect>div:not(:empty){margin-top:3px}#fiche .sect>.btn{grid-area:1/2;min-height:28px;padding:2px 10px}#fiche .sect p{margin:0}#fiche .bloc{padding:8px 10px}
 #fiche .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#fiche .p{margin:0;min-height:0;padding:3px 8px 4px;border-top-width:3px;border-radius:8px;line-height:1.25}#fiche .p b{font-size:13px}#fiche .p small{font-size:11.5px}
 #fiche .inp{min-height:34px;padding:4px 8px;margin-bottom:6px;border-width:1px}#fiche .coche{min-height:32px}#fiche .coche input{width:18px;height:18px}#fiche form label,#fiche legend{font-size:13px}
 }
 @media (max-width:1000px){body{grid-template-columns:62px minmax(0,1fr)}nav{padding-left:calc(7px + env(safe-area-inset-left));padding-right:7px}nav .ti,nav button span:not(.n,.pt){display:none}nav button{justify-content:center;position:relative;padding:9px 0}nav .n,nav .pt{position:absolute;right:1px;top:1px}nav .n{padding:0 5px;font-size:11.5px}#haut .btn span,#haut .af span{display:none}}
 @media (max-width:760px) and (orientation:portrait){
-body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"haut" "app" "nav"}
-#haut{padding:7px 10px;padding-top:calc(7px + env(safe-area-inset-top))}#haut .ch,#haut .lgb{display:none}#haut .af{flex:1;min-width:0}#haut .af span{display:inline}#haut select{flex:1;min-width:0}
+body{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"titre" "haut" "app" "nav"}
+#haut{padding:7px 10px}#haut .ch,#haut .drs{display:none}#titre{font-size:12.5px;line-height:1.3;padding:5px 10px;padding-top:calc(5px + env(safe-area-inset-top))}#titre button{border:0;padding:0 6px}#titre button span{display:none}#haut .af{flex:1;min-width:0}#haut .af span{display:inline}#haut select{flex:1;min-width:0}
 nav{border-right:0;border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));overflow:visible}nav div{flex-direction:row;gap:2px}
 nav button{flex:1;flex-direction:column;gap:2px;padding:5px 2px;min-height:54px;font-size:12px;justify-content:center;text-align:center}nav button span:not(.n,.pt){display:block}nav button.sec{display:none}nav button.pl{display:flex}nav .n{right:18%;top:2px}
 #menu{left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom))}
@@ -115,9 +118,10 @@ nav button{flex:1;flex-direction:column;gap:2px;padding:5px 2px;min-height:54px;
 #fiche{left:0;top:auto;width:auto;height:50%;border-left:0;border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(30,58,138,.2);transition:height .2s;padding-top:0}#fiche.haute{height:94%}.fiche-ouverte #outils,.fiche-ouverte #leg{display:none}
 .poi{display:block;position:sticky;top:0;z-index:2;margin:0 -16px 4px;height:28px;background:var(--card);touch-action:none;cursor:grab;border-radius:18px 18px 0 0}.poi::before{content:"";position:absolute;left:50%;top:10px;width:48px;height:5px;margin-left:-24px;border-radius:9px;background:var(--line)}#fiche .x{top:18px}
 }
-@media (orientation:landscape) and (max-height:520px){#haut{padding-top:4px;padding-bottom:4px}#haut .inp{min-height:38px;padding:4px 10px}#haut .btn{min-height:38px;padding:4px 12px}nav button{min-height:38px;padding:5px 0}nav{padding-top:6px}#fiche{width:min(320px,44vw)}.fiche-ouverte #outils{right:calc(min(320px,44vw) + 12px)}#leg{display:none}}
+@media (orientation:landscape) and (max-height:520px){#haut{padding-top:4px;padding-bottom:4px}#titre{padding-top:2px;padding-bottom:2px;font-size:12px}#titre button{min-height:24px}#haut .inp{min-height:38px;padding:4px 10px}#haut .btn{min-height:38px;padding:4px 12px}nav button{min-height:38px;padding:5px 0}nav{padding-top:6px}#fiche{width:min(320px,44vw)}.fiche-ouverte #outils{right:calc(min(320px,44vw) + 12px)}#leg{display:none}}
 @media (prefers-reduced-motion:reduce){#fiche{transition:none}}
-#menu{position:fixed;z-index:7;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(30,58,138,.25);padding:10px;display:grid;gap:4px}#menu button{display:flex;gap:12px;align-items:center;border:0;background:none;border-radius:10px;min-height:48px;padding:8px 12px;font-size:16px;text-align:left}#menu button:hover{background:var(--bg)}
+@media (max-width:760px) and (orientation:portrait){#menu{grid-template-columns:1fr 1fr!important}#menu button{font-size:15px;gap:9px;padding:8px}#menu .drs{grid-column:1/-1}}
+#menu{max-height:calc(100dvh - 90px);overflow:auto;position:fixed;z-index:7;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(30,58,138,.25);padding:10px;display:grid;gap:4px}#menu button{display:flex;gap:12px;align-items:center;border:0;background:none;border-radius:10px;min-height:48px;padding:8px 12px;font-size:16px;text-align:left}#menu button:hover{background:var(--bg)}
 main.scene{direction:ltr}html[dir=rtl] :is(#fiche,#leg,#bulle,.l,.c){direction:rtl}html[dir=rtl] nav{border-right:0;border-left:1px solid var(--line)}html[dir=rtl] :is(.p,nav button,#menu button){text-align:right}html[dir=rtl] :is(.n,#haut .btn){margin-left:0;margin-right:auto}html[dir=rtl] #fiche .x{right:auto;left:8px}html[dir=rtl] #fiche h1{margin:0 0 2px 46px}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}.fl{display:flex;justify-content:center;padding:5px 0;color:var(--mute)}.fl span::before{content:"↓ "}.res{margin-bottom:12px;border-color:var(--vert)}.res p{font-size:18px}.lgb{padding:0 12px;min-height:44px}.pt{width:10px;height:10px;border-radius:50%;background:var(--ocre);margin-inline-start:auto}
 .rec{display:flex;gap:16px;align-items:center;margin:14px 0 4px}.rec b{font-size:24px;font-variant-numeric:tabular-nums}.puce{display:inline-flex;align-items:center;gap:4px;background:var(--fond);color:var(--nuit);border-radius:99px;padding:5px 12px}.puce button{border:0;background:none;min-width:30px;min-height:30px}
@@ -125,7 +129,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}.fl{display:fl
 #map{height:62vh;border-radius:14px;border:1px solid var(--line);z-index:0}#map.vise,#map.vise *{cursor:crosshair!important}.leaflet-marker-icon.rond{background:var(--vert);color:#fff;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(30,58,138,.4);display:grid;place-items:center;font:700 14px system-ui}.pop{display:grid;gap:2px;margin:6px 0}.pop button{border:0;background:none;color:var(--vert);text-align:start;min-height:34px;font-size:15px;padding:2px 0}
 [hidden]{display:none!important}
 @media print{:root{--bg:#fff}
-*{print-color-adjust:exact;-webkit-print-color-adjust:exact}nav,#haut,#menu,#bulle,#outils,#leg,#fiche,#msg,#rev,.sg.mq,.t{display:none!important}html,body{height:auto}body{display:block;overflow:visible}main.scene{width:1500px;height:1030px;overflow:hidden}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}nav,#titre,#haut,#menu,#bulle,#outils,#leg,#fiche,#msg,#rev,.sg.mq,.t{display:none!important}html,body{height:auto}body{display:block;overflow:visible}main.scene{width:1500px;height:1030px;overflow:hidden}
 body.livre main{overflow:visible;height:auto}body.livre .nonimp{display:none}body.livre .page{max-width:none;margin:0;padding:0}body.livre #livre{zoom:1!important}body.livre .fe{margin:0;box-shadow:none;border:0;break-after:page}body.livre .fe:last-child{break-after:auto}}
 #livre{--b:#2563EB}.fe{width:210mm;height:297mm;box-sizing:border-box;padding:14mm 16mm 11mm;background:#fff;color:#12263A;display:flex;flex-direction:column;margin:0 0 18px;box-shadow:0 3px 14px rgba(30,58,138,.18);font-size:10.5pt;line-height:1.4;overflow:hidden;break-inside:avoid}#livre.mes{position:absolute;visibility:hidden;left:0;top:0}
 .fe>header{height:9mm;font-size:9.5pt;color:#52657A;border-bottom:.4mm solid var(--b);margin-bottom:6mm;flex:none}.fe .co{flex:1;min-height:0;position:relative}.fe>footer{height:8mm;text-align:center;color:#52657A;font-size:9.5pt;padding-top:3mm;flex:none}
@@ -142,20 +146,22 @@ body.livre main{overflow:visible;height:auto}body.livre .nonimp{display:none}bod
 <body class="dehors">
 <main id="app"><p class="page">Chargement…</p></main>
 <nav id="nav" hidden aria-label="Menu"><div></div></nav>
+<div id="titre" hidden></div>
 <header id="haut" hidden></header>
 <div id="menu" hidden></div>
 <div id="msg" role="status" hidden></div>
-<script src="langues.js?v=19"></script>
-<script src="arbre.js?v=19"></script>
-<script src="actions.js?v=19"></script>
-<script src="photos.js?v=19"></script>
-<script src="album.js?v=19"></script>
-<script src="raw.js?v=19"></script>
-<script src="lot5.js?v=19"></script>
-<script src="corbeille.js?v=19"></script>
-<script src="lot6.js?v=19"></script>
-<script src="livre.js?v=19"></script>
-<script src="installer.js?v=19"></script>
+<script src="langues.js?v=22"></script>
+<script src="arbre.js?v=22"></script>
+<script src="actions.js?v=22"></script>
+<script src="photos.js?v=22"></script>
+<script src="album.js?v=22"></script>
+<script src="raw.js?v=22"></script>
+<script src="lot5.js?v=22"></script>
+<script src="corbeille.js?v=22"></script>
+<script src="lot6.js?v=22"></script>
+<script src="livre.js?v=22"></script>
+<script src="installer.js?v=22"></script>
+<script src="noms.js?v=22"></script>
 <script>
 // Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
 const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
@@ -409,7 +415,7 @@ function vFiche(){
   <div class="ba"><div class="acts">${peutModifier(x)?'<button class="btn" data-o="modifier">Modifier</button><button class="btn g" data-o="ajout">Ajouter</button>':""}${p.fn||peutModifier(x)?`<button class="btn g" data-o="album">Photos${p.fn?" ("+Number(p.fn)+")":""}</button>`:""}${!fratrie(x).length?"":seuleFratrie?`<button class="btn g" data-o="toutarbre">Revenir à l'arbre</button>`:`<button class="btn g" data-o="fratrie">${x===D.moi?"Voir mes frères et sœurs":"Voir ses frères et sœurs"}</button>`}</div>
   <details class="plus"><summary class="btn g">Plus…</summary><div class="acts">${x!==D.moi?'<button class="btn g" data-o="parente">Comment on est liés ?</button>':""}${origine(x)&&origine(x).k!==origine(famRef)?.k?`<button class="btn g" data-o="safamille">Voir sa famille en couleur</button>`:""}${x!==racine?'<button class="btn g" data-o="centrer">Son arbre seul</button>':""}${D.role==="admin"?'<button class="btn g" data-o="liens">Corriger les liens</button>':""}${D.role==="admin"&&x!==D.moi?'<button class="btn g sup" data-o="supprimer">Supprimer</button>':""}${D.role==="admin"&&!p.m&&x!==D.moi?'<button class="btn g" data-o="inviter">Inviter</button>':""}</div></details></div>
   ${p.c||x===D.moi&&!mineur(p)?`<h2>${x===D.moi?"Mes coordonnées":"Coordonnées"}</h2><div id="cont" data-x="${esc(x)}"><p class="mute">Chargement…</p></div>`:""}
-  ${p.k?"":`<div class="sec"><h2>Anecdotes</h2><div id="anec" data-x="${esc(x)}"><p class="mute">Chargement…</p></div><button class="btn g" data-o="anecdote">Écrire une anecdote</button></div><div class="sec"><h2>Souvenirs audio</h2><div id="sons" data-x="${esc(x)}"></div><button class="btn g" data-o="audio">Enregistrer un souvenir</button></div>`}
+  ${p.k?"":`<div class="sect"><h2>Anecdotes</h2><div id="anec" data-x="${esc(x)}"><p class="mute">Chargement…</p></div><button class="btn g" data-o="anecdote">Écrire une anecdote</button></div><div class="sect"><h2>Souvenirs audio</h2><div id="sons" data-x="${esc(x)}"></div><button class="btn g" data-o="audio">Enregistrer un souvenir</button></div>`}
   ${grp("Parents",parents(x).map(y=>carte(y)))}
   ${grp("Unions",conjointsDe(x).sort((a,b)=>exU(b[0])-exU(a[0])).map(([u,y])=>carte(y,[exU(u)?(D.unions[u]==="divorces"?"Divorcé":"Séparé")+(p.s==="F"?"e":p.s==="M"?"":"(e)")+" "+de(prenom(P.get(y))):STATUT[D.unions?.[u]],vie(P.get(y))].filter(Boolean).join(" · "))))}
   ${grp("Enfants",enfantsDe(x).map(y=>{const o=parents(y).find(z=>z!==x);return carte(y,[vie(P.get(y)),conjointsDe(x).length>1&&o?"avec "+prenom(P.get(o)):""].filter(Boolean).join(" · "))}))}
@@ -421,7 +427,7 @@ function ajuster(f){if(!serre.matches||edite||f.hidden||f.dataset.main)return;fo
 const champDate=(id,t,iso,brut)=>{const[a,m,j]=(iso||"").split("-");return`<fieldset><legend>${t}${brut?` (noté « ${esc(brut)} »)`:""}</legend><div class="date"><input class="inp" id="${id}j" inputmode="numeric" maxlength="2" placeholder="Jour" aria-label="Jour" value="${j?+j:""}"><select class="inp" id="${id}m" aria-label="Mois"><option value="">Mois</option>${MOIS.map((n,i)=>`<option value="${i+1}" ${+m===i+1?"selected":""}>${n}</option>`).join("")}</select><input class="inp" id="${id}a" inputmode="numeric" maxlength="4" placeholder="Année" aria-label="Année" value="${a||""}"></div></fieldset>`};
 function vEdition(f){
   const p=P.get(foyer),t=(id,l,v)=>`<label for="${id}">${l}</label><input class="inp" id="${id}" maxlength="120" autocomplete="off" value="${esc(v)}">`;
-  f.innerHTML=`<h1>Modifier</h1><form>${t("ep","Prénom",p.p)}${t("ea","Prénom en arabe",p.pa).replace("<input","<input dir='rtl' lang='ar'")}${t("en","Nom",p.n)}
+  f.innerHTML=`<h1>Modifier</h1><form>${t("ep","Prénom",p.p)}${t("ea","Prénom en arabe",p.pa).replace("<input","<input dir='rtl' lang='ar'")}${t("en","Nom",p.n)}${reprendreNom(p.id)}
   <label for="es">Sexe</label><select class="inp" id="es"><option value="">Non précisé</option><option value="M">Homme</option><option value="F">Femme</option></select>
   ${champDate("b","Naissance",p.b,p.bb)}${t("ebl","Lieu de naissance",p.bl)}${t("emt","Métier",p.mt)}${t("evi","Ville actuelle",p.vi)}<p class="mute">Métier et ville : visibles par la famille proche seulement.</p>
   <label class="coche"><input type="checkbox" id="em" ${p.m?"checked":""}> Personne décédée</label>
@@ -518,7 +524,7 @@ const adresse=c=>location.origin+location.pathname+"#"+c;
 async function inviter(x,b){
   b.disabled=true;
   try{const c=await rpc("arbre_inviter",{p_personne:x}),d=document.createElement("div");d.style.marginTop="12px";b.closest(".acts").after(d);b.remove();
-    montrerLien(d,adresse(c),"Lien personnel, affiché une seule fois","Voici ton accès à l'arbre de la famille. Lien personnel, ne le transmets pas :")}
+    montrerLien(d,adresse(c),"Lien personnel, affiché une seule fois",T("Voici ton accès à l'arbre de la famille. Lien personnel, ne le transmets pas :"))}
   catch(e){b.disabled=false;erreur(e)}
 }
 async function changerCode(b){
@@ -535,12 +541,12 @@ const IC={installer:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path 
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 const ONG=[["arbre","Arbre"],["cherche","Chercher"],["completer","À compléter",1],["valider","À valider"],["parente","Parenté",1],["anniv","Anniversaires",1],["anecdotes","Anecdotes",1],["carte","Carte",1],["quiz","Quiz",1],["livre","Livre",1],["nouveautes","Nouveautés",1],["imprimer","Imprimer",1],["invitations","Invitations",1],["corbeille","Corbeille",1],["installer","Installer l'appli",1]];
 function onglets(){
-  document.body.classList.remove("dehors");$("#nav").hidden=$("#haut").hidden=false;const adm=D.role==="admin",l=ONG.filter(o=>(!["invitations","corbeille"].includes(o[0])||adm)&&(o[0]!=="installer"||!installee()));
+  document.body.classList.remove("dehors");$("#nav").hidden=$("#haut").hidden=$("#titre").hidden=false;const adm=D.role==="admin",l=ONG.filter(o=>(!["invitations","corbeille"].includes(o[0])||adm)&&(o[0]!=="installer"||!installee()));
   setTimeout(majRetour);const b=([v,t,s],k)=>`<button class="${s&&!k?"sec":""}" ${["imprimer","installer"].includes(v)?`data-o="${v}"`:`data-v="${v}"`} ${v===vue?'aria-current="page"':""}>${ic(v)}<span>${v==="valider"&&!adm?"Corrections":t}</span>${v==="valider"&&D.attente?`<span class="n" aria-label="${Number(D.attente)} en attente">${Number(D.attente)}</span>`:""}${v==="nouveautes"&&D.neuf>vuJusqua()?'<span class="pt"></span>':""}</button>`;
   $("#nav div").innerHTML='<span class="ti">Arbre Mazouz</span>'+l.map(o=>b(o)).join("")+`<button class="pl" data-o="menu" aria-expanded="false" ${l.some(o=>o[2]&&o[0]===vue)?'aria-current="page"':""}>${ic("menu")}<span>Plus</span></button>`;
-  $("#menu").hidden=true;$("#menu").innerHTML=l.filter(o=>o[2]).map(o=>b(o,true)).join("")+`<button data-o="langue">${ic("langue")}<span>Langue</span></button>`;
+  $("#menu").hidden=true;$("#menu").innerHTML=l.filter(o=>o[2]).map(o=>b(o,true)).join("")+`<button data-o="signaler">${ic("anecdotes")}<span>Un problème, une idée ?</span></button>`+drapeaux();bandeau();
   if(!$("#qh")){
-    $("#haut").innerHTML=`<div class="ch"><input id="qh" class="inp" type="search" autocomplete="off" placeholder="Chercher une personne" aria-label="Chercher une personne"><div id="qr" hidden></div></div><button class="sw" id="fc" role="switch" aria-checked="true" title="Montrer ou cacher les maris et femmes"><i></i><span>Conjoints</span></button><button class="btn g lgb" data-o="langue" aria-label="Langue" title="Langue">${ic("langue")}</button><button class="btn g" data-o="retour" aria-label="Retour" title="Revenir à la personne vue juste avant">${ic("retour")}<span>Retour</span></button><button class="btn g" data-o="moi" aria-label="Revenir à moi" title="Revenir à moi">${ic("moi")}<span>Moi</span></button>`;
+    $("#haut").innerHTML=`<div class="ch"><input id="qh" class="inp" type="search" autocomplete="off" placeholder="Chercher une personne" aria-label="Chercher une personne"><div id="qr" hidden></div></div><button class="sw" id="fc" role="switch" aria-checked="true" title="Montrer ou cacher les maris et femmes"><i></i><span>Conjoints</span></button>${drapeaux()}<button class="btn g" data-o="retour" aria-label="Retour" title="Revenir à la personne vue juste avant">${ic("retour")}<span>Retour</span></button><button class="btn g" data-o="moi" aria-label="Revenir à moi" title="Revenir à moi">${ic("moi")}<span>Moi</span></button>`;
     const q=$("#qh"),z=$("#qr"),go=()=>{const m=plat(q.value).split(/\s+/).filter(Boolean);if(!m.length){z.hidden=true;return}
       const l=[...P.values()].filter(p=>{const n=plat(tous(p));return m.every(w=>n.includes(w))}).sort((a,b)=>plat(b.p).startsWith(m[0])-plat(a.p).startsWith(m[0])||nom(a).localeCompare(nom(b),"fr")).slice(0,8);
       z.innerHTML=l.map(p=>carte(p.id,filiation(p.id))).join("")||'<p class="mute" style="margin:6px">Personne à ce nom</p>';z.hidden=false};
@@ -573,6 +579,9 @@ document.addEventListener("click",async e=>{
   else if(d.v)aller(d.v);
   else if(d.mq){caches.delete(d.mq);montres.add(d.mq);const u=dessin.unions.find(u=>u.masque===d.mq);refaire(u.a.id);vFiche()}
   else if(d.cq){const u=dessin.unions.find(u=>u.f===d.cq),a=u.a.id,c=u.b.id,z=u.haut&&membres.has(c)&&!membres.has(a)?a:c,g=z===a?c:a;caches.add(z);montres.delete(z);if(foyer===z)foyer=g;const v=refaire(g);if(!dessin.pose.has(foyer)){foyer=g;dessiner()}vFiche();if(!v)amener(foyer,true);dire((STATUT[D.unions?.[d.cq]]||"Statut non précisé")+" · Conjoint caché, le signe le fait revenir")}
+  else if(d.o==="signaler"){$("#menu").hidden=true;signaler()}
+  else if(d.nm!==undefined){$("#en").value=d.nm;$("#en").focus();dire("Nom repris : pense à enregistrer")}
+  else if(d.o==="nomenfants")nommerEnfants(b);
   else if(d.o==="installer"){$("#menu").hidden=true;installer()}
   else if(d.o==="retour"){if(history.state?.n>0)history.back()}
   else if(d.o==="fratrie"){modeFratrie(true);noter("arbre",foyer,true)}else if(d.o==="toutarbre"){modeFratrie(false);noter("arbre",foyer)}
@@ -602,7 +611,7 @@ document.addEventListener("click",async e=>{
 });
 const lireCode=t=>(String(t).match(/[0-9a-f]{32}/i)||[""])[0].toLowerCase();
 function entree(t,retour){
-  D=null;$("#nav").hidden=$("#haut").hidden=$("#menu").hidden=true;document.body.classList.add("dehors");
+  D=null;$("#nav").hidden=$("#haut").hidden=$("#titre").hidden=$("#menu").hidden=true;document.body.classList.add("dehors");
   page(`<h1>Arbre Mazouz</h1><p>${esc(t||"Arbre privé, réservé à la famille.")}</p><form><label for="c" class="mute">Colle ton lien ou ton code d'invitation</label><input id="c" class="inp" autocomplete="off"><div class="acts"><button class="btn">Entrer</button>${retour?'<button type="button" class="btn g" id="ret">Annuler</button>':""}</div></form>`);
   app.firstElementChild.insertAdjacentHTML("beforeend",`<div class="acts" style="margin-top:26px">${boutonsLangue()}</div>`);
   if(retour)$("#ret").onclick=()=>ouvrir(garde.lire()||code);
