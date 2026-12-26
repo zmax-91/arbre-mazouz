@@ -398,6 +398,14 @@ Dans la fenêtre d'impression, choisis « Enregistrer au format PDF », sans mar
 Aucun foyer avec enfants : choisis une autre personne.|لا توجد أسرة لها أبناء: اختر شخصا آخر.|Geen gezin met kinderen: kies een andere persoon.
 L'arbre en bref|الشجرة باختصار|De stamboom in het kort
 Index des noms|فهرس الأسماء|Namenregister
+JPG, PNG, HEIC, TIFF, WebP, RAW (NEF, CR2, ARW, DNG…) : converti en JPG automatiquement.|JPG وPNG وHEIC وTIFF وWebP وRAW: تُحوَّل تلقائيا إلى JPG.|JPG, PNG, HEIC, TIFF, WebP, RAW: automatisch omgezet naar JPG.
+Conversion de la photo…|جارٍ تحويل الصورة…|Foto wordt omgezet…
+Pas de connexion : réessaie|لا يوجد اتصال: أعد المحاولة|Geen verbinding: probeer opnieuw
+RAW converti en JPG.|حُوّل RAW إلى JPG.|RAW omgezet naar JPG.
+HEIC converti en JPG.|حُوّل HEIC إلى JPG.|HEIC omgezet naar JPG.
+TIFF converti en JPG.|حُوّل TIFF إلى JPG.|TIFF omgezet naar JPG.
+RAW converti, mais son aperçu est petit : un export JPG sera plus net.|حُوّل RAW لكن الصورة المضمّنة صغيرة: تصدير JPG أوضح.|RAW omgezet, maar het voorbeeld is klein: een JPG-export is scherper.
+Ce RAW ne contient pas d'aperçu JPG : exporte-le en JPG|لا يحتوي هذا RAW على صورة JPG: صدّره بصيغة JPG|Deze RAW bevat geen JPG-voorbeeld: exporteer als JPG
 première année|السنة الأولى|eerste jaar`;
 const DICO=new Map();if(LG==="ar"||LG==="nl")for(const l of TEXTES.split("\n")){const e=l.split("|");if(e.length!==3)console.warn("Traduction",l);DICO.set(e[0],e[LG==="ar"?1:2])}
 const AR=LG==="ar",tr2=(a,n)=>AR?a:n;

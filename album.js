@@ -63,17 +63,18 @@ function dateExif(b){ // date de prise de vue inscrite dans un JPEG
 }
 const lireDebut=async f=>{try{return dateExif(await f.slice(0,262144).arrayBuffer())}catch{return""}};
 const ouvrirImage=f=>new Promise((a,b)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);a(i)};i.onerror=()=>{URL.revokeObjectURL(u);b()};i.src=u});
-function source(im,rot){const L=im.naturalWidth||im.width,H2=im.naturalHeight||im.height,k=Math.min(1,4000/Math.max(L,H2)),l=L*k,h=H2*k,[c,g]=rot%2?toile(h,l):toile(l,h);g.translate(c.width/2,c.height/2);g.rotate(rot*Math.PI/2);g.drawImage(im,-l/2,-h/2,l,h);return c}
+function source(im,rot){const L=im.naturalWidth||im.width,H2=im.naturalHeight||im.height,k=Math.min(1,4000/Math.max(L,H2)),l=L*k,h=H2*k,[c,g]=rot%2?toile(h,l):toile(l,h);g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.translate(c.width/2,c.height/2);g.rotate(rot*Math.PI/2);g.drawImage(im,-l/2,-h/2,l,h);return c}
 
 /* ---- Ajouter une photo : 1. rogner, 2. cadrer la vignette ---- */
 function vPhoto(f){
   const x=foyer;let im=null,fic=null,rot=0,src=null,R=null,car=false,prise="";
   const etape1=()=>{
-    f.innerHTML=`<h1>Nouvelle photo ${esc(de(prenom(P.get(x))))}</h1><label for="pf" class="mute">Prends une photo ou choisis-en une</label><input class="inp" type="file" id="pf" accept="image/*">
+    f.innerHTML=`<h1>Nouvelle photo ${esc(de(prenom(P.get(x))))}</h1><label for="pf" class="mute">Prends une photo ou choisis-en une</label><input class="inp" type="file" id="pf" accept="image/*,.heic,.heif,.tif,.tiff,${EXT_RAW.map(e=>"."+e).join(",")}"><p class="mute" id="pw">JPG, PNG, HEIC, TIFF, WebP, RAW (NEF, CR2, ARW, DNG…) : converti en JPG automatiquement.</p>
     <div id="rog" hidden><p class="mute">Tire les coins pour rogner, glisse pour déplacer.</p><canvas id="cr" class="ed" aria-label="Zone à garder"></canvas><div class="acts"><button class="btn g" data-z="tout">Tout garder</button><button class="btn g" data-z="car" aria-pressed="false">Carré</button><button class="btn g" data-z="rot">↻ Tourner</button></div></div>
     <div class="acts"><button class="btn" id="sv" disabled>Suivant</button><button class="btn g" data-o="album">Annuler</button></div>
     <p class="mute">La taille et la qualité sont réglées automatiquement.</p>`;
-    $("#pf").onchange=async e=>{const g=e.target.files[0];if(!g)return;try{im=await ouvrirImage(g)}catch{dire("Image illisible : essaie en JPG ou PNG");return}if(!$("#rog"))return;fic=g;rot=0;car=false;prise=await lireDebut(g);if($("#rog"))monter()};
+    $("#pf").onchange=async e=>{const g=e.target.files[0];if(!g)return;let q;$("#pw").textContent="Conversion de la photo…";try{q=await ouvrirPhoto(g)}catch(z){if($("#pw")){$("#pw").textContent="";e.target.value=""}dire(z.message==="reseau"?"Pas de connexion : réessaie":estRaw(g)?"Ce RAW ne contient pas d'aperçu JPG : exporte-le en JPG":"Image illisible : essaie en JPG ou PNG");return}if(!$("#rog"))return;
+      im=q.im;$("#pw").textContent=q.petit?"RAW converti, mais son aperçu est petit : un export JPG sera plus net.":q.type?q.type+" converti en JPG.":"";fic=g;rot=q.rot;car=false;prise=q.date;if($("#rog"))monter()};
     f.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const z=b.dataset.z;if(z==="rot"){rot=(rot+1)%4;monter();return}
       if(z==="car"){car=!car;b.setAttribute("aria-pressed",car);b.textContent=car?"Carré ✓":"Carré"}else{car=false;const q=f.querySelector('[data-z=car]');q.textContent="Carré";q.setAttribute("aria-pressed",false)}R=z==="tout"?tout():car?carre():R;dess()});
     $("#sv").onclick=()=>{const[c,g]=toile(R.l,R.h);g.drawImage(src,R.x,R.y,R.l,R.h,0,0,c.width,c.height);etape2(c)};
