@@ -122,7 +122,7 @@ function imprimer(){
   const av=[vx,vy,vk],L=1500,Ht=1030;vk=Math.min(1.2,L/(x1-x0),Ht/(y1-y0));vx=-x0*vk+(L-(x1-x0)*vk)/2;vy=-y0*vk;imprime=true;poserVue();
   addEventListener("afterprint",()=>{[vx,vy,vk]=av;imprime=false;poserVue()},{once:true});
   if(vk<.35)dire("Arbre très large : ferme des branches pour un texte plus lisible");
-  setTimeout(()=>print(),60);
+  formatPage("A3 landscape;margin:8mm");setTimeout(()=>print(),60);
 }
 
 /* ---- Sauvegarde au format GEDCOM (relisible par Ancestry, Geneanet...) ---- */

@@ -381,10 +381,27 @@ Aucun lieu noté pour l'instant.|لا توجد أماكن مسجلة بعد.|Nog
 Ouvrir l'album|فتح الألبوم|Album openen
 Zoom in|تكبير|Inzoomen
 Zoom out|تصغير|Uitzoomen
+Livre|الكتاب|Boek
+Livre de famille|كتاب العائلة|Familieboek
+Titre du livre|عنوان الكتاب|Titel van het boek
+Quelle partie de la famille ?|أي جزء من العائلة؟|Welk deel van de familie?
+Les descendants d'une personne|ذرية شخص|De nakomelingen van een persoon
+Descendants de|ذرية|Nakomelingen van
+Photos des albums|صور الألبومات|Foto's uit de albums
+Métiers|المهن|Beroepen
+Moins de 18 ans : sans date ni photo|أقل من 18 سنة: بدون تاريخ ولا صورة|Jonger dan 18: zonder datum of foto
+Plusieurs foyers par page, pour économiser le papier|عدة أسر في الصفحة، لتوفير الورق|Meerdere gezinnen per pagina, om papier te sparen
+Langue du livre|لغة الكتاب|Taal van het boek
+Créer le livre|إنشاء الكتاب|Boek maken
+Enregistrer en PDF ou imprimer|حفظ PDF أو طباعة|Opslaan als pdf of afdrukken
+Dans la fenêtre d'impression, choisis « Enregistrer au format PDF », sans marges ni en-têtes.|في نافذة الطباعة، اختر «حفظ بتنسيق PDF»، بدون هوامش ولا رؤوس.|Kies in het afdrukvenster ‘Opslaan als pdf’, zonder marges en kopteksten.
+Aucun foyer avec enfants : choisis une autre personne.|لا توجد أسرة لها أبناء: اختر شخصا آخر.|Geen gezin met kinderen: kies een andere persoon.
+L'arbre en bref|الشجرة باختصار|De stamboom in het kort
+Index des noms|فهرس الأسماء|Namenregister
 première année|السنة الأولى|eerste jaar`;
 const DICO=new Map();if(LG==="ar"||LG==="nl")for(const l of TEXTES.split("\n")){const e=l.split("|");if(e.length!==3)console.warn("Traduction",l);DICO.set(e[0],e[LG==="ar"?1:2])}
 const AR=LG==="ar",tr2=(a,n)=>AR?a:n;
-const LIENS={"parents":["والدا","ouders van"],"grands-parents":["أجداد","grootouders van"],"oncles et tantes":["أعمام وأخوال","ooms en tantes van"],"frères et sœurs":["إخوة","broers en zussen van"],"demi-frères et sœurs":["إخوة غير أشقاء لـ","halfbroers en -zussen van"],"enfants":["أبناء","kinderen van"],"petits-enfants":["أحفاد","kleinkinderen van"],"neveux et nièces":["أبناء إخوة","neven en nichten van"],"cousins":["أبناء أعمام وأخوال","neven en nichten van"],"fils":["ابن","zoon van"],"fille":["ابنة","dochter van"],"enfant":["ابن أو ابنة","kind van"],"Père":["أب","Vader van"],"Mère":["أم","Moeder van"],"Conjoint(e)":["زوج(ة)","Partner van"],"Enfant":["ابن أو ابنة","Kind van"],"Frère ou sœur":["أخ أو أخت","Broer of zus van"],"Photos":["صور","Foto's van"],"Nouvelle photo":["صورة جديدة لـ","Nieuwe foto van"],"Ajouter à la famille":["إضافة إلى عائلة","Toevoegen aan de familie van"],"Liens":["روابط","Verbanden van"]};
+const LIENS={"parents":["والدا","ouders van"],"grands-parents":["أجداد","grootouders van"],"oncles et tantes":["أعمام وأخوال","ooms en tantes van"],"frères et sœurs":["إخوة","broers en zussen van"],"demi-frères et sœurs":["إخوة غير أشقاء لـ","halfbroers en -zussen van"],"enfants":["أبناء","kinderen van"],"petits-enfants":["أحفاد","kleinkinderen van"],"neveux et nièces":["أبناء إخوة","neven en nichten van"],"cousins":["أبناء أعمام وأخوال","neven en nichten van"],"fils":["ابن","zoon van"],"fille":["ابنة","dochter van"],"enfant":["ابن أو ابنة","kind van"],"Père":["أب","Vader van"],"Mère":["أم","Moeder van"],"Conjoint(e)":["زوج(ة)","Partner van"],"Enfant":["ابن أو ابنة","Kind van"],"Frère ou sœur":["أخ أو أخت","Broer of zus van"],"Photos":["صور","Foto's van"],"Nouvelle photo":["صورة جديدة لـ","Nieuwe foto van"],"Ajouter à la famille":["إضافة إلى عائلة","Toevoegen aan de familie van"],"Descendants":["ذرية","Nakomelingen van"],"Liens":["روابط","Verbanden van"]};
 const et=s=>s.replace(/ et /g,tr2(" و"," en "));
 const MOTIFS=[
   [/^Lien avec toi : (.+)$/,(_,a)=>tr2("صلته بك: ","Verwantschap met jou: ")+T(a)],
@@ -401,7 +418,7 @@ const MOTIFS=[
   [/^(\d+) fiches?(, 150 affichées)?$/,(_,n)=>tr2(n+" بطاقة",n+" kaarten")],[/^Manque : (.+)$/,(_,l)=>tr2("ينقص: ","Ontbreekt: ")+l.split(", ").map(T).join(tr2("، ",", "))],
   [/^Branche (.+)$/,(_,a)=>tr2("فرع ","Tak ")+a],[/^Famille (.+)$/,(_,a)=>tr2("عائلة ","Familie ")+a],[/^\+ (\d+) autres$/,(_,n)=>tr2("+ "+n+" أخرى","+ "+n+" andere")],[/^Photos \((\d+)\)$/,(_,n)=>T("Photos")+" ("+n+")"],
   [/^Union avec (.*)$/,(_,a)=>tr2("الزواج مع ","Relatie met ")+a],[/^(\d+) lieux ne sont pas encore sur la carte\.$/,(_,n)=>tr2(n+" أماكن ليست على الخريطة بعد.",n+" plaatsen staan nog niet op de kaart.")],[/^Enregistre la voix de (.+), ou un souvenir sur cette personne\. 10 minutes au plus\.$/,(_,a)=>tr2("سجّل صوت "+a+" أو ذكرى عن هذا الشخص. 10 دقائق على الأكثر.","Neem de stem van "+a+" op, of een herinnering aan deze persoon. Maximaal 10 minuten.")],[/^avec (.+)$/,(_,a)=>tr2("مع ","met ")+a],[/^Sera aussi parent de : (.+)$/,(_,a)=>tr2("سيكون أيضا والد: ","Wordt ook ouder van: ")+a],[/^Une anecdote sur (.+)$/,(_,a)=>tr2("ذكرى عن ","Een anekdote over ")+a],[/^(.+) : avant \/ après$/,(_,a)=>a+": "+T("Avant / après")],
-  [/^(\d+) sur 2000$/,(_,n)=>tr2(n+" من 2000",n+" van 2000")],[/^Optimisée : (.+)$/,(_,a)=>tr2("بعد التحسين: ","Geoptimaliseerd: ")+a],[/^(Naissance|Décès) \(noté « (.+) »\)$/,(_,a,b)=>T(a)+" («"+b+"»)"],[/^fusionnée avec (.+)$/,(_,a)=>tr2("مدمجة مع ","samengevoegd met ")+a],[/^Dernière visite le (.+)$/,(_,a)=>tr2("آخر زيارة ","Laatste bezoek ")+a],
+  [/^p\. (\d+)$/,(_,n)=>tr2("ص "+n,"p. "+n)],[/^Génération (\d+)$/,(_,n)=>tr2("الجيل "+n,"Generatie "+n)],[/^(\d+) foyers$/,(_,n)=>tr2(n+" أسرة",n+" gezinnen")],[/^(\d+) personnes$/,(_,n)=>tr2(n+" شخصا",n+" personen")],[/^Livre prêt : (\d+) pages$/,(_,n)=>tr2("الكتاب جاهز: "+n+" صفحة","Boek klaar: "+n+" pagina's")],[/^Mise en pages (.+)$/,(_,n)=>tr2("ترتيب الصفحات ","Opmaak ")+n],[/^(Photos des albums|Photos|Anecdotes) (\d.*)$/,(_,a,n)=>T(a)+" "+n],[/^(\d+) sur 2000$/,(_,n)=>tr2(n+" من 2000",n+" van 2000")],[/^Optimisée : (.+)$/,(_,a)=>tr2("بعد التحسين: ","Geoptimaliseerd: ")+a],[/^(Naissance|Décès) \(noté « (.+) »\)$/,(_,a,b)=>T(a)+" («"+b+"»)"],[/^fusionnée avec (.+)$/,(_,a)=>tr2("مدمجة مع ","samengevoegd met ")+a],[/^Dernière visite le (.+)$/,(_,a)=>tr2("آخر زيارة ","Laatste bezoek ")+a],
   [/^(Prénom|Prénom en arabe|Métier|Ville actuelle|Nom|Sexe|Naissance|Lieu de naissance|Décédé\(e\)|Décès|Lieu du décès) :$/,(_,a)=>T(a)+":"],[/^Nouvelle personne :$/,()=>tr2("شخص جديد:","Nieuwe persoon:")],
   [/^Voir les parents (?:de |d')(.+)$/,(_,a)=>tr2("عرض والدي ","Toon ouders van ")+a],[/^Ouvrir : (\d+) enfants?$/,(_,n)=>tr2("فتح: "+n+" أبناء","Openen: "+n+" kinderen")],[/^Afficher (.+), masqué\(e\)$/,(_,a)=>tr2("عرض ","Toon ")+a],[/^(\d+) en attente$/,(_,n)=>tr2(n+" في الانتظار",n+" in afwachting")],
   [/^([^\/]+)\/([^\/ ]+)$/,(_,a,b)=>{const x=T(a),y=T(b);return x===a||y===b?null:x+" / "+y}],
@@ -421,5 +438,5 @@ if(DICO.size){
     for(const a of ATT)if(n.hasAttribute(a)){const o=n.getAttribute(a),v=T(o);if(v!==o)n.setAttribute(a,v)}
     for(const c of n.childNodes)noeud(c)};
   new MutationObserver(l=>{for(const m of l)if(m.type==="childList")m.addedNodes.forEach(noeud);else noeud(m.target)}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATT});
-  noeud(document.body);
-}
+  noeud(document.body);globalThis.traduire=noeud;
+}else globalThis.traduire=()=>{};
