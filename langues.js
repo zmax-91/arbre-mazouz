@@ -429,6 +429,20 @@ Séparé(e)|منفصل(ة)|Uit elkaar
 Formule رحمه الله :|عبارة رحمه الله:|Formule رحمه الله:
 affichée|ظاهرة|getoond
 retirée|محذوفة|verwijderd
+Installer l'appli|تثبيت التطبيق|App installeren
+Installer|تثبيت|Installeren
+Mets l'arbre sur ton écran d'accueil, avec son icône.|ضع الشجرة على شاشتك الرئيسية مع أيقونتها.|Zet de stamboom op je beginscherm, met een icoon.
+Ouvre cette page dans Safari|افتح هذه الصفحة في Safari|Open deze pagina in Safari
+Touche Partager|اضغط على مشاركة|Tik op Deel
+Choisis « Sur l'écran d'accueil »|اختر «إضافة إلى الشاشة الرئيسية»|Kies ‘Zet op beginscherm’
+Touche Ajouter|اضغط على إضافة|Tik op Voeg toe
+Touche le menu ⋮ du navigateur|اضغط على قائمة المتصفح ⋮|Tik op het menu ⋮ van de browser
+Choisis « Ajouter à l'écran d'accueil » ou « Installer »|اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت»|Kies ‘Toevoegen aan startscherm’ of ‘Installeren’
+Confirme|أكّد|Bevestig
+Dans Chrome ou Edge, ouvre le menu du navigateur|في Chrome أو Edge، افتح قائمة المتصفح|Open in Chrome of Edge het browsermenu
+Choisis « Installer » ou « Créer un raccourci »|اختر «تثبيت» أو «إنشاء اختصار»|Kies ‘Installeren’ of ‘Snelkoppeling maken’
+Garde cette fenêtre ouverte pendant ces étapes : elle prépare ton accès personnel.|أبقِ هذه النافذة مفتوحة أثناء هذه الخطوات: إنها تُعدّ دخولك الشخصي.|Laat dit venster open tijdens deze stappen: het bereidt je persoonlijke toegang voor.
+Appli installée|تم تثبيت التطبيق|App geïnstalleerd
 première année|السنة الأولى|eerste jaar`;
 const DICO=new Map();if(LG==="ar"||LG==="nl")for(const l of TEXTES.split("\n")){const e=l.split("|");if(e.length!==3)console.warn("Traduction",l);DICO.set(e[0],e[LG==="ar"?1:2])}
 const AR=LG==="ar",tr2=(a,n)=>AR?a:n;
