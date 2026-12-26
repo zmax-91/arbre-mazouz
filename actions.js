@@ -62,7 +62,7 @@ function vAjout(f){
       if($("#em").checked){c.decede=true;const d=lireDate("d");if(d)c.deces=d}}catch(t){dire(String(t));return}
     agir($("#ok"),"ajout",x,{rel,famille:fam(),fiche:c},"Personne ajoutée")};
 }
-function trouver(t,sauf){const m=plat(t).split(/\s+/).filter(Boolean);return m.length?[...P.values()].filter(q=>q.id!==sauf&&m.every((w,i)=>i?plat(nom(q)).includes(w):plat(q.p).startsWith(w))).slice(0,5).map(q=>q.id):[]}
+function trouver(t,sauf){const m=plat(t).split(/\s+/).filter(Boolean);return m.length?[...P.values()].filter(q=>q.id!==sauf&&m.every((w,i)=>i||/[\u0600-\u06ff]/.test(w)?plat(tous(q)).includes(w):plat(q.p).startsWith(w))).slice(0,5).map(q=>q.id):[]}
 
 /* ---- Corriger les liens (administrateur) ---- */
 function vLiens(f){
@@ -89,7 +89,7 @@ function agirLien(b){
 /* ---- Texte d'une demande, pour « À valider » ---- */
 function texteDemande(i){
   const c=i.champs,qui=`<b>${esc(i.nom||"?")}</b>`,rel={parent:"parent",enfant:"enfant",conjoint:"conjoint(e)",fratrie:"frère ou sœur"}[c.rel];
-  if(i.type==="ajout"){const f=c.fiche||{},a=FA.get(c.famille)?.P.filter(y=>y!==i.personne).map(y=>nom(P.get(y)));return`<p>Nouvelle personne : <b>${esc([f.prenom,f.nom].filter(Boolean).join(" "))}</b>${f.naissance?", "+esc(date(f.naissance)):""}${f.naissance_lieu?", "+esc(f.naissance_lieu):""}${f.decede?", décédé(e)":""}</p><p>Lien : ${rel} ${"de "+qui}${a?.length?" et "+esc(a.join(", ")):""}</p>`}
+  if(i.type==="ajout"){const f=c.fiche||{},a=FA.get(c.famille)?.P.filter(y=>y!==i.personne).map(y=>nom(P.get(y)));return`<p><span>Nouvelle personne :</span> <b>${esc([f.prenom,f.nom].filter(Boolean).join(" "))}</b>${f.naissance?", "+esc(date(f.naissance)):""}${f.naissance_lieu?", "+esc(f.naissance_lieu):""}${f.decede?", décédé(e)":""}</p><p>Lien : ${rel} ${"de "+qui}${a?.length?" et "+esc(a.join(", ")):""}</p>`}
   if(i.type==="lien")return`<p><b>${esc(i.autre_nom)}</b> relié(e) comme ${rel} de ${qui}</p>`;
   if(i.type==="retrait")return`<p>${qui} : lien retiré</p>`;
   if(i.type==="suppression")return`<p>Fiche supprimée</p>`;
@@ -109,7 +109,8 @@ let annivTout=false;
 function vAnniv(){
   const pr=annivTout?null:autour(D.moi,2),a=new Date();a.setHours(0,0,0,0);
   const l=[...P.values()].filter(p=>!p.m&&p.b?.length===10&&(!pr||pr.has(p.id))).map(p=>{const[y,m,j]=p.b.split("-").map(Number);let d=new Date(a.getFullYear(),m-1,j);if(d<a)d=new Date(a.getFullYear()+1,m-1,j);return{p,d,n:Math.round((d-a)/864e5),age:d.getFullYear()-y}}).filter(e=>e.age<111).sort((x,y)=>x.d-y.d);
-  page(`<h1>Anniversaires</h1><label class="coche"><input type="checkbox" id="at" ${annivTout?"checked":""}> Tout l'arbre, pas seulement ma famille proche</label><p class="mute">Seulement les personnes vivantes dont le jour de naissance est connu.</p><div class="liste">${l.slice(0,60).map(e=>carte(e.p.id,`${e.n===0?"Aujourd'hui !":e.n===1?"Demain":e.d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+(e.n<31?", dans "+e.n+" jours":"")} · ${e.age} ans`)).join("")||"<p>Aucune date complète pour l'instant.</p>"}</div>`);
+  page(`<h1>Anniversaires</h1><label class="coche"><input type="checkbox" id="at" ${annivTout?"checked":""}> Tout l'arbre, pas seulement ma famille proche</label><p class="mute">Seulement les personnes vivantes dont le jour de naissance est connu.</p>${l.length?'<div class="acts" style="margin-bottom:6px"><button class="btn g" id="cal">Ajouter à mon calendrier</button></div><p class="mute">Le fichier contient les anniversaires de cette liste, chaque année, avec un rappel le matin.</p>':""}<div class="liste">${l.slice(0,60).map(e=>carte(e.p.id,`${e.n===0?"Aujourd'hui !":e.n===1?"Demain":e.d.toLocaleDateString(LOC,{weekday:"long",day:"numeric",month:"long"})+(e.n<31?", dans "+e.n+" jours":"")} · ${e.age} ans`)).join("")||"<p>Aucune date complète pour l'instant.</p>"}</div>`);
+  if($("#cal"))$("#cal").onclick=()=>telecharger(new Blob([calendrier(l.map(e=>e.p))],{type:"text/calendar;charset=utf-8"}),"anniversaires-mazouz.ics");
   $("#at").onchange=e=>{annivTout=e.target.checked;vAnniv()};
 }
 

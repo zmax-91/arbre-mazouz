@@ -1,0 +1,349 @@
+// Français par défaut. L'arabe et le néerlandais remplacent les textes de l'interface à l'affichage.
+const LANGUES={fr:"Français",ar:"العربية",nl:"Nederlands"};
+const LG=(()=>{let l=new URLSearchParams(location.search).get("l");if(!LANGUES[l])try{l=localStorage.getItem("arbre_langue")}catch{}return LANGUES[l]?l:""})();
+const LOC={ar:"ar-MA-u-nu-latn",nl:"nl-NL"}[LG]||"fr-FR";
+const MOIS={ar:["يناير","فبراير","مارس","أبريل","ماي","يونيو","يوليوز","غشت","شتنبر","أكتوبر","نونبر","دجنبر"],nl:["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"]}[LG]||["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+document.documentElement.lang=LG||"fr";if(LG==="ar")document.documentElement.dir="rtl";
+function choisirLangue(l){try{localStorage.setItem("arbre_langue",l)}catch{}const u=new URL(location.href);u.searchParams.set("l",l);if(u.href===location.href)location.reload();else{history.replaceState(null,"",u);location.reload()}}
+// français | arabe | néerlandais
+const TEXTES=`Arbre Mazouz|شجرة مزوز|Stamboom Mazouz
+Arbre|الشجرة|Stamboom
+Chercher|بحث|Zoeken
+À compléter|للإكمال|Aan te vullen
+À valider|للمصادقة|Goed te keuren
+Corrections|التصحيحات|Correcties
+Mes corrections|تصحيحاتي|Mijn correcties
+Anniversaires|أعياد الميلاد|Verjaardagen
+Anecdotes|ذكريات|Anekdotes
+Dernières anecdotes|آخر الذكريات|Laatste anekdotes
+Imprimer|طباعة|Afdrukken
+Invitations|الدعوات|Uitnodigingen
+Nouveautés|الجديد|Nieuws
+Parenté|القرابة|Verwantschap
+Plus|المزيد|Meer
+Plus…|المزيد…|Meer…
+Afficher|عرض|Tonen
+Revenir à moi|العودة إليّ|Terug naar mij
+Chercher une personne|ابحث عن شخص|Zoek een persoon
+Qui afficher dans l'arbre|من يظهر في الشجرة|Wie tonen in de stamboom
+Tout le monde|الجميع|Iedereen
+Sans les maris|بدون الأزواج|Zonder echtgenoten
+Sans les épouses|بدون الزوجات|Zonder echtgenotes
+Famille seule, sans conjoints|العائلة فقط، بدون الأزواج والزوجات|Alleen familie, zonder partners
+Frères et sœurs seulement|الإخوة والأخوات فقط|Alleen broers en zussen
+Personne à ce nom|لا أحد بهذا الاسم|Niemand met deze naam
+Langue|اللغة|Taal
+Chargement…|جارٍ التحميل…|Laden…
+Prénom, nom ou les deux|الاسم الشخصي أو العائلي أو كلاهما|Voornaam, achternaam of beide
+Quelle branche ?|أي فرع؟|Welke tak?
+Ma famille proche|عائلتي القريبة|Mijn naaste familie
+Tout l'arbre|كل الشجرة|Hele stamboom
+Personnes non reliées|أشخاص غير مرتبطين|Niet-gekoppelde personen
+À vérifier (doublons, dates)|للتحقق (تكرار، تواريخ)|Te controleren (dubbels, datums)
+Fiche complète, mais non reliée|بطاقة كاملة لكنها غير مرتبطة|Volledig, maar niet gekoppeld
+prénom|الاسم الشخصي|voornaam
+nom|الاسم العائلي|achternaam
+date de naissance|تاريخ الميلاد|geboortedatum
+lieu de naissance|مكان الميلاد|geboorteplaats
+prénom ?|الاسم؟|voornaam?
+nom ?|اللقب؟|naam?
+Sans nom|بدون اسم|Zonder naam
+C'est toi|هذا أنت|Dit ben jij
+Pas de lien direct trouvé avec toi|لم يُعثر على صلة مباشرة بك|Geen directe verwantschap met jou gevonden
+Naissance|الميلاد|Geboorte
+Lieu|المكان|Plaats
+Décès|الوفاة|Overlijden
+Lieu décès|مكان الوفاة|Plaats overlijden
+à compléter|يُرجى الإكمال|aan te vullen
+masquée (moins de 18 ans)|مخفي (أقل من 18 سنة)|verborgen (jonger dan 18)
+masqué|مخفي|verborgen
+date masquée|التاريخ مخفي|datum verborgen
+décès, date inconnue|توفي، التاريخ غير معروف|overleden, datum onbekend
+↗ déjà affiché|↗ معروض من قبل|↗ al getoond
+Modifier|تعديل|Wijzigen
+Ajouter|إضافة|Toevoegen
+Photos|الصور|Foto's
+Voir sa famille en couleur|عرض عائلته بالألوان|Toon deze familie in kleur
+Son arbre seul|شجرته فقط|Alleen zijn/haar stamboom
+Corriger les liens|تصحيح الروابط|Verbanden corrigeren
+Comment on est liés ?|ما صلة القرابة بيننا؟|Hoe zijn wij familie?
+Inviter|دعوة|Uitnodigen
+Écrire une anecdote|كتابة ذكرى|Een anekdote schrijven
+Aucune pour l'instant. Un souvenir à raconter ?|لا شيء بعد. هل لديك ذكرى ترويها؟|Nog geen. Heb je een herinnering te vertellen?
+Anecdotes indisponibles pour l'instant.|الذكريات غير متاحة حاليا.|Anekdotes nu niet beschikbaar.
+Parents|الوالدان|Ouders
+Unions|الزيجات|Relaties
+Enfants|الأبناء|Kinderen
+Frères et sœurs|الإخوة والأخوات|Broers en zussen
+frères et sœurs|الإخوة والأخوات|broers en zussen
+Prénom|الاسم الشخصي|Voornaam
+Prénom en arabe|الاسم الشخصي بالعربية|Voornaam in het Arabisch
+Nom|الاسم العائلي|Achternaam
+Sexe|الجنس|Geslacht
+Non précisé|غير محدد|Niet opgegeven
+non précisé|غير محدد|niet opgegeven
+Homme|ذكر|Man
+Femme|أنثى|Vrouw
+homme|ذكر|man
+femme|أنثى|vrouw
+Jour|اليوم|Dag
+Mois|الشهر|Maand
+Année|السنة|Jaar
+Lieu de naissance|مكان الميلاد|Geboorteplaats
+Personne décédée|شخص متوفى|Overleden persoon
+Décédé(e)|متوفى|Overleden
+Lieu du décès|مكان الوفاة|Plaats van overlijden
+Mariés|متزوجان|Getrouwd
+En couple|مرتبطان|Samenwonend
+Séparés|منفصلان|Uit elkaar
+Divorcés|مطلقان|Gescheiden
+div.|طلاق|gesch.
+sép.|انفصال|uit elk.
+Enregistrer|حفظ|Opslaan
+Annuler|إلغاء|Annuleren
+Retour|رجوع|Terug
+Suivant|التالي|Volgende
+Terminé|تم|Klaar
+Supprimer|حذف|Verwijderen
+Fermer|إغلاق|Sluiten
+Fermer la fiche|إغلاق البطاقة|Kaart sluiten
+Copier|نسخ|Kopiëren
+Partager|مشاركة|Delen
+Confirmer ?|تأكيد؟|Bevestigen?
+oui|نعم|ja
+non|لا|nee
+vide|فارغ|leeg
+vides|فارغة|leeg
+Ta correction sera visible après validation.|سيظهر تصحيحك بعد المصادقة عليه.|Je correctie wordt zichtbaar na goedkeuring.
+Qui veux-tu ajouter ?|من تريد أن تضيف؟|Wie wil je toevoegen?
+Père|الأب|Vader
+Mère|الأم|Moeder
+Conjoint(e)|الزوج(ة)|Partner
+Enfant|ابن أو ابنة|Kind
+Frère ou sœur|أخ أو أخت|Broer of zus
+Pour ajouter un frère ou une sœur, ajoute d'abord un parent.|لإضافة أخ أو أخت، أضف أولا أحد الوالدين.|Voeg eerst een ouder toe om een broer of zus toe te voegen.
+Avec qui ?|مع من؟|Met wie?
+Autre parent inconnu|الوالد الآخر غير معروف|Andere ouder onbekend
+Est aussi le parent de…|هو أيضا والد…|Is ook ouder van…
+Aucun enfant déjà affiché|لا أحد من الأبناء المعروضين|Geen van de getoonde kinderen
+Déjà dans l'arbre ? Si oui, touche son nom pour la relier :|موجود في الشجرة؟ إن كان كذلك، المس الاسم لربطه:|Al in de stamboom? Tik dan op de naam om te koppelen:
+Touche encore pour confirmer le lien|المس مرة أخرى لتأكيد الرابط|Tik nog eens om te bevestigen
+Ajouter une photo|إضافة صورة|Foto toevoegen
+Avant / après|قبل / بعد|Voor / na
+Aucune photo pour l'instant.|لا توجد صور بعد.|Nog geen foto's.
+La plus récente s'affiche dans l'arbre, sauf si une photo est épinglée 📌.|تظهر أحدث صورة في الشجرة، إلا إذا ثُبّتت صورة 📌.|De nieuwste foto staat in de stamboom, tenzij een foto is vastgezet 📌.
+sans date|بدون تاريخ|zonder datum
+Sans date|بدون تاريخ|Zonder datum
+Toujours afficher celle-ci|تثبيت هذه الصورة|Altijd deze tonen
+Ne plus épingler|إلغاء التثبيت|Niet meer vastzetten
+Date et légende|التاريخ والتعليق|Datum en bijschrift
+Date de la photo (l'année suffit)|تاريخ الصورة (السنة تكفي)|Datum van de foto (jaar is genoeg)
+Légende|التعليق|Bijschrift
+Légende (facultatif)|التعليق (اختياري)|Bijschrift (optioneel)
+Prends une photo ou choisis-en une|التقط صورة أو اختر واحدة|Maak een foto of kies er een
+Tire les coins pour rogner, glisse pour déplacer.|اسحب الزوايا للقص، واسحب للتحريك.|Sleep de hoeken om bij te snijden, sleep om te verplaatsen.
+Tout garder|الصورة كاملة|Alles houden
+Carré|مربع|Vierkant
+Carré ✓|مربع ✓|Vierkant ✓
+↻ Tourner|↻ تدوير|↻ Draaien
+La taille et la qualité sont réglées automatiquement.|يُضبط الحجم والجودة تلقائيا.|Grootte en kwaliteit worden automatisch ingesteld.
+Vignette de l'arbre|صورة الشجرة المصغرة|Miniatuur voor de stamboom
+Cadre le visage : c'est ce qu'on verra dans l'arbre. La photo entière reste dans l'album.|ضع الوجه داخل الإطار: هذا ما سيظهر في الشجرة. وتبقى الصورة الكاملة في الألبوم.|Kader het gezicht: dit zie je in de stamboom. De hele foto blijft in het album.
+Zoom|تكبير|Zoom
+Moins de 18 ans, ou date de naissance inconnue : photos visibles seulement par les administrateurs et la famille proche.|أقل من 18 سنة أو تاريخ ميلاد غير معروف: الصور يراها المشرفون والعائلة القريبة فقط.|Jonger dan 18 of geboortedatum onbekend: foto's alleen zichtbaar voor beheerders en naaste familie.
+Ton texte|النص|Je tekst
+Visible par moi seul|مرئي لي وحدي|Alleen zichtbaar voor mij
+Modifier l'anecdote|تعديل الذكرى|Anekdote wijzigen
+Pour en écrire une : ouvre une fiche, puis « Écrire une anecdote ».|لكتابة ذكرى: افتح بطاقة ثم اختر «كتابة ذكرى».|Zelf schrijven: open een kaart en kies ‘Een anekdote schrijven’.
+Aucune anecdote pour l'instant.|لا توجد ذكريات بعد.|Nog geen anekdotes.
+Voir la fiche|عرض البطاقة|Kaart bekijken
+🔒 visible par toi seul|🔒 مرئي لك وحدك|🔒 alleen zichtbaar voor jou
+en attente de validation|في انتظار المصادقة|wacht op goedkeuring
+Tout l'arbre, pas seulement ma famille proche|كل الشجرة، وليس عائلتي القريبة فقط|Hele stamboom, niet alleen mijn naaste familie
+Seulement les personnes vivantes dont le jour de naissance est connu.|فقط الأحياء الذين يُعرف يوم ميلادهم.|Alleen levende personen van wie de geboortedag bekend is.
+Aucune date complète pour l'instant.|لا يوجد تاريخ كامل بعد.|Nog geen volledige datums.
+Aujourd'hui !|اليوم!|Vandaag!
+Demain|غدا|Morgen
+Ajouter à mon calendrier|إضافة إلى تقويمي|Aan mijn agenda toevoegen
+Le fichier contient les anniversaires de cette liste, chaque année, avec un rappel le matin.|يحتوي الملف على أعياد ميلاد هذه القائمة، كل سنة، مع تذكير في الصباح.|Het bestand bevat de verjaardagen van deze lijst, elk jaar, met een herinnering 's ochtends.
+Coordonnées|معلومات الاتصال|Contactgegevens
+Mes coordonnées|معلومات الاتصال الخاصة بي|Mijn contactgegevens
+Remplir mes coordonnées|ملء معلومات الاتصال|Mijn gegevens invullen
+Appeler|اتصال|Bellen
+WhatsApp|واتساب|WhatsApp
+E-mail|البريد الإلكتروني|E-mail
+Téléphone|الهاتف|Telefoon
+Pays|البلد|Land
+France|فرنسا|Frankrijk
+Maroc|المغرب|Marokko
+Pays-Bas|هولندا|Nederland
+Belgique|بلجيكا|België
+Allemagne|ألمانيا|Duitsland
+Espagne|إسبانيا|Spanje
+Autre (tape + et l'indicatif)|آخر (اكتب + ثم رمز البلد)|Anders (typ + en landnummer)
+Qui peut les voir ?|من يمكنه رؤيتها؟|Wie mag ze zien?
+Ma famille proche seulement|عائلتي القريبة فقط|Alleen mijn naaste familie
+Toute la famille invitée|كل أفراد العائلة المدعوين|Alle uitgenodigde familie
+Personne d'autre que moi|لا أحد غيري|Niemand behalve ik
+J'ai 18 ans ou plus|عمري 18 سنة أو أكثر|Ik ben 18 jaar of ouder
+Vide les deux cases pour tout effacer.|أفرغ الخانتين لحذف كل شيء.|Maak beide velden leeg om alles te wissen.
+Choisis deux personnes : l'appli montre le chemin entre elles.|اختر شخصين: يعرض التطبيق الصلة بينهما.|Kies twee personen: de app toont de weg tussen hen.
+Première personne|الشخص الأول|Eerste persoon
+Deuxième personne|الشخص الثاني|Tweede persoon
+Aucun chemin trouvé entre ces deux personnes.|لم يُعثر على صلة بين هذين الشخصين.|Geen verband gevonden tussen deze twee personen.
+Voir ce chemin dans l'arbre|عرض هذه الصلة في الشجرة|Toon deze weg in de stamboom
+C'est la même personne.|إنه الشخص نفسه.|Dit is dezelfde persoon.
+Rien de nouveau pour l'instant.|لا جديد الآن.|Nog niets nieuws.
+nouvelle personne|شخص جديد|nieuwe persoon
+nouvelle photo|صورة جديدة|nieuwe foto
+nouvelle anecdote|ذكرى جديدة|nieuwe anekdote
+fiche mise à jour|تحديث البطاقة|kaart bijgewerkt
+Aucune correction à valider.|لا توجد تصحيحات للمصادقة.|Geen correcties om goed te keuren.
+Aucune correction en attente.|لا توجد تصحيحات في الانتظار.|Geen correcties in afwachting.
+Historique|السجل|Geschiedenis
+Accepter|قبول|Accepteren
+Refuser|رفض|Weigeren
+Revenir en arrière|تراجع|Ongedaan maken
+publiée|منشور|gepubliceerd
+refusée|مرفوض|geweigerd
+annulée|ملغى|geannuleerd
+Nouvelle photo|صورة جديدة|Nieuwe foto
+Nouvelle anecdote :|ذكرى جديدة:|Nieuwe anekdote:
+Photo supprimée|حُذفت الصورة|Foto verwijderd
+Anecdote supprimée|حُذفت الذكرى|Anekdote verwijderd
+Anecdote enregistrée|حُفظت الذكرى|Anekdote opgeslagen
+Fiche enregistrée|حُفظت البطاقة|Kaart opgeslagen
+Photo ajoutée|أُضيفت الصورة|Foto toegevoegd
+Photo mise à jour|حُدّثت الصورة|Foto bijgewerkt
+Photo épinglée|ثُبّتت الصورة|Foto vastgezet
+Personne ajoutée|أُضيف الشخص|Persoon toegevoegd
+Lien ajouté|أُضيف الرابط|Verband toegevoegd
+Coordonnées enregistrées|حُفظت معلومات الاتصال|Contactgegevens opgeslagen
+Coordonnées effacées|حُذفت معلومات الاتصال|Contactgegevens gewist
+Envoyé pour validation|أُرسل للمصادقة|Verzonden ter goedkeuring
+Rien n'a changé|لم يتغير شيء|Niets gewijzigd
+Lien copié|نُسخ الرابط|Link gekopieerd
+Copie le lien affiché|انسخ الرابط المعروض|Kopieer de getoonde link
+Indique au moins le prénom|اكتب الاسم الشخصي على الأقل|Vul minstens de voornaam in
+Écris d'abord ton texte|اكتب النص أولا|Schrijf eerst je tekst
+Année à 4 chiffres, par exemple 1977|السنة بأربعة أرقام، مثلا 1977|Jaar met 4 cijfers, bijvoorbeeld 1977
+Choisis aussi le mois|اختر الشهر أيضا|Kies ook de maand
+Ce jour n'existe pas dans ce mois|هذا اليوم غير موجود في هذا الشهر|Deze dag bestaat niet in die maand
+Image illisible : essaie en JPG ou PNG|تعذرت قراءة الصورة: جرّب JPG أو PNG|Afbeelding onleesbaar: probeer JPG of PNG
+Connexion impossible. Vérifie internet puis réessaie.|تعذر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.|Geen verbinding. Controleer internet en probeer opnieuw.
+Connexion impossible. Vérifie internet.|تعذر الاتصال. تحقق من الإنترنت.|Geen verbinding. Controleer internet.
+Réessayer|إعادة المحاولة|Opnieuw proberen
+Une valeur n'est pas valable, vérifie la fiche|قيمة غير صالحة، تحقق من البيانات|Een waarde is ongeldig, controleer de gegevens
+Tu peux corriger seulement ta famille proche|يمكنك تصحيح عائلتك القريبة فقط|Je kunt alleen je naaste familie corrigeren
+Impossible : la fiche ou la demande a changé entre-temps|غير ممكن: تغيرت البطاقة أو الطلب في هذه الأثناء|Niet mogelijk: de kaart of aanvraag is intussen gewijzigd
+Cette personne a déjà des parents|لهذا الشخص والدان من قبل|Deze persoon heeft al ouders
+Ces deux personnes sont déjà reliées|هذان الشخصان مرتبطان من قبل|Deze twee personen zijn al gekoppeld
+Ce lien n'est pas possible entre ces deux personnes|هذا الرابط غير ممكن بين هذين الشخصين|Dit verband is niet mogelijk tussen deze twee personen
+Ajoute d'abord un parent|أضف أولا أحد الوالدين|Voeg eerst een ouder toe
+Cette photo est déjà dans l'album|هذه الصورة موجودة في الألبوم|Deze foto staat al in het album
+Trop de demandes en attente : Rachid doit d'abord les valider|طلبات كثيرة في الانتظار: يجب أن يصادق عليها رشيد أولا|Te veel aanvragen in afwachting: Rachid moet ze eerst goedkeuren
+Les coordonnées sont réservées aux personnes de 18 ans et plus|معلومات الاتصال مخصصة لمن عمره 18 سنة أو أكثر|Contactgegevens zijn alleen voor personen vanaf 18 jaar
+Indique ton e-mail ou ton numéro complet|اكتب بريدك الإلكتروني أو رقمك كاملا|Vul je e-mail of volledige nummer in
+Tu n'as pas ce droit|ليس لديك هذه الصلاحية|Je hebt dit recht niet
+Arbre privé, réservé à la famille.|شجرة خاصة بالعائلة.|Privéstamboom, alleen voor familie.
+Colle ton lien ou ton code d'invitation|ألصق رابط أو رمز الدعوة|Plak je uitnodigingslink of -code
+Colle le lien ou le code à utiliser sur cet appareil.|ألصق الرابط أو الرمز لاستعماله على هذا الجهاز.|Plak de link of code voor dit apparaat.
+Entrer|دخول|Openen
+Code non reconnu|رمز غير معروف|Code niet herkend
+Ce lien n'est plus valable. Demande un nouveau lien à Rachid.|لم يعد هذا الرابط صالحا. اطلب رابطا جديدا من رشيد.|Deze link is niet meer geldig. Vraag Rachid om een nieuwe.
+Ce lien n'est plus valable : ton accès habituel est conservé|لم يعد هذا الرابط صالحا: بقي دخولك المعتاد محفوظا|Deze link is niet meer geldig: je gewone toegang blijft behouden
+Pour inviter : ouvre la fiche de la personne, puis « Inviter ». Le lien est personnel.|للدعوة: افتح بطاقة الشخص ثم «المزيد» و«دعوة». الرابط شخصي.|Uitnodigen: open de kaart, kies ‘Meer’ en ‘Uitnodigen’. De link is persoonlijk.
+Aucune invitation pour l'instant.|لا توجد دعوات بعد.|Nog geen uitnodigingen.
+Retirer l'accès|سحب الدخول|Toegang intrekken
+Pas encore ouvert|لم يُفتح بعد|Nog niet geopend
+Droits complets|صلاحيات كاملة|Volledige rechten
+Donner les droits complets|منح صلاحيات كاملة|Volledige rechten geven
+Retirer les droits complets|سحب الصلاحيات الكاملة|Volledige rechten intrekken
+Mon accès|دخولي|Mijn toegang
+Changer mon code|تغيير رمزي|Mijn code wijzigen
+Confirmer le changement ?|تأكيد التغيير؟|Wijziging bevestigen?
+Entrer un autre code|إدخال رمز آخر|Andere code invoeren
+Lien personnel, affiché une seule fois|رابط شخصي يظهر مرة واحدة|Persoonlijke link, eenmalig getoond
+mari|زوج|man
+épouse|زوجة|vrouw
+compagnon|رفيق|partner
+compagne|رفيقة|partner
+père|أب|vader
+mère|أم|moeder
+fils|ابن|zoon
+fille|ابنة|dochter
+frère|أخ|broer
+sœur|أخت|zus
+grand-père|جد|grootvader
+grand-mère|جدة|grootmoeder
+petit-fils|حفيد|kleinzoon
+petite-fille|حفيدة|kleindochter
+oncle|عم أو خال|oom
+tante|عمة أو خالة|tante
+grand-oncle|عم أو خال الوالد|oudoom
+grand-tante|عمة أو خالة الوالد|oudtante
+neveu|ابن الأخ أو الأخت|neef (oomzegger)
+nièce|ابنة الأخ أو الأخت|nicht (oomzegger)
+petit-neveu|حفيد الأخ أو الأخت|achterneef
+petite-nièce|حفيدة الأخ أو الأخت|achternicht
+cousin germain|ابن العم أو الخال|neef
+cousine germaine|ابنة العم أو الخال|nicht
+cousin|قريب|neef
+cousine|قريبة|nicht
+beau-père|حمو أو زوج الأم|schoonvader of stiefvader
+belle-mère|حماة أو زوجة الأب|schoonmoeder of stiefmoeder
+gendre|صهر|schoonzoon
+belle-fille|كنة أو ربيبة|schoondochter of stiefdochter
+beau-fils|ربيب|stiefzoon
+beau-frère|صهر|zwager
+belle-sœur|سلفة|schoonzus
+Fermer cette branche|إغلاق هذا الفرع|Deze tak sluiten
+Couleurs des familles|ألوان العائلات|Kleuren van de families
+Réduire|تصغير|Uitzoomen
+Agrandir|تكبير|Inzoomen
+Plein écran|ملء الشاشة|Volledig scherm
+Plein écran, en paysage sur téléphone|ملء الشاشة|Volledig scherm
+Menu|القائمة|Menu
+Zone à garder|المنطقة المحتفظ بها|Te behouden deel
+première année|السنة الأولى|eerste jaar`;
+const DICO=new Map();if(LG==="ar"||LG==="nl")for(const l of TEXTES.split("\n")){const e=l.split("|");if(e.length!==3)console.warn("Traduction",l);DICO.set(e[0],e[LG==="ar"?1:2])}
+const AR=LG==="ar",tr2=(a,n)=>AR?a:n;
+const LIENS={"parents":["والدا","ouders van"],"grands-parents":["أجداد","grootouders van"],"oncles et tantes":["أعمام وأخوال","ooms en tantes van"],"frères et sœurs":["إخوة","broers en zussen van"],"demi-frères et sœurs":["إخوة غير أشقاء لـ","halfbroers en -zussen van"],"enfants":["أبناء","kinderen van"],"petits-enfants":["أحفاد","kleinkinderen van"],"neveux et nièces":["أبناء إخوة","neven en nichten van"],"cousins":["أبناء أعمام وأخوال","neven en nichten van"],"fils":["ابن","zoon van"],"fille":["ابنة","dochter van"],"enfant":["ابن أو ابنة","kind van"],"Père":["أب","Vader van"],"Mère":["أم","Moeder van"],"Conjoint(e)":["زوج(ة)","Partner van"],"Enfant":["ابن أو ابنة","Kind van"],"Frère ou sœur":["أخ أو أخت","Broer of zus van"],"Photos":["صور","Foto's van"],"Nouvelle photo":["صورة جديدة لـ","Nieuwe foto van"],"Ajouter à la famille":["إضافة إلى عائلة","Toevoegen aan de familie van"],"Liens":["روابط","Verbanden van"]};
+const et=s=>s.replace(/ et /g,tr2(" و"," en "));
+const MOTIFS=[
+  [/^Lien avec toi : (.+)$/,(_,a)=>tr2("صلته بك: ","Verwantschap met jou: ")+T(a)],
+  [/^(née|né|naissance) (le |en )?(.+)$/,(_,g,l,d)=>AR?(g==="née"?"وُلدت ":g==="né"?"وُلد ":"الميلاد ")+(g==="naissance"?"":l==="le "?"يوم ":"سنة ").replace("سنة ",/^\d{4}$/.test(d)?"سنة ":"في ")+d:"geboren "+(l==="le "?"op ":l?"in ":"")+d],
+  [/^(.+?) (?:de |d')(.+)$/,(m,a,b)=>LIENS[a]?LIENS[a][AR?0:1]+" "+et(b):null],
+  [/^ex-(.+)$/,(_,a)=>tr2("سابقا: ","ex-")+T(a)],[/^demi-(.+)$/,(_,a)=>AR?T(a)+" غير شقيق":"half"+T(a)],
+  [/^((?:arrière-)+)(.+)$/,(_,a,b)=>{const n=a.length/8;return AR?T(b)+" (الجيل +"+n+")":"over".repeat(n)+T(b)}],
+  [/^(.+) par alliance$/,(_,a)=>T(a)+tr2(" (بالمصاهرة)"," (aangetrouwd)")],[/^(.+) éloignée?$/,(_,a)=>T(a)+tr2(" بعيد"," (ver)")],
+  [/^(ex-)?conjointe? (?:de |d')(.+) \((.+)\)$/,(_,x,a,b)=>tr2((x?"زوج سابق لـ":"زوج(ة) ")+a,(x?"ex-":"")+"partner van "+a)+" ("+T(b)+")"],
+  [/^à (\d+) ans$/,(_,n)=>tr2("في سن "+n,"op "+n+" jaar")],[/^vers (\d+) ans?$/,(_,n)=>tr2("حوالي "+n+" سنة","rond "+n+" jaar")],[/^à (\d+) mois$/,(_,n)=>tr2("في عمر "+n+" شهرا","op "+n+" maanden")],[/^(\d+) ans$/,(_,n)=>tr2(n+" سنة",n+" jaar")],
+  [/^(.+), dans (\d+) jours$/,(_,a,n)=>a+tr2("، بعد "+n+" يوما",", over "+n+" dagen")],
+  [/^Par (.+), le (.+)$/,(_,a,b)=>tr2("من ","Door ")+a+tr2("، في ",", op ")+b],[/^(.+), le (\d.+)$/,(_,a,b)=>a+tr2("، في ",", op ")+b],
+  [/^(\d+) personnes dans l'arbre\.$/,(_,n)=>tr2(n+" شخصا في الشجرة.",n+" personen in de stamboom.")],[/^(\d+) résultats?(, 60 affichés : précise le nom)?$/,(_,n,p)=>tr2(n+" نتيجة",n+" resultaten")+(p?tr2("، تظهر 60: دقّق الاسم",", 60 getoond: verfijn de naam"):"")],
+  [/^(\d+) fiches?(, 150 affichées)?$/,(_,n)=>tr2(n+" بطاقة",n+" kaarten")],[/^Manque : (.+)$/,(_,l)=>tr2("ينقص: ","Ontbreekt: ")+l.split(", ").map(T).join(tr2("، ",", "))],
+  [/^Branche (.+)$/,(_,a)=>tr2("فرع ","Tak ")+a],[/^Famille (.+)$/,(_,a)=>tr2("عائلة ","Familie ")+a],[/^\+ (\d+) autres$/,(_,n)=>tr2("+ "+n+" أخرى","+ "+n+" andere")],[/^Photos \((\d+)\)$/,(_,n)=>T("Photos")+" ("+n+")"],
+  [/^Union avec (.*)$/,(_,a)=>tr2("الزواج مع ","Relatie met ")+a],[/^avec (.+)$/,(_,a)=>tr2("مع ","met ")+a],[/^Sera aussi parent de : (.+)$/,(_,a)=>tr2("سيكون أيضا والد: ","Wordt ook ouder van: ")+a],[/^Une anecdote sur (.+)$/,(_,a)=>tr2("ذكرى عن ","Een anekdote over ")+a],[/^(.+) : avant \/ après$/,(_,a)=>a+": "+T("Avant / après")],
+  [/^(\d+) sur 2000$/,(_,n)=>tr2(n+" من 2000",n+" van 2000")],[/^Optimisée : (.+)$/,(_,a)=>tr2("بعد التحسين: ","Geoptimaliseerd: ")+a],[/^(Naissance|Décès) \(noté « (.+) »\)$/,(_,a,b)=>T(a)+" («"+b+"»)"],[/^Dernière visite le (.+)$/,(_,a)=>tr2("آخر زيارة ","Laatste bezoek ")+a],
+  [/^(Prénom|Prénom en arabe|Nom|Sexe|Naissance|Lieu de naissance|Décédé\(e\)|Décès|Lieu du décès) :$/,(_,a)=>T(a)+":"],[/^Nouvelle personne :$/,()=>tr2("شخص جديد:","Nieuwe persoon:")],
+  [/^Voir les parents (?:de |d')(.+)$/,(_,a)=>tr2("عرض والدي ","Toon ouders van ")+a],[/^Ouvrir : (\d+) enfants?$/,(_,n)=>tr2("فتح: "+n+" أبناء","Openen: "+n+" kinderen")],[/^Afficher (.+), masqué\(e\)$/,(_,a)=>tr2("عرض ","Toon ")+a],[/^(\d+) en attente$/,(_,n)=>tr2(n+" في الانتظار",n+" in afwachting")],
+  [/^([^\/]+)\/([^\/ ]+)$/,(_,a,b)=>{const x=T(a),y=T(b);return x===a||y===b?null:x+" / "+y}],
+  [/^(.+?) (?:de |d')(.+)$/,(_,a,b)=>{const t=T(a);return t===a?null:t+tr2(" لـ"," van ")+b}]
+];
+function T(s){
+  if(!DICO.size||!s)return s;const t=s.trim();if(!t)return s;const av=s.slice(0,s.indexOf(t)),ap=s.slice(av.length+t.length);
+  let r=DICO.get(t);
+  if(r===undefined&&t.includes(" · "))r=t.split(" · ").map(x=>T(x)).join(" · ");
+  if(r===undefined)for(const[m,f]of MOTIFS){const k=m.exec(t);if(k){const v=f(...k);if(v!=null){r=v;break}}}
+  return r===undefined?s:av+r+ap;
+}
+if(DICO.size){
+  const ATT=["placeholder","aria-label","title"],noeud=n=>{
+    if(n.nodeType===3){if(n.parentElement?.closest(".tx,script,style,textarea"))return;const v=T(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+    if(n.nodeType!==1||n.matches(".tx,script,style"))return;
+    for(const a of ATT)if(n.hasAttribute(a)){const o=n.getAttribute(a),v=T(o);if(v!==o)n.setAttribute(a,v)}
+    for(const c of n.childNodes)noeud(c)};
+  new MutationObserver(l=>{for(const m of l)if(m.type==="childList")m.addedNodes.forEach(noeud);else noeud(m.target)}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATT});
+  noeud(document.body);
+}

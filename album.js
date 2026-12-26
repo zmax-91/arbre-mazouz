@@ -108,7 +108,7 @@ function reduireZone(c,x,y,l,h){const[z,g]=toile(l,h);g.drawImage(c,x,y,l,h,0,0,
 
 /* ---- Anecdotes ---- */
 let anecEdit=null;
-const blocAnec=(a,avec)=>`<div class="bloc an">${avec?`<b>${esc(P.has(a.personne)?nom(P.get(a.personne)):"?")}</b>`:""}<p class="tx">${esc(a.texte)}</p><p class="mute">${esc(a.auteur||"?")}, le ${new Date(a.cree_le).toLocaleDateString("fr-FR")}${a.prive?" · 🔒 visible par toi seul":""}${a.etat==="attente"?" · en attente de validation":""}</p>${avec?`<div class="acts"><button class="btn g" data-p="${esc(a.personne)}">Voir la fiche</button></div>`:a.a_moi||D.role==="admin"?`<div class="acts"><button class="btn g" data-ae="${Number(a.id)}">Modifier</button><button class="btn g" data-as="${Number(a.id)}">Supprimer</button></div>`:""}</div>`;
+const blocAnec=(a,avec)=>`<div class="bloc an">${avec?`<b>${esc(P.has(a.personne)?nom(P.get(a.personne)):"?")}</b>`:""}<p class="tx">${esc(a.texte)}</p><p class="mute">${esc(a.auteur||"?")}, le ${new Date(a.cree_le).toLocaleDateString(LOC)}${a.prive?" · 🔒 visible par toi seul":""}${a.etat==="attente"?" · en attente de validation":""}</p>${avec?`<div class="acts"><button class="btn g" data-p="${esc(a.personne)}">Voir la fiche</button></div>`:a.a_moi||D.role==="admin"?`<div class="acts"><button class="btn g" data-ae="${Number(a.id)}">Modifier</button><button class="btn g" data-as="${Number(a.id)}">Supprimer</button></div>`:""}</div>`;
 async function chargerAnecdotes(x){
   const z=$("#anec");if(!z)return;
   try{const l=await rpc("arbre_anecdotes",{p_personne:x});const q=$("#anec");if(!q||q.dataset.x!==x)return;
@@ -147,7 +147,7 @@ async function zipper(l){ // [{nom,data:Blob}] sans compression : les JPEG le so
 function telecharger(b,n){const a=document.createElement("a"),u=URL.createObjectURL(b);a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
 const jour=()=>new Date().toLocaleDateString("sv");
 const parPers=(l,f)=>{const m=new Map();for(const e of l){if(!m.has(e.personne))m.set(e.personne,[]);m.get(e.personne).push(f(e))}return m};
-const notesDe=e=>parPers(e.anecdotes,a=>`${a.texte}\n(${a.auteur||"?"}, ${new Date(a.cree).toLocaleDateString("fr-FR")})`);
+const notesDe=e=>parPers(e.anecdotes,a=>`${a.texte}\n(${a.auteur||"?"}, ${new Date(a.cree).toLocaleDateString(LOC)})`);
 async function sauver(b){b.disabled=true;try{const e=await rpc("arbre_export",{});telecharger(new Blob(["\ufeff"+gedcom({notes:notesDe(e)})],{type:"text/plain;charset=utf-8"}),"arbre-mazouz-"+jour()+".ged")}catch(e){erreur(e)}b.disabled=false}
 function vExport(){
   if(D.role!=="admin"){aller("arbre");return}
