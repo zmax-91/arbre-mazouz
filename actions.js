@@ -42,7 +42,7 @@ function vAjout(f){
   if(rel==="enfant"&&conjointsDe(x).length)choix=`<label for="af">Avec qui ?</label><select class="inp" id="af">${conjointsDe(x).map(([u,y])=>`<option value="${esc(u)}">${esc(nom(P.get(y)))}</option>`).join("")}<option value="">Autre parent inconnu</option></select>`;
   if(rel==="conjoint"&&s.some(u=>FA.get(u).E.length))choix=`<label for="af">Est aussi le parent de…</label><select class="inp" id="af"><option value="">Aucun enfant déjà affiché</option>${s.filter(u=>FA.get(u).E.length).map(u=>`<option value="${esc(u)}">${esc(noms(FA.get(u).E))}</option>`).join("")}</select>`;
   f.innerHTML=`<h1>${R[1]} ${esc(de(prenom(p)))}</h1>${fr.length?`<p class="mute">Sera aussi parent de : ${esc(noms(fr))}</p>`:""}<form>
-  <label for="ep">Prénom</label><input class="inp" id="ep" maxlength="120" autocomplete="off"><label for="en">Nom</label><input class="inp" id="en" maxlength="120" autocomplete="off" value="${esc(nomP)}">
+  <label for="ep">Prénom</label><input class="inp" id="ep" maxlength="120" autocomplete="off">${D.lot11?'<label for="ep2">2e prénom</label><input class="inp" id="ep2" maxlength="120" autocomplete="off">':""}<label for="en">Nom</label><input class="inp" id="en" maxlength="120" autocomplete="off" value="${esc(nomP)}">
   <div id="dbl"></div>${choix}
   ${R[3]?"":'<label for="es">Sexe</label><select class="inp" id="es"><option value="">Non précisé</option><option value="M">Homme</option><option value="F">Femme</option></select>'}
   ${champDate("b","Naissance")}<label for="ebl">Lieu de naissance</label><input class="inp" id="ebl" maxlength="120" autocomplete="off">
@@ -57,7 +57,7 @@ function vAjout(f){
   $("#dbl").onclick=e=>{const b=e.target.closest("[data-ex]");if(!b)return;if(!b.dataset.ok){b.dataset.ok=1;b.querySelector("small").textContent="Touche encore pour confirmer le lien";return}
     agir(b,"lien",x,{rel,autre:b.dataset.ex,famille:fam()},"Lien ajouté")};
   f.querySelector("form").onsubmit=e=>{e.preventDefault();const v=i=>$("#"+i).value.replace(/\s+/g," ").trim(),c={};
-    try{if(v("ep"))c.prenom=v("ep");if(v("en"))c.nom=v("en");if(!v("ep"))throw"Indique au moins le prénom";const sx=R[3]||v("es");if(sx)c.sexe=sx;
+    try{if(v("ep"))c.prenom=cp1(v("ep"));if($("#ep2")&&v("ep2"))c.prenom2=cp1(v("ep2"));if(v("en"))c.nom=cpN(v("en"));if(!v("ep"))throw"Indique au moins le prénom";const sx=R[3]||v("es");if(sx)c.sexe=sx;
       const b=lireDate("b");if(b)c.naissance=b;if(v("ebl"))c.naissance_lieu=v("ebl");
       if($("#em").checked){c.decede=true;const d=lireDate("d");if(d)c.deces=d}}catch(t){dire(String(t));return}
     agir($("#ok"),"ajout",x,{rel,famille:fam(),fiche:c},"Personne ajoutée")};
@@ -87,7 +87,7 @@ function agirLien(b){
 /* ---- Texte d'une demande, pour « À valider » ---- */
 function texteDemande(i){
   const c=i.champs,qui=`<b>${esc(i.nom||"?")}</b>`,rel={parent:"parent",enfant:"enfant",conjoint:"conjoint(e)",fratrie:"frère ou sœur"}[c.rel];
-  if(i.type==="ajout"){const f=c.fiche||{},a=FA.get(c.famille)?.P.filter(y=>y!==i.personne).map(y=>nom(P.get(y)));return`<p><span>Nouvelle personne :</span> <b>${esc([f.prenom,f.nom].filter(Boolean).join(" "))}</b>${f.naissance?", "+esc(date(f.naissance)):""}${f.naissance_lieu?", "+esc(f.naissance_lieu):""}${f.decede?", <span>décédé(e)</span>":""}</p><p>Lien : ${rel} ${"de "+qui}${a?.length?" et "+esc(a.join(", ")):""}</p>`}
+  if(i.type==="ajout"){const f=c.fiche||{},a=FA.get(c.famille)?.P.filter(y=>y!==i.personne).map(y=>nom(P.get(y)));return`<p><span>Nouvelle personne :</span> <b>${esc([f.prenom,f.prenom2,f.nom].filter(Boolean).join(" "))}</b>${f.naissance?", "+esc(date(f.naissance)):""}${f.naissance_lieu?", "+esc(f.naissance_lieu):""}${f.decede?", <span>décédé(e)</span>":""}</p><p>Lien : ${rel} ${"de "+qui}${a?.length?" et "+esc(a.join(", ")):""}</p>`}
   if(i.type==="lien")return`<p><b>${esc(i.autre_nom)}</b> relié(e) comme ${rel} de ${qui}</p>`;
   if(i.type==="retrait")return`<p>${qui} : lien retiré</p>`;
   if(i.type==="suppression")return`<p>Fiche supprimée</p>`;
@@ -130,7 +130,7 @@ function gedcom(ex={}){
   const MG=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],n=s=>String(s||"").replace(/[\r\n]+/g," ").replace(/@/g,"@@");
   const dt=(i,b)=>{if(!i)return b?`2 DATE (${n(b)})`:"";const[a,m,j]=i.split("-");return"2 DATE "+[j&&+j,m&&MG[m-1],a].filter(Boolean).join(" ")};
   const l=["0 HEAD","1 SOUR ArbreMazouz","1 GEDC","2 VERS 5.5.1","2 FORM LINEAGE-LINKED","1 CHAR UTF-8","1 SUBM @S1@","0 @S1@ SUBM","1 NAME Arbre Mazouz"],ii=new Map([...P.keys()].map((x,i)=>[x,"@I"+(i+1)+"@"])),ff=new Map([...FA.keys()].map((x,i)=>[x,"@F"+(i+1)+"@"]));
-  for(const p of P.values()){l.push(`0 ${ii.get(p.id)} INDI`,`1 NAME ${n(p.p)} /${n(p.n).replace(/\//g," ")}/`);if(p.ne)l.push("2 _MARNM "+n(p.ne));if(p.s)l.push("1 SEX "+p.s);
+  for(const p of P.values()){l.push(`0 ${ii.get(p.id)} INDI`,`1 NAME ${n([p.p,p.p2].filter(Boolean).join(" "))} /${n(p.n).replace(/\//g," ")}/`);if(p.ne)l.push("2 _MARNM "+n(p.ne));if(p.s)l.push("1 SEX "+p.s);
     if(p.b||p.bb||p.bl)l.push("1 BIRT",dt(p.b,p.bb),p.bl?"2 PLAC "+n(p.bl):"");
     if(p.m){const d=dt(p.d,p.db);l.push(d||p.dl?"1 DEAT":"1 DEAT Y",d,p.dl?"2 PLAC "+n(p.dl):"")}
     for(const t of ex.notes?.get(p.id)||[]){t.split(/\r?\n/).forEach((g,i)=>{const m=n(g).match(/.{1,200}/gsu)||[""];l.push((i?"2 CONT ":"1 NOTE ")+m[0]);m.slice(1).forEach(r=>l.push("2 CONC "+r))})}

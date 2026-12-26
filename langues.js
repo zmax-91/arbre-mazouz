@@ -601,6 +601,8 @@ Garde cet onglet ouvert : ces liens ne s'afficheront plus après « Terminé ».
 Renvoyer|إعادة الإرسال|Opnieuw sturen
 Copie impossible sur cet appareil|تعذر النسخ على هذا الجهاز|Kopiëren lukt niet op dit apparaat
 Certains liens ne sont pas envoyés : terminer quand même ?|بعض الروابط لم تُرسل: هل تريد الإنهاء؟|Sommige links zijn niet verstuurd: toch afronden?
+2e prénom|الاسم الشخصي الثاني|Tweede voornaam
+2e prénom :|الاسم الشخصي الثاني:|Tweede voornaam:
 première année|السنة الأولى|eerste jaar`;
 const DICO=new Map();if(LG==="ar"||LG==="nl")for(const l of TEXTES.split("\n")){const e=l.split("|");if(e.length!==3)console.warn("Traduction",l);DICO.set(e[0],e[LG==="ar"?1:2])}
 const AR=LG==="ar",tr2=(a,n)=>AR?a:n;
