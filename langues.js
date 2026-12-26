@@ -716,6 +716,15 @@ Parents, oncles et tantes|الوالدان والأعمام والأخوال|Oud
 Même génération|الجيل نفسه|Zelfde generatie
 Enfants, neveux et nièces|الأبناء وأبناء الإخوة|Kinderen, neven en nichten
 Petits-enfants|الأحفاد|Kleinkinderen
+Explorer|استكشاف|Verkennen
+Vie de famille|حياة العائلة|Familieleven
+Gérer|إدارة|Beheren
+Nouvelles réponses|ردود جديدة|Nieuwe antwoorden
+(déjà à jour)|(محدّث من قبل)|(al bijgewerkt)
+Tu as une réponse à tes corrections : regarde dans Corrections|هناك رد على تصحيحاتك: انظر في التصحيحات|Je hebt een antwoord op je wijzigingen: kijk bij Correcties
+Tes corrections sont publiées. Merci !|نُشرت تصحيحاتك. شكرا!|Je wijzigingen zijn gepubliceerd. Bedankt!
+Sois prévenu sur cet appareil quand tes corrections sont publiées, et le matin des anniversaires.|احصل على إشعار على هذا الجهاز عند نشر تصحيحاتك، وصباح أعياد الميلاد.|Krijg op dit apparaat bericht als je wijzigingen gepubliceerd zijn, en 's ochtends bij verjaardagen.
+Être prévenu de la réponse|إشعاري بالرد|Bericht krijgen bij antwoord
 première année|السنة الأولى|eerste jaar`;
 const DICO=new Map();if(LG==="ar"||LG==="nl")for(const l of TEXTES.split("\n")){const e=l.split("|");if(e.length!==3)console.warn("Traduction",l);DICO.set(e[0],e[LG==="ar"?1:2])}
 const AR=LG==="ar",tr2=(a,n)=>AR?a:n;
@@ -751,6 +760,7 @@ const MOTIFS=[
   [/^Créer (\d+) liens$/,(_,n)=>tr2("إنشاء "+n+" روابط",n+" links maken")],
   [/^(\d+) naissances?$/,(_,n)=>tr2(n+" ولادات",n+" geboorten")],[/^(\d+) décès$/,(_,n)=>tr2(n+" وفيات",n+" overlijdens")],[/^(\d+) enfants$/,(_,n)=>tr2(n+" أبناء",n+" kinderen")],
   [/^Génération \+?(-?\d+)$/,(_,n)=>tr2("الجيل "+n,"Generatie "+n)],
+  [/^(\d+) personnes dans l'arbre$/,(_,n)=>tr2(n+" شخصا في الشجرة",n+" personen in de stamboom")],
   [/^p\. (\d+)$/,(_,n)=>tr2("ص "+n,"p. "+n)],[/^Génération (\d+)$/,(_,n)=>tr2("الجيل "+n,"Generatie "+n)],[/^(\d+) foyers$/,(_,n)=>tr2(n+" أسرة",n+" gezinnen")],[/^(\d+) personnes$/,(_,n)=>tr2(n+" شخصا",n+" personen")],[/^Livre prêt : (\d+) pages$/,(_,n)=>tr2("الكتاب جاهز: "+n+" صفحة","Boek klaar: "+n+" pagina's")],[/^Mise en pages (.+)$/,(_,n)=>tr2("ترتيب الصفحات ","Opmaak ")+n],[/^(Photos des albums|Photos|Anecdotes) (\d.*)$/,(_,a,n)=>T(a)+" "+n],[/^(\d+) sur 2000$/,(_,n)=>tr2(n+" من 2000",n+" van 2000")],[/^Optimisée : (.+)$/,(_,a)=>tr2("بعد التحسين: ","Geoptimaliseerd: ")+a],[/^(Naissance|Décès) \(noté « (.+) »\)$/,(_,a,b)=>T(a)+" («"+b+"»)"],[/^fusionnée avec (.+)$/,(_,a)=>tr2("مدمجة مع ","samengevoegd met ")+a],[/^Dernière visite le (.+)$/,(_,a)=>tr2("آخر زيارة ","Laatste bezoek ")+a],
   [/^(Prénom|Prénom en arabe|Métier|Ville actuelle|Nom|Sexe|Naissance|Lieu de naissance|Décédé\(e\)|Décès|Lieu du décès) :$/,(_,a)=>T(a)+":"],[/^Nouvelle personne :$/,()=>tr2("شخص جديد:","Nieuwe persoon:")],
   [/^Voir les parents (?:de |d')(.+)$/,(_,a)=>tr2("عرض والدي ","Toon ouders van ")+a],[/^Ouvrir : (\d+) enfants?$/,(_,n)=>tr2("فتح: "+n+" أبناء","Openen: "+n+" kinderen")],[/^Afficher (.+), masqué\(e\)$/,(_,a)=>tr2("عرض ","Toon ")+a],[/^(\d+) en attente$/,(_,n)=>tr2(n+" في الانتظار",n+" in afwachting")],

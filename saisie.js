@@ -77,7 +77,7 @@ function accueil(){
     try{for(const[x,c]of env){r=await rpc("arbre_modifier",{p_personne:x,p_champs:c});env.delete(x)}while(aj.length){r=await rpc("arbre_action",{p_type:"ajout",p_personne:moi.id,p_champs:aj[0]});aj.shift()}}catch(z){faute=z}
     if(r)try{await recharger();majArbre()}catch{}
     if(faute){erreur(faute);if(!d.open||faute.message==="refus")return;d.innerHTML=`${tete}<p>L'envoi n'est pas terminé. Tes réponses sont encore là.</p><div class="acts"><button class="btn" id="gn">Réessayer</button></div>`;$("#gn").onclick=fin;return}
-    d.innerHTML=`${tete}<p><b>${r?"Merci ! Tes réponses sont enregistrées.":"C'est tout, merci !"}</b></p>${r==="attente"?"<p>Elles apparaîtront dans l'arbre après validation.</p>":""}<p>Tu peux aussi ajouter ta photo, écrire un souvenir ou corriger une fiche en la touchant.</p><div class="acts"><button class="btn" id="gh">Ajouter ma photo</button><button class="btn g" data-fx>Voir l'arbre</button></div>`;
+    d.innerHTML=`${tete}<p><b>${r?"Merci ! Tes réponses sont enregistrées.":"C'est tout, merci !"}</b></p>${r==="attente"?"<p>Elles apparaîtront dans l'arbre après validation.</p>":""}<p>Tu peux aussi ajouter ta photo, écrire un souvenir ou corriger une fiche en la touchant.</p><div class="acts"><button class="btn" id="gh">Ajouter ma photo</button>${D.lot13&&pushOk()&&r==="attente"?'<button class="btn g" id="gz">Être prévenu de la réponse</button>':""}<button class="btn g" data-fx>Voir l'arbre</button></div>`;if($("#gz"))$("#gz").onclick=()=>{fermerVis();aller("valider")};
     $("#gh").onclick=()=>{fermerVis();aller("arbre",D.moi);edite="photo";ficheOuverte=true;vFiche()}};
   dess();
 }

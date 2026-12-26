@@ -28,19 +28,25 @@ function inviter(x){
 /* ---- Valider ---- */
 let aValider=[];
 async function vValider(){
-  const adm=D.role==="admin";page(`<h1>${adm?"À valider":"Mes corrections"}</h1>${adm&&D.lot9?'<div class="bloc" id="nt"></div>':""}<div id="res" class="liste" style="margin-top:12px"><p>Chargement…</p></div>`);if(adm&&D.lot9)blocNotif();
+  const adm=D.role==="admin";page(`<h1>${adm?"À valider":"Mes corrections"}</h1>${adm&&D.lot9||D.lot13?'<div class="bloc" id="nt"></div>':""}<div id="res" class="liste" style="margin-top:12px"><p>Chargement…</p></div>`);if(adm&&D.lot9||D.lot13)blocNotif();
   try{
     const l=await rpc("arbre_propositions",{});if(vue!=="valider")return;
     const nm=x=>P.has(x)?nom(P.get(x)):"?",une=i=>{
-      const li=i.type&&i.type!=="fiche"?texteDemande(i):Object.keys(i.champs).filter(k=>CH[k]).map(k=>`<p><span>${CH[k]} :</span> <s>${esc(val(k,i.avant))}</s> → <b>${esc(val(k,i.champs))}</b></p>`).join("")+Object.keys(i.champs.unions||{}).map(f=>`<p>Union avec ${esc(nm(FA.get(f)?.P.find(y=>y!==i.personne)))} : <s>${STATUT[i.avant?.unions?.[f]]||"non précisé"}</s> → <b>${STATUT[i.champs.unions[f]]||"non précisé"}</b></p>`).join("");
+      const li=i.type&&i.type!=="fiche"?texteDemande(i):Object.keys(i.champs).filter(k=>CH[k]).map(k=>{const a=val(k,i.avant),z=val(k,i.champs);return`<p><span>${CH[k]} :</span> ${a===z?`<b>${esc(z)}</b> <span class="mute">(déjà à jour)</span>`:`<s>${esc(a)}</s> → <b>${esc(z)}</b>`}</p>`}).join("")+Object.keys(i.champs.unions||{}).map(f=>`<p>Union avec ${esc(nm(FA.get(f)?.P.find(y=>y!==i.personne)))} : <s>${STATUT[i.avant?.unions?.[f]]||"non précisé"}</s> → <b>${STATUT[i.champs.unions[f]]||"non précisé"}</b></p>`).join("");
       const b=(a,t,g)=>`<button class="btn ${g}" data-t="${a}" data-i="${Number(i.id)}">${t}</button>`;
       return`<div class="bloc"><b>${esc(P.has(i.personne)?nm(i.personne):i.nom||"?")}</b><p class="mute">Par ${esc(nm(i.auteur))}, le ${new Date(i.cree_le).toLocaleDateString(LOC)}${i.statut!=="attente"?" · "+{acceptee:"publiée",refusee:"refusée",annulee:"annulée"}[i.statut]:""}</p>${li}${i.motif?`<p class="res bloc"><span>Réponse :</span> <span class="tx">${esc(i.motif)}</span></p>`:""}<div class="acts">${adm&&i.statut==="attente"?b("accepter","Accepter","")+b("refuser","Refuser","g"):adm&&i.statut==="acceptee"?b("annuler","Revenir en arrière","g"):""}${P.has(i.personne)?`<button class="btn g" data-p="${esc(i.personne)}">Voir la fiche</button>`:""}</div></div>`};
     const at=l.filter(i=>i.statut==="attente"),hi=l.filter(i=>i.statut!=="attente"),g=new Map();aValider=at;
     at.forEach(i=>{if(!g.has(i.auteur))g.set(i.auteur,[]);g.get(i.auteur).push(i)});
     const groupes=[...g].map(([a,q])=>`<div class="gr2"><h2><span class="tx">${esc(nm(a))}</span> · <span>${q.length} à valider</span></h2>${q.length>1?`<button class="btn" data-lot="${esc(a)}">Tout accepter</button>`:""}</div>`+q.map(une).join("")).join("");
-    $("#res").innerHTML=(at.length?adm?groupes:at.map(une).join(""):`<p>${adm?"Aucune correction à valider.":"Aucune correction en attente."}</p>`)+(hi.length?`<h2>Historique</h2>`+hi.map(une).join(""):"");
+    $("#res").innerHTML=(at.length?adm?groupes:at.map(une).join(""):`<p>${adm?"Aucune correction à valider.":"Aucune correction en attente."}</p>`)+(hi.length?`<details class="hist" ${histOuvert()?"open":""}><summary><span>Historique</span><small>${hi.length}</small></summary><div class="liste">${hi.map(une).join("")}</div></details>`:"");
+    const h=$(".hist");if(h)h.ontoggle=()=>histOuvert(h.open);
+    if(!adm&&D.reponses){D.reponses=null;onglets()}
   }catch(e){erreur(e)}
 }
+// L'historique reste replié, sauf si on l'a laissé ouvert
+const histOuvert=v=>{try{if(v!==undefined)localStorage.setItem("arbre_hist",v?"1":"0");return localStorage.getItem("arbre_hist")==="1"}catch{return false}};
+const reponses=()=>D.reponses?D.reponses.ok+D.reponses.non:0;
+function direReponses(){if(D&&D.role!=="admin"&&reponses())dire(D.reponses.non?"Tu as une réponse à tes corrections : regarde dans Corrections":"Tes corrections sont publiées. Merci !")}
 async function traiter(b){
   const d=b.dataset,z=b.closest(".bloc");
   if(d.t==="refuser"&&D.lot9&&!d.ok){z.querySelector(".acts").innerHTML=`<label for="mo${Number(d.i)}" style="flex-basis:100%">Un petit mot pour expliquer (facultatif)</label><input class="inp" id="mo${Number(d.i)}" maxlength="300" autocomplete="off" style="margin:0"><button class="btn" data-t="refuser" data-ok="1" data-i="${Number(d.i)}">Confirmer le refus</button><button class="btn g" data-v="valider">Annuler</button>`;z.querySelector(".inp").focus();return}
@@ -71,7 +77,7 @@ async function blocNotif(){
     if(an){$("#nt p").insertAdjacentHTML("afterend",'<label for="nan">Anniversaires, le matin</label><select class="inp" id="nan"><option value="proches">Ma famille proche</option><option value="tous">Tout l\'arbre</option><option value="non">Jamais</option></select>');$("#nan").value=an;$("#nan").onchange=async e=>{try{await envSub(s,e.target.value);dire("Enregistré")}catch(x){erreur(x)}}}
     $("#nte").onclick=async e=>{e.target.disabled=true;try{await envSub(s);await rpc("arbre_push",{p_action:"essai",p_sub:{endpoint:s.endpoint}});dire("Essai envoyé : la notification arrive dans quelques secondes")}catch(x){erreur(x)}setTimeout(()=>e.target.disabled=false,4000)};
     $("#ntr").onclick=async e=>{e.target.disabled=true;try{await rpc("arbre_push",{p_action:"retirer",p_sub:{endpoint:s.endpoint}});await s.unsubscribe()}catch(x){erreur(x)}blocNotif()};return}
-  t(!D.lot12?"Sois prévenu sur cet appareil quand il y a des modifications à valider.":adm?"Sois prévenu sur cet appareil : modifications à valider, et anniversaires le matin.":"Sois prévenu sur cet appareil le matin des anniversaires.",'<button class="btn" id="nta">Activer les notifications</button>');
+  t(!D.lot12?"Sois prévenu sur cet appareil quand il y a des modifications à valider.":adm?"Sois prévenu sur cet appareil : modifications à valider, et anniversaires le matin.":D.lot13?"Sois prévenu sur cet appareil quand tes corrections sont publiées, et le matin des anniversaires.":"Sois prévenu sur cet appareil le matin des anniversaires.",'<button class="btn" id="nta">Activer les notifications</button>');
   $("#nta").onclick=async e=>{e.target.disabled=true;
     try{const p=await Notification.requestPermission();if(p!=="granted"){blocNotif();return}
       let c=null;for(let i=0;i<6&&!c;i++){c=(await rpc("arbre_push",{p_action:"cle"})).cle;if(!c)await new Promise(o=>setTimeout(o,2500))}
