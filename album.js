@@ -129,8 +129,8 @@ async function envAnec(b,act,x,id,t,pv){b.disabled=true;
   catch(e){b.disabled=false;erreur(e)}}
 function vAnecdote(f){
   const x=foyer,a=anecEdit;
-  f.innerHTML=`<h1>${a?"Modifier l'anecdote":"Une anecdote sur "+esc(prenom(P.get(x)))}</h1><form><label for="at">Ton texte</label><textarea class="inp" id="at" rows="9" maxlength="2000">${esc(a?.texte)}</textarea><p class="mute" id="ac"></p>
-  ${a?"":'<label class="coche"><input type="checkbox" id="ap"> Visible par moi seul</label>'}<div class="acts"><button class="btn">Enregistrer</button><button type="button" class="btn g" data-o="abandon">Annuler</button></div></form>`;
+  f.innerHTML=`<form>${entete(a?"Modifier l'anecdote":"Une anecdote sur "+esc(prenom(P.get(x))))}<label for="at">Ton texte</label><textarea class="inp" id="at" rows="9" maxlength="2000">${esc(a?.texte)}</textarea><p class="mute" id="ac"></p>
+  ${a?"":'<label class="coche"><input type="checkbox" id="ap"> Visible par moi seul</label>'}</form>`;
   const n=()=>$("#ac").textContent=`${$("#at").value.length} sur 2000`;$("#at").oninput=n;n();$("#at").focus();
   f.querySelector("form").onsubmit=e=>{e.preventDefault();const t=$("#at").value.trim();if(!t){dire("Écris d'abord ton texte");return}envAnec(e.target.querySelector(".btn"),a?"modifier":"ajouter",x,a?.id,t,$("#ap")?.checked)};
 }

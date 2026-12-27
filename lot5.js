@@ -21,11 +21,11 @@ async function chargerContact(x){
 async function vContact(f){
   f.innerHTML='<p>Chargement…</p>';let c;try{c=await rpc("arbre_contact",{p_personne:D.moi})||{}}catch(e){edite=false;vFiche();erreur(e);return}
   if(edite!=="contact")return;const px=PAYS.find(p=>p[0]&&c.tel?.startsWith(p[0]))||(c.tel?PAYS[6]:PAYS[LG==="nl"?2:LG==="ar"?1:0]),su=!an(P.get(D.moi).b,P.get(D.moi).bb);
-  f.innerHTML=`<h1>Mes coordonnées</h1><form><label for="ce">E-mail</label><input class="inp" id="ce" type="email" dir="ltr" autocomplete="email" maxlength="150" value="${esc(c.email)}">
+  f.innerHTML=`<form>${entete("Mes coordonnées")}<label for="ce">E-mail</label><input class="inp" id="ce" type="email" dir="ltr" autocomplete="email" maxlength="150" value="${esc(c.email)}">
   <label for="cp">Pays</label><select class="inp" id="cp">${PAYS.map(([v,t])=>`<option value="${v}" ${v===px[0]?"selected":""}>${t}</option>`).join("")}</select>
   <label for="ct">Téléphone</label><input class="inp" id="ct" type="tel" dir="ltr" autocomplete="tel" maxlength="25" value="${esc(c.tel?(px[0]?"0"+c.tel.slice(px[0].length):c.tel):"")}">
   <label for="cv2">Qui peut les voir ?</label><select class="inp" id="cv2"><option value="proches">Ma famille proche seulement</option><option value="tous">Toute la famille invitée</option><option value="moi">Personne d'autre que moi</option></select>
-  ${su?'<label class="coche"><input type="checkbox" id="ca"> J\'ai 18 ans ou plus</label>':""}<p class="mute">Vide les deux cases pour tout effacer.</p><div class="acts"><button class="btn">Enregistrer</button><button type="button" class="btn g" data-o="abandon">Annuler</button></div></form>`;
+  ${su?'<label class="coche"><input type="checkbox" id="ca"> J\'ai 18 ans ou plus</label>':""}<p class="mute">Vide les deux cases pour tout effacer.</p></form>`;
   $("#cv2").value=c.visible||"proches";
   f.querySelector("form").onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector(".btn"),em=$("#ce").value.trim();let t=$("#ct").value.replace(/[^\d+]/g,"").replace(/^00/,"+");if(t&&!t.startsWith("+"))t=$("#cp").value?$("#cp").value+t.replace(/^0/,""):"x";
     if(t&&!/^\+[1-9]\d{6,14}$/.test(t)){dire("Indique ton e-mail ou ton numéro complet");return}

@@ -1,8 +1,11 @@
 // Lot 14 : cases à cocher, dates tapées librement ou choisies au calendrier, pays de naissance, âge, double clic
 /* ---- Deux cases, une seule cochée à la fois ---- */
-const choix2=(id,v,l)=>`<input type="hidden" id="${id}" value="${esc(l.some(o=>o[0]===v)?v:"")}"><span class="chx">${l.map(([k,t])=>`<label class="coche"><input type="checkbox" data-sx="${id}" value="${k}" ${k===v?"checked":""}> <span>${t}</span></label>`).join("")}</span>`;
-const champSexe=(v,id="es")=>`<fieldset class="lm"><legend class="hv">Sexe</legend><span class="lb" aria-hidden="true">Sexe</span>${choix2(id,v,[["M","Homme"],["F","Femme"]])}</fieldset>`;
-const champMetier=p=>`<div class="lm"><label for="emt">Métier</label>${D.lot14?choix2("esi",p.si,[["retraite","Retraité"],["etudiant","Étudiant"]]):""}</div><input class="inp" id="emt" maxlength="120" autocomplete="off" value="${esc(p.mt)}">`;
+const choix2=(id,v,l)=>`<input type="hidden" id="${id}" value="${esc(l.some(o=>o[0]===v)?v:"")}"><span class="chx">${l.map(([k,t,lg])=>`<label class="coche" ${lg?`title="${lg}"`:""}><input type="checkbox" data-sx="${id}" value="${k}" ${lg?`aria-label="${lg}"`:""} ${k===v?"checked":""}> <span ${lg?'class="tx"':""}>${t}</span></label>`).join("")}</span>`;
+const HF={ar:["ذ","أ"],nl:["M","V"]}[LG]||["H","F"]; // initiales, pour gagner de la place
+// Titre et boutons toujours visibles en haut du formulaire
+const entete=(t,ok="Enregistrer")=>`<div class="ehaut"><h1>${t}</h1><button class="btn" id="ok">${ok}</button><button type="button" class="btn g" data-o="abandon">Annuler</button></div>`;
+const champSexe=(v,id="es")=>`<fieldset class="lm"><legend class="hv">Sexe</legend><span class="lb" aria-hidden="true">Sexe</span>${choix2(id,v,[["M",HF[0],"Homme"],["F",HF[1],"Femme"]])}</fieldset>`;
+const champSituation=p=>D.lot14?choix2("esi",p.si,[["retraite","Retraité"],["etudiant","Étudiant"]]):"";
 const situation=p=>p.si==="retraite"?(p.s==="F"?"Retraitée":"Retraité"):p.si==="etudiant"?(p.s==="F"?"Étudiante":"Étudiant"):"";
 document.addEventListener("change",e=>{const z=e.target;if(!z.dataset?.sx)return;const h=$("#"+z.dataset.sx);
   document.querySelectorAll(`[data-sx="${z.dataset.sx}"]`).forEach(o=>{if(o!==z)o.checked=false});h.value=z.checked?z.value:"";h.dispatchEvent(new Event("change"))});
@@ -92,3 +95,8 @@ function sonArbre(x){
   if(!P.has(x))return;edite=false;if(telActif())changerMode("arbre");
   seuleFratrie=false;noter("arbre",x);centrerSur(x);calcul();dessiner();vFiche();amener(x,true);dire("Arbre de "+prenom(P.get(x)));
 }
+
+/* ---- Clavier du téléphone ---- la page se réduit à la partie visible, pour que les boutons du haut ne sortent jamais de l'écran */
+{const vv=window.visualViewport;let pose=false;if(vv){const maj=()=>{const o=DEBOUT.matches&&vv.scale<1.05&&innerHeight-vv.height>120&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||""),B=document.body;
+  if(!o&&!pose)return;pose=o;B.classList.toggle("clavier",o);B.style.height=o?vv.height+"px":"";B.style.position=o?"relative":"";B.style.top=o?vv.offsetTop+"px":"";
+  if(o){const a=document.activeElement;if(a.closest("#fiche.edit"))a.scrollIntoView({block:"nearest"})}};vv.addEventListener("resize",maj);vv.addEventListener("scroll",maj)}}
