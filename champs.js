@@ -1,6 +1,6 @@
 // Lot 14 : cases à cocher, dates tapées librement ou choisies au calendrier, pays de naissance, âge, double clic
 /* ---- Deux cases, une seule cochée à la fois ---- */
-const choix2=(id,v,l)=>`<input type="hidden" id="${id}" value="${esc(l.some(o=>o[0]===v)?v:"")}"><span class="chx">${l.map(([k,t,lg])=>`<label class="coche" ${lg?`title="${lg}"`:""}><input type="checkbox" data-sx="${id}" value="${k}" ${lg?`aria-label="${lg}"`:""} ${k===v?"checked":""}> <span ${lg?'class="tx"':""}>${t}</span></label>`).join("")}</span>`;
+const choix2=(id,v,l,plus="")=>`<input type="hidden" id="${id}" ${plus} value="${esc(l.some(o=>o[0]===v)?v:"")}"><span class="chx">${l.map(([k,t,lg])=>`<label class="coche" ${lg?`title="${lg}"`:""}><input type="checkbox" data-sx="${id}" value="${k}" ${lg?`aria-label="${lg}"`:""} ${k===v?"checked":""}> <span ${lg?'class="tx"':""}>${t}</span></label>`).join("")}</span>`;
 const HF={ar:["ذ","أ"],nl:["M","V"]}[LG]||["H","F"]; // initiales, pour gagner de la place
 // Titre et boutons toujours visibles en haut du formulaire
 const entete=(t,ok="Enregistrer")=>`<div class="ehaut"><h1>${t}</h1><button class="btn" id="ok">${ok}</button><button type="button" class="btn g" data-o="abandon">Annuler</button></div>`;
@@ -88,8 +88,8 @@ const duaImg=(p,c="dua")=>dua(p)?`<img class="${c}" src="icones/dua-${p.s==="F"?
 let dcl=null;
 document.addEventListener("click",e=>{
   if(!D||vue!=="arbre"||bouge)return;const t=Date.now(),d=dcl;dcl=null;
-  if(d&&t-d.t<450&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<12&&e.target.closest("#app")){e.stopPropagation();e.preventDefault();sonArbre(d.id);return}
-  const b=e.target.closest(".c,.tc");if(!b||e.target.closest("#fiche")||TEL.matches&&telActif())return;const id=b.dataset.c||b.dataset.ta||b.dataset.tg;
+  if(d&&t-d.t<600&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<(e.pointerType==="mouse"?12:45)&&e.target.closest("#app")){e.stopPropagation();e.preventDefault();sonArbre(d.id);return}
+  const b=e.target.closest(".c,.tc,.tn");if(!b||e.target.closest("#fiche"))return;const id=b.dataset.c||b.dataset.ta||b.dataset.tg;
   if(id)dcl={id,t,x:e.clientX,y:e.clientY}},true);
 function sonArbre(x){
   if(!P.has(x))return;edite=false;if(telActif())changerMode("arbre");

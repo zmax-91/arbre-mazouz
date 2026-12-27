@@ -136,7 +136,7 @@ textarea.inp{font-family:inherit;line-height:1.45}
 .dt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.dt .btn{display:grid;place-items:center;padding:0 11px;margin-bottom:10px}
 .deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;align-items:end}.lm{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}.lm .lb{color:var(--mute);font-size:14px}.hv{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.chx{display:flex;flex-wrap:wrap;gap:0 16px}.lm .coche{color:var(--ink)}
 .cal{border:1px solid var(--line);border-radius:10px;padding:6px;margin:0 0 10px;max-width:330px;background:var(--card)}.cal[hidden]{display:none}.cal button{border:0;border-radius:7px;background:var(--fond);color:var(--nuit);min-height:36px;padding:2px;font-size:14px;font-weight:600;min-width:0}.cal button:hover{filter:brightness(.95)}.cal button.on{background:var(--vert);color:#fff}.cal button:disabled{opacity:.35}.ch2{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;text-align:center;margin-bottom:6px}.ch2 span button{padding:2px 16px}.cal .fv{font-size:20px}.cg{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:3px}.cg i{font-style:normal;text-align:center;font-size:12px;color:var(--mute)}.cal .ch3{display:flex;justify-content:space-between;margin:6px 0 0}.ch3 button{padding:2px 12px}
-.ehaut{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;background:var(--card);padding:6px 0;margin-bottom:4px;border-bottom:1px solid var(--line)}#fiche .ehaut h1{flex:1;min-width:0;margin:0!important;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ehaut .btn{flex:none}.dsx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:end}.deux>.acts,.deux>.pl{grid-column:1/-1}.deux .lm,.dsx .lm{align-self:center;padding-top:10px}#fiche.edit{scroll-padding:60px 0 12px}
+.ehaut{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;background:var(--card);padding:6px 0;margin-bottom:4px;border-bottom:1px solid var(--line)}#fiche .ehaut h1{flex:1;min-width:0;margin:0!important;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ehaut .btn{flex:none}.un{margin:2px 0 4px}#fiche .un .chx{gap:0 9px}#fiche .un input{margin:0}#fiche .un .coche{gap:4px;color:var(--ink)}.dsx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:end}.deux>.acts,.deux>.pl{grid-column:1/-1}.deux .lm,.dsx .lm{align-self:center;padding-top:10px}#fiche.edit{scroll-padding:60px 0 12px}
 #dec .deux{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 .age{font-size:.76em;font-weight:500;color:var(--mute);white-space:nowrap}
 fieldset{border:0;padding:0;margin:0}legend,form label{color:var(--mute);font-size:14px;padding:0}
@@ -216,24 +216,24 @@ nav{padding:2px 5px calc(2px + env(safe-area-inset-bottom))}nav button{min-heigh
 <header id="haut" hidden></header>
 <div id="menu" hidden></div>
 <div id="msg" role="status" hidden></div>
-<script src="langues.js?v=36"></script>
-<script src="arbre.js?v=36"></script>
-<script src="actions.js?v=36"></script>
-<script src="photos.js?v=36"></script>
-<script src="album.js?v=36"></script>
-<script src="raw.js?v=36"></script>
-<script src="lot5.js?v=36"></script>
-<script src="corbeille.js?v=36"></script>
-<script src="lot6.js?v=36"></script>
-<script src="livre.js?v=36"></script>
-<script src="installer.js?v=36"></script>
-<script src="noms.js?v=36"></script>
-<script src="droits.js?v=36"></script>
-<script src="groupe.js?v=36"></script>
-<script src="saisie.js?v=36"></script>
-<script src="souvenirs.js?v=36"></script>
-<script src="telephone.js?v=36"></script>
-<script src="champs.js?v=36"></script>
+<script src="langues.js?v=37"></script>
+<script src="arbre.js?v=37"></script>
+<script src="actions.js?v=37"></script>
+<script src="photos.js?v=37"></script>
+<script src="album.js?v=37"></script>
+<script src="raw.js?v=37"></script>
+<script src="lot5.js?v=37"></script>
+<script src="corbeille.js?v=37"></script>
+<script src="lot6.js?v=37"></script>
+<script src="livre.js?v=37"></script>
+<script src="installer.js?v=37"></script>
+<script src="noms.js?v=37"></script>
+<script src="droits.js?v=37"></script>
+<script src="groupe.js?v=37"></script>
+<script src="saisie.js?v=37"></script>
+<script src="souvenirs.js?v=37"></script>
+<script src="telephone.js?v=37"></script>
+<script src="champs.js?v=37"></script>
 <script>
 // Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
 const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
@@ -469,7 +469,7 @@ let bouge=false;{const pts=new Map();let dep=0;
 app.addEventListener("pointerdown",e=>{if(vue!=="arbre"||!D||e.target.closest("#fiche,#outils,#rev,#tel,#modes"))return;if(!pts.size){bouge=false;dep=0}pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
 addEventListener("pointermove",e=>{const a=pts.get(e.pointerId);if(!a)return;
   const r=app.getBoundingClientRect(),o=[...pts].find(p=>p[0]!==e.pointerId)?.[1],dx=e.clientX-a.x,dy=e.clientY-a.y;
-  if(!bouge){dep=Math.hypot(dx,dy);if(dep<7&&!o)return;bouge=true;app.classList.add("glisse")}
+  if(!bouge){dep=Math.hypot(dx,dy);if(dep<(e.pointerType==="mouse"?7:14)&&!o)return;bouge=true;app.classList.add("glisse")}
   if(o){const d0=Math.hypot(a.x-o.x,a.y-o.y)||1,d1=Math.hypot(e.clientX-o.x,e.clientY-o.y)||1;vx+=dx/2;vy+=dy/2;zoomer(d1/d0,(e.clientX+o.x)/2-r.left,(e.clientY+o.y)/2-r.top)}
   else{vx+=dx;vy+=dy;poserVue()}
   a.x=e.clientX;a.y=e.clientY});
@@ -507,7 +507,7 @@ function vEdition(f){
   ${ep?`<div class="dsx">${champDate("b","Naissance",p.b,p.bb)}${champSexe(p.s)}</div>`:champDate("b","Naissance",p.b,p.bb)}${champLieu(p.bl,p.bp)}<div class="deux">${t("emt","Métier",p.mt)}${t("evi","Ville actuelle",p.vi)}</div><p class="mute">Métier et ville : visibles par la famille proche seulement.</p>
   <div class="lm">${champSituation(p)}<label class="coche"><input type="checkbox" id="em" ${p.m?"checked":""}> Personne décédée</label></div>
   <div id="dec" ${p.m?"":"hidden"}><div class="deux">${champDate("d","Décès",p.d,p.db)}${t("edl","Lieu du décès",p.dl)}</div>${D.dua?`<label class="coche"><input type="checkbox" id="edu" ${p.sd?"":"checked"}> <span><span>Afficher</span> ${duaImg({...p,m:true,sd:false,s:p.s==="F"?"F":"M"},"duag")}</span></label>`:""}</div>
-  <div class="${un.length>1?"deux":""}">${un.map(([u,y],i)=>`<div><label for="u${i}">Union avec ${esc(nom(P.get(y)))}</label><select class="inp" id="u${i}" data-un="${esc(u)}"><option value="">Non précisé</option>${Object.entries(STATUT).map(([k,v])=>`<option value="${k}" ${D.unions?.[u]===k?"selected":""}>${v}</option>`).join("")}</select></div>`).join("")}</div>
+  ${un.map(([u,y],i)=>`<fieldset class="un"><legend>Union avec ${esc(nom(P.get(y)))}</legend>${choix2("u"+i,D.unions?.[u],Object.entries(STATUT),`data-un="${esc(u)}"`)}</fieldset>`).join("")}
   ${D.role==="admin"?"":'<p class="mute">Ta correction sera visible après validation.</p>'}</form>`;
   $("#em").onchange=e=>$("#dec").hidden=!e.target.checked;
   f.querySelector("form").onsubmit=e=>{e.preventDefault();enregistrer(p)};
