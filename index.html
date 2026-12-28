@@ -194,6 +194,7 @@ body.livre main{overflow:visible;height:auto}body.livre .nonimp{display:none}bod
 #vis:has(.cbs){width:min(400px,94vw)}:is(.c,.tc,.tn){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .bt{font-weight:600;margin:12px 0 2px!important}.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 12px}
 #ap{position:fixed;z-index:9;top:0;left:0;right:0;box-sizing:border-box;background:#FFF4CC;color:#3D2E00;border-bottom:2px solid #E0B100;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top));font-size:13px}#ap p{margin:2px 0}#ap .mute{color:#5C4700;font-size:11.5px}.a1{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px}.a2{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}#ap .btn{min-height:28px;padding:2px 9px;font-size:12.5px;border-radius:7px}#ap .btn.g{background:#fff}#ap .btn.ok{background:#0B7A4B;color:#fff}body.apercu{box-sizing:border-box;padding-top:var(--ap,110px)}
+#hi{margin-top:10px;border-top:1px solid var(--line);padding-top:6px;font-size:12.5px;min-height:20px}#hi p{margin:1px 0;font-size:12.5px;overflow-wrap:anywhere}#hi summary{cursor:pointer;color:var(--mute);padding:3px 0}#hi summary b{color:var(--ink)}.hl{border-top:1px solid var(--line);padding:5px 0}#hi s{color:var(--mute)}
 /* Téléphone debout : affichage compact, une seule barre en haut */
 #menu .mt{display:none}
 @media screen and (max-width:760px) and (orientation:portrait){
@@ -220,26 +221,27 @@ nav{padding:2px 5px calc(2px + env(safe-area-inset-bottom))}nav button{min-heigh
 <header id="haut" hidden></header>
 <div id="menu" hidden></div>
 <div id="msg" role="status" hidden></div>
-<script src="langues.js?v=40"></script>
-<script src="arbre.js?v=40"></script>
-<script src="actions.js?v=40"></script>
-<script src="photos.js?v=40"></script>
-<script src="album.js?v=40"></script>
-<script src="raw.js?v=40"></script>
-<script src="lot5.js?v=40"></script>
-<script src="corbeille.js?v=40"></script>
-<script src="lot6.js?v=40"></script>
-<script src="livre.js?v=40"></script>
-<script src="installer.js?v=40"></script>
-<script src="noms.js?v=40"></script>
-<script src="droits.js?v=40"></script>
-<script src="groupe.js?v=40"></script>
-<script src="saisie.js?v=40"></script>
-<script src="souvenirs.js?v=40"></script>
-<script src="telephone.js?v=40"></script>
-<script src="champs.js?v=40"></script>
-<script src="invites.js?v=40"></script>
-<script src="notice.js?v=40"></script>
+<script src="langues.js?v=41"></script>
+<script src="arbre.js?v=41"></script>
+<script src="actions.js?v=41"></script>
+<script src="photos.js?v=41"></script>
+<script src="album.js?v=41"></script>
+<script src="raw.js?v=41"></script>
+<script src="lot5.js?v=41"></script>
+<script src="corbeille.js?v=41"></script>
+<script src="lot6.js?v=41"></script>
+<script src="livre.js?v=41"></script>
+<script src="installer.js?v=41"></script>
+<script src="noms.js?v=41"></script>
+<script src="droits.js?v=41"></script>
+<script src="groupe.js?v=41"></script>
+<script src="saisie.js?v=41"></script>
+<script src="souvenirs.js?v=41"></script>
+<script src="telephone.js?v=41"></script>
+<script src="champs.js?v=41"></script>
+<script src="invites.js?v=41"></script>
+<script src="notice.js?v=41"></script>
+<script src="historique.js?v=41"></script>
 <script>
 // Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
 const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
@@ -503,7 +505,7 @@ function vFiche(){
   ${grp("Parents",parents(x).map(y=>carte(y)))}
   ${grp("Unions",conjointsDe(x).sort((a,b)=>exU(b[0])-exU(a[0])).map(([u,y])=>carte(y,[exU(u)?(D.unions[u]==="divorces"?"Divorcé":"Séparé")+(p.s==="F"?"e":p.s==="M"?"":"(e)")+" "+de(prenom(P.get(y))):STATUT[D.unions?.[u]],vie(P.get(y))].filter(Boolean).join(" · "))))}
   ${grp("Enfants",enfantsDe(x).map(y=>{const o=parents(y).find(z=>z!==x);return carte(y,[vie(P.get(y)),conjointsDe(x).length>1&&o?"avec "+prenom(P.get(o)):""].filter(Boolean).join(" · "))}))}
-  ${grp("Frères et sœurs",fratrie(x).map(y=>carte(y)))}`;chargerPhotos();if(!p.k&&!AP){chargerAnecdotes(x);if(p.au||D.attente)chargerSons(x)}if($("#cont"))chargerContact(x);
+  ${grp("Frères et sœurs",fratrie(x).map(y=>carte(y)))}${D.lot17&&D.role==="admin"&&!AP?`<div id="hi" data-x="${esc(x)}"></div>`:""}`;chargerPhotos();if($("#hi"))chargerHistorique(x);if(!p.k&&!AP){chargerAnecdotes(x);if(p.au||D.attente)chargerSons(x)}if($("#cont"))chargerContact(x);
 }
 // Ordinateur : si la fiche dépasse l'écran, les longues listes se replient (frères et sœurs, puis enfants…), un clic les rouvre
 const serre=matchMedia("(min-width:761px) and (pointer:fine)");

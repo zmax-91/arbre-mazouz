@@ -94,6 +94,19 @@ Coche les branches à montrer aussi à|حدد الفروع التي ستظهر �
 . Une branche : la personne, ses descendants et leurs conjoints. Il ou elle pourra aussi les corriger.|. الفرع: الشخص وذريته وأزواجهم. ويمكنه أيضا تصحيحها.|. Een tak: de persoon, de nakomelingen en hun partners. Hij of zij mag ze ook verbeteren.
 Belles-familles des frères et sœurs|أصهار الإخوة والأخوات|Schoonfamilies van broers en zussen
 Fiches pâles : il ou elle les voit, sans pouvoir les corriger.|البطاقات الباهتة: يراها دون إمكانية تصحيحها.|Bleke kaarten: zichtbaar, maar niet te verbeteren.
+Dernière mise à jour :|آخر تحديث:|Laatst bijgewerkt:
+Aucun changement depuis l'import d'Ancestry|لا تغيير منذ الاستيراد من Ancestry|Geen wijzigingen sinds de import uit Ancestry
+· validé par|· صادق عليه|· goedgekeurd door
+Fiche créée|أُنشئت البطاقة|Kaart aangemaakt
+Photo modifiée|عُدلت صورة|Foto gewijzigd
+Personnes identifiées sur une photo|تم تحديد أشخاص في صورة|Personen op een foto aangeduid
+Anecdote ajoutée|أضيفت ذكرى|Anekdote toegevoegd
+Anecdote modifiée|عُدلت ذكرى|Anekdote gewijzigd
+Souvenir audio ajouté|أضيفت ذكرى صوتية|Geluidsherinnering toegevoegd
+Recette ou tradition ajoutée|أضيفت وصفة أو تقليد|Recept of traditie toegevoegd
+Recette ou tradition supprimée|حُذفت وصفة أو تقليد|Recept of traditie verwijderd
+Modification|تعديل|Wijziging
+Union :|الارتباط:|Relatie:
 Autre photo|صورة أخرى|Andere foto
 Ville de naissance|مدينة الميلاد|Geboorteplaats
 Pays (facultatif)|البلد (اختياري)|Land (optioneel)
