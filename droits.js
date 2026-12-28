@@ -1,6 +1,9 @@
 // Lot 9 : inviter par WhatsApp, niveaux de droits, validation par personne, notifications
-const NIVEAUX={proches:["Sa famille proche","Parents, enfants, conjoint, frères et sœurs, grands-parents"],branche:["Toute sa branche","Ses ancêtres, leurs descendants et les conjoints"],arbre:["Tout l'arbre","Il ou elle peut proposer partout"]};
-const choixNiveau=(v,id)=>`<select class="inp" data-niv="${id}" aria-label="Droits" style="margin:6px 0 0">${Object.entries(NIVEAUX).map(([k,t])=>`<option value="${k}" ${k===v?"selected":""}>${t[0]}</option>`).join("")}</select>`;
+const VOIT={famille:["Sa famille","Parents, grands-parents, frères et sœurs, oncles et tantes, leurs enfants, conjoint et enfants"],branche:["Toute sa branche","Tous ses ancêtres, leurs descendants et les conjoints"],arbre:["Tout l'arbre",""]};
+const NIVEAUX={proches:["Sa famille proche","Parents, enfants, conjoint, frères et sœurs, grands-parents"],arbre:["Tout ce qu'il ou elle voit",""]};
+const radios=(n,L,v)=>`<div class="rad">${Object.entries(L).map(([k,t])=>`<label><input type="radio" name="${n}" value="${k}" ${k===v?"checked":""}><b>${t[0]}</b>${t[1]?`<small>${t[1]}</small>`:""}</label>`).join("")}</div>`;
+const choixDroits=(vo="famille",nv="proches")=>`<p style="margin:0"><b>Que peut-il ou elle voir ?</b></p>${radios("vo",VOIT,VOIT[vo]?vo:"famille")}<p style="margin:0"><b>Que peut-il ou elle corriger ?</b></p>${radios("nv",NIVEAUX,nv==="branche"?"arbre":NIVEAUX[nv]?nv:"proches")}<p class="mute">Les dates et photos des moins de 18 ans restent cachées, sauf dans sa famille proche. Rien n'est publié sans ta validation.</p>`;
+const lireDroits=d=>({p_niveau:d.querySelector("[name=nv]:checked")?.value||"proches",...(D.lot16?{p_voit:d.querySelector("[name=vo]:checked")?.value||"famille"}:{})});
 
 /* ---- Inviter ---- */
 const MESSAGE={ // les * mettent en gras dans WhatsApp
@@ -8,25 +11,33 @@ const MESSAGE={ // les * mettent en gras dans WhatsApp
   ar:(p,l)=>`السلام عليكم ${p}،\n\nهذه *شجرة مزوز*، تطبيق خاص يجمع عائلتنا كلها: الشجرة والصور والذكريات.\n\nهل يمكنك مراجعة بطاقتك وإضافة ما ينقصها؟ الأهم:\n*تاريخ ومكان ميلادك*\n\nيمكنك أيضا:\n- إضافة صورك وصور أبنائك أو تعديلها أو حذفها\n- إكمال بطاقات إخوتك وأخواتك وأبنائهم، حتى تكون كل المعلومات محدثة\n\nرابطك الشخصي، فلا ترسله لأحد:\n${l}\n\nتحتاج إلى مساعدة؟ افتح المزيد ثم دليل الاستعمال. كل شيء يُراجع قبل نشره.\n\nشكرا جزيلا، بارك الله فيك`,
   nl:(p,l)=>`Assalam alikom ${p},\n\nDit is *Stamboom Mazouz*, een privé-app die onze hele familie samenbrengt: de stamboom, de foto's en de herinneringen.\n\nWil je je kaart controleren en aanvullen wat ontbreekt? Het belangrijkste:\n*JE GEBOORTEDATUM EN GEBOORTEPLAATS*\n\nJe kunt ook:\n- je eigen foto's en die van je kinderen toevoegen, wijzigen of verwijderen\n- de kaarten van je broers en zussen, neven en nichten aanvullen, zodat alles klopt\n\nJe persoonlijke link, stuur hem niet door:\n${l}\n\nHulp nodig? Open Meer en dan Handleiding. Alles wordt gecontroleerd voordat het verschijnt.\n\nHeel erg bedankt, barakAllah o fik`};
 const message=(l,p,u)=>sansNom(p)?MESSAGE[l]("",u).replace(/^(\S+(?: \S+)?) ([,،])/,"$1$2"):MESSAGE[l](prenom(p),u); // prénom pas encore connu : « Bonjour, »
-const choixInvitation=()=>{const lg=LG||"fr";return`${D.lot9?`<p class="bloc" style="margin:0 0 10px"><b>Ce qu'il ou elle voit :</b> <span>tout l'arbre, avec les noms, dates et photos. Seules les dates et photos des moins de 18 ans sont cachées, sauf dans sa famille proche.</span></p><p style="margin:0"><b>Que peut-il ou elle corriger ?</b></p><div class="rad">${Object.entries(NIVEAUX).map(([k,t],i)=>`<label><input type="radio" name="nv" value="${k}" ${i?"":"checked"}><b>${t[0]}</b><small>${t[1]}</small></label>`).join("")}</div><p class="mute">Rien n'est publié sans ta validation.</p>`:""}
+const choixInvitation=(vo,nv)=>{const lg=LG||"fr";return`${choixDroits(vo,nv)}
   <p style="margin:0"><b>Langue du message</b></p><div class="acts" style="margin-top:8px">${["fr","nl","ar"].map(k=>`<button class="btn g" data-ml="${k}" aria-pressed="${k===lg}">${drap(k)}<span lang="${k}">${LANGUES[k]}</span></button>`).join("")}</div>`};
 function suivreLangue(d){let l=LG||"fr";const maj=()=>d.querySelectorAll("[data-ml]").forEach(b=>{const o=b.dataset.ml===l;b.classList.toggle("g",!o);b.setAttribute("aria-pressed",o)});maj();d.querySelectorAll("[data-ml]").forEach(b=>b.onclick=()=>{l=b.dataset.ml;maj()});return()=>l}
-function inviter(x,nv,br0){
+function inviter(x,nv,br0,vo){
   let br=new Set(br0||[]);
   const p=P.get(x),d=boite();
   d.innerHTML=`<div class="vt"><b>Inviter ${esc(nom(p))}</b><button data-fx class="btn g" aria-label="Fermer">✕</button></div><div id="iv">
-  ${choixInvitation()}
+  ${choixInvitation(vo,nv)}
   ${D.lot15?`<div class="acts" style="margin-top:12px"><button class="btn g" id="iva">Voir l'aperçu et choisir des branches</button>${br.size?`<span class="mute">${nbBr(br.size)}</span>`:""}</div>`:""}
   <div class="acts" style="margin-top:16px"><button class="btn" id="ivc">Créer le lien</button><button class="btn g" data-fx>Annuler</button></div></div>`;
-  const langue=suivreLangue(d),niv=()=>d.querySelector("[name=nv]:checked")?.value;if(nv)d.querySelector(`[name=nv][value=${nv}]`).checked=true;
-  if($("#iva"))$("#iva").onclick=()=>apercu(x,niv(),br);
+  const langue=suivreLangue(d);
+  if($("#iva"))$("#iva").onclick=()=>{const q=lireDroits(d);apercu(x,q.p_niveau,br,null,q.p_voit)};
   $("#ivc").onclick=async e=>{e.target.disabled=true;
-    try{const n=d.querySelector("[name=nv]:checked")?.value,c=await rpc("arbre_inviter",{p_personne:x,...(n?{p_niveau:n}:{}),...(br.size?{p_branches:[...br]}:{})}),l=langue(),u=location.origin+location.pathname+"?l="+l+"#"+c,t=message(l,p,u);
+    try{const q=lireDroits(d),c=await rpc("arbre_inviter",{p_personne:x,...q,...(br.size?{p_branches:[...br]}:{})}),l=langue(),u=location.origin+location.pathname+"?l="+l+"#"+c,t=message(l,p,u);
       if(!$("#iv"))return;
-      $("#iv").innerHTML=`<p style="margin:0 0 6px"><span>Message prêt</span>${n?` · <b>${NIVEAUX[n][0]}</b>`:""}</p><div class="bloc tx" lang="${l}" dir="${l==="ar"?"rtl":"ltr"}">${gras(t)}</div><div class="acts"><a class="btn wa" href="https://wa.me/?text=${esc(encodeURIComponent(t))}" target="_blank" rel="noopener noreferrer">Envoyer par WhatsApp</a>${navigator.share?'<button class="btn g" id="ivp">Autre moyen</button>':""}<button class="btn g" id="ivk">Copier</button></div><p class="mute">WhatsApp s'ouvre : choisis le contact, puis envoie. Ce lien ne s'affichera plus ensuite. Tu peux le retirer dans Invitations.</p>`;
+      $("#iv").innerHTML=`<p style="margin:0 0 6px"><span>Message prêt</span>${q.p_voit?` · <span>Voit :</span> <b>${VOIT[q.p_voit][0]}</b>`:""}</p><div class="bloc tx" lang="${l}" dir="${l==="ar"?"rtl":"ltr"}">${gras(t)}</div><div class="acts"><a class="btn wa" href="https://wa.me/?text=${esc(encodeURIComponent(t))}" target="_blank" rel="noopener noreferrer">Envoyer par WhatsApp</a>${navigator.share?'<button class="btn g" id="ivp">Autre moyen</button>':""}<button class="btn g" id="ivk">Copier</button></div><p class="mute">WhatsApp s'ouvre : choisis le contact, puis envoie. Ce lien ne s'affichera plus ensuite. Tu peux le retirer dans Invitations.</p>`;
       if($("#ivp"))$("#ivp").onclick=()=>navigator.share({text:t}).catch(()=>{});
       $("#ivk").onclick=()=>navigator.clipboard.writeText(t).then(()=>dire("Message copié")).catch(()=>dire("Copie impossible : sélectionne le message"))}
     catch(z){e.target.disabled=false;if(z.message==="refus")fermerVis();erreur(z)}};
+}
+
+/* ---- Changer les droits d'un invité ---- */
+const resumeDroits=i=>`<small><span>Voit :</span> <b>${(VOIT[i.voit]||VOIT.famille)[0]}</b>${i.branches?.length?` <span>+ ${nbBr(i.branches.length).replace(" en plus","")}</span>`:""} · <span>Corrige :</span> <b>${(NIVEAUX[i.niveau]||NIVEAUX.arbre)[0]}</b></small>`;
+function reglerDroits(i){
+  const d=boite();d.innerHTML=`<div class="vt"><b class="tx">${esc(nom(P.get(i.personne)))}</b><button data-fx class="btn g" aria-label="Fermer">✕</button></div>${choixDroits(i.voit,i.niveau)}<div class="acts"><button class="btn" id="rgk">Enregistrer</button><button class="btn g" id="rga">Voir l'aperçu et choisir des branches</button></div>`;
+  $("#rga").onclick=()=>{const q=lireDroits(d);apercu(i.personne,q.p_niveau,i.branches,i.id,q.p_voit,i)};
+  $("#rgk").onclick=async e=>{e.target.disabled=true;try{await rpc("arbre_niveau",{p_id:i.id,...lireDroits(d)});fermerVis();vInvitations();dire("Droits modifiés")}catch(z){e.target.disabled=false;erreur(z)}};
 }
 
 /* ---- Valider ---- */

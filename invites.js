@@ -20,7 +20,7 @@ function ouvrirMenu(x){avale=1/0;dcl=null;navigator.vibrate?.(25);menuFiche(x)}
 function menuFiche(x){
   const p=P.get(x);if(!p)return;const adm=D.role==="admin",m=peutModifier(x),d=boite();
   const tete=`<div class="vt"><b class="tx">${esc(nom(p))}</b><button data-fx class="btn g" aria-label="Fermer">✕</button></div>`;
-  if(AP){const mis=AP.br.has(x),n=sousDe(x).length;d.innerHTML=tete+`<p>${m?"Cet invité peut corriger cette fiche.":"Cet invité voit cette fiche, sans pouvoir la corriger."}</p><div class="cbs">${carre('data-mf="voir"',"fiche","Voir la fiche")}${AP.nv!=="arbre"?carre('data-mf="br"',mis?"corbeille":"ajout",mis?"Retirer cette branche":"Ajouter cette branche",mis?"":"on"):""}</div>${AP.nv!=="arbre"?`<p class="mute"><span>Une branche : la personne, ses descendants et leurs conjoints.</span> <span>${n} fiche${n>1?"s":""}</span></p>`:""}`}
+  if(AP){const mis=AP.br.has(x),n=sousDe(x).length;d.innerHTML=tete+`<p>${m?"Cet invité peut corriger cette fiche.":"Cet invité voit cette fiche, sans pouvoir la corriger."}</p><div class="cbs">${carre('data-mf="voir"',"fiche","Voir la fiche")}${AP.vo!=="arbre"||AP.nv!=="arbre"?carre('data-mf="br"',mis?"corbeille":"ajout",mis?"Retirer cette branche":"Ajouter cette branche",mis?"":"on"):""}</div>${AP.vo!=="arbre"||AP.nv!=="arbre"?`<p class="mute"><span>Une branche : la personne, ses descendants et leurs conjoints.</span> <span>${n} fiche${n>1?"s":""}</span></p>`:""}`}
   else d.innerHTML=tete+`<div class="cbs">${carre('data-mf="voir"',"fiche","Voir la fiche")}${m?carre('data-mf="modifier"',"modifier","Modifier","on")+carre('data-mf="ajout"',"ajout","Ajouter"):""}${p.fn||m?carre('data-mf="album"',"photos","Photos"):""}${adm&&!p.m&&x!==D.moi?carre('data-mf="inviter"',"inviter","Inviter"):""}${carre('data-mf="arbre"',"arbre","Son arbre")}</div>`;
   d.querySelectorAll("[data-mf]").forEach(b=>b.onclick=()=>{const k=b.dataset.mf;fermerVis();
     if(k==="arbre")return sonArbre(x);if(k==="inviter")return inviter(x);
@@ -31,42 +31,44 @@ function menuFiche(x){
 /* ---- Mini-branches ---- */
 const sousDe=x=>{const s=new Set(),q=[x];while(q.length){const y=q.pop();if(s.has(y)||!P.has(y))continue;s.add(y);q.push(...enfantsDe(y))}for(const y of[...s])conjointsDe(y).forEach(e=>s.add(e[1]));return[...s]};
 // Cases à cocher, rangées par lien avec l'invité
-function champBranches(z,x,br,maj){
+function champBranches(z,x,br,maj,deja=new Set()){
   const par=parents(x),conj=conjointsDe(x).map(e=>e[1]),gp=par.flatMap(parents),vus=new Set(),moi=new Set([x]);
-  const G=[["Frères et sœurs",fratrie(x)],["Oncles et tantes",par.flatMap(fratrie)],["Grands-oncles et grands-tantes",gp.flatMap(fratrie)],["Belle-famille",conj.flatMap(y=>[...fratrie(y),...parents(y)])]];
+  const G=[["Frères et sœurs",fratrie(x)],["Oncles et tantes",par.flatMap(fratrie)],["Grands-oncles et grands-tantes",gp.flatMap(fratrie)],["Belle-famille",conj.flatMap(y=>[...parents(y),...fratrie(y),...parents(y).flatMap(fratrie)])],["Belles-familles des frères et sœurs",fratrie(x).flatMap(y=>conjointsDe(y).flatMap(e=>parents(e[1])))]].map(([t,l])=>[t,l.filter(y=>br.has(y)||!sousDe(y).every(z=>deja.has(z)))]);
   const autres=[...br].filter(y=>P.has(y)&&!G.some(g=>g[1].includes(y)));if(autres.length)G.push(["Autres branches",autres]);
   const lig=y=>`<label class="coche"><input type="checkbox" data-bx="${esc(y)}" ${br.has(y)?"checked":""}> <span><span class="tx">${esc(nom(P.get(y)))}</span> <small class="mute">${sousDe(y).length} fiches</small></span></label>`;
   z.innerHTML=G.map(([t,l])=>{l=uniq(l).filter(y=>!vus.has(y)&&!moi.has(y)&&(vus.add(y),1));return l.length?`<p class="bt">${t}</p><div class="bg">${l.map(lig).join("")}</div>`:""}).join("")+`<p class="bt">Une autre personne</p><input class="inp" type="search" autocomplete="off" placeholder="Chercher une personne" aria-label="Chercher une personne"><div class="liste bq"></div>`;
   z.onchange=e=>{const b=e.target.dataset.bx;if(b){br[e.target.checked?"add":"delete"](b);maj?.()}};
   z.querySelector(".inp").oninput=e=>{z.querySelector(".bq").innerHTML=chercher(e.target.value).filter(p=>!br.has(p.id)).slice(0,5).map(p=>`<button type="button" class="p" data-ba="${esc(p.id)}"><b>${esc(nom(p))}</b><small>${esc(filiation(p.id))}</small></button>`).join("")};
-  z.querySelector(".bq").onclick=e=>{const b=e.target.closest("[data-ba]");if(b){br.add(b.dataset.ba);maj?.();champBranches(z,x,br,maj)}};
+  z.querySelector(".bq").onclick=e=>{const b=e.target.closest("[data-ba]");if(b){br.add(b.dataset.ba);maj?.();champBranches(z,x,br,maj,deja)}};
 }
 const nbBr=n=>n?`${n} branche${n>1?"s":""} en plus`:"Ajouter des branches";
-function choisirBranches(x,br,fin){const d=boite();d.innerHTML=`<div class="vt"><b>Branches en plus</b><button data-fx class="btn g" aria-label="Fermer">✕</button></div><p>Coche les branches que <b class="tx">${esc(prenom(P.get(x)))}</b> pourra aussi corriger. Une branche : la personne, ses descendants et leurs conjoints.</p><div id="bz"></div><div class="acts"><button class="btn" id="bk">Valider</button></div>`;
-  const s=new Set(br);champBranches($("#bz"),x,s);$("#bk").onclick=()=>{fermerVis();fin(s)}}
+// La liste se prépare avec mon arbre complet, puis l'aperçu est rechargé à la fermeture
+function choisirBranches(){const{x,br}=AP,s=new Set(br),deja=new Set(P.keys());D=AP.D;indexer();
+  const d=boite();d.innerHTML=`<div class="vt"><b>Branches en plus</b><button data-fx class="btn g" aria-label="Fermer">✕</button></div><p>Coche les branches à montrer aussi à <b class="tx">${esc(prenom(P.get(x)))}</b>. Une branche : la personne, ses descendants et leurs conjoints. Il ou elle pourra aussi les corriger.</p><div id="bz"></div><div class="acts" style="position:sticky;bottom:-12px;background:var(--card);padding:8px 0"><button class="btn" id="bk">Valider</button></div>`;
+  champBranches($("#bz"),x,s,null,deja);$("#bk").onclick=()=>{AP.br=s;fermerVis()};d.addEventListener("close",()=>{if(AP)chargerApercu()},{once:true})}
 
 /* ---- Aperçu : l'arbre tel que l'invité le voit. Rien ne peut être enregistré ---- */
-let AP=null; // {x, nv, br, id : invitation existante, D : mes vraies données, retour}
+let AP=null; // {x, nv corrige, vo voit, br, id : invitation existante, D : mes vraies données, retour}
 const LISIBLE=["arbre_photos","arbre_apercu","arbre_niveau"];
-async function apercu(x,nv,br,id){
-  if(AP)return;fermerVis();AP={x,nv:nv||"proches",br:new Set(br||[]),id,D,retour:{vue,foyer},av:[nv||"proches",[...(br||[])].sort().join()].join("|")};
+async function apercu(x,nv,br,id,vo="famille",i){
+  if(AP)return;fermerVis();nv=nv==="proches"?nv:"arbre";AP={x,nv,vo,br:new Set(br||[]),id,D,retour:{vue,foyer}};AP.av=id?[i.niveau==="proches"?"proches":"arbre",i.voit,[...(i.branches||[])].sort().join()].join("|"):"";
   if(!await chargerApercu(true)){AP=null}
 }
 async function chargerApercu(debut){
-  try{D=await rpc("arbre_apercu",{p_personne:AP.x,p_niveau:AP.nv,p_branches:[...AP.br]})}catch(e){erreur(e);return false}
+  try{D=await rpc("arbre_apercu",{p_personne:AP.x,p_niveau:AP.nv,p_branches:[...AP.br],p_voit:AP.vo})}catch(e){erreur(e);return false}
   indexer();edite=false;document.body.classList.add("apercu");
   if(debut){seuleFratrie=false;caches.clear();vue="arbre";membresDe(AP.x);centrerSur(AP.x);dessin=null;ficheOuverte=false}
   onglets();rendre();barreApercu();return true;
 }
 function barreApercu(){
   let z=$("#ap");if(!z){z=document.createElement("div");z.id="ap";document.body.append(z)}
-  const pr=(D.proches||[]).length,ma=[...P.values()].filter(p=>p.k).length,ch=AP.nv+"|"+[...AP.br].sort().join()!==AP.av;
+  const pr=(D.proches||[]).length,ma=[...P.values()].filter(p=>p.k).length,ch=[AP.nv,AP.vo,[...AP.br].sort().join()].join("|")!==AP.av;
   z.innerHTML=`<div class="a1"><b><span>Aperçu pour</span> <span class="tx">${esc(prenom(P.get(AP.x)))}</span></b><button class="btn g" data-ap="fin">Quitter</button></div>
   <p><span>Voit ${P.size} fiches</span> · <b>peut en corriger ${pr}</b> · <span>dates et photos cachées : ${ma} enfants</span></p>
-  <div class="a2">${Object.entries({proches:"Famille proche",branche:"Sa branche",arbre:"Tout l'arbre"}).map(([k,t])=>`<button class="btn ${AP.nv===k?"":"g"}" data-ap="${k}" aria-pressed="${AP.nv===k}">${t}</button>`).join("")}${AP.nv==="arbre"?"":`<button class="btn g" data-ap="br">${nbBr(AP.br.size)}</button>`}${AP.id?ch?'<button class="btn ok" data-ap="garder">Enregistrer ces droits</button>':"":'<button class="btn ok" data-ap="inviter">Inviter avec ces droits</button>'}</div>
-  <p class="mute">Fiches pâles : il ou elle les voit, sans pouvoir les corriger. Appui long sur une fiche pour ajouter sa branche.</p>`;
+  <div class="a2"><b>Voit :</b>${Object.entries({famille:"Sa famille",branche:"Sa branche",arbre:"Tout l'arbre"}).map(([k,t])=>`<button class="btn ${AP.vo===k?"":"g"}" data-ap="vo-${k}" aria-pressed="${AP.vo===k}">${t}</button>`).join("")}${AP.vo==="arbre"&&AP.nv==="arbre"?"":`<button class="btn g" data-ap="br">${nbBr(AP.br.size)}</button>`}</div><div class="a2"><b>Corrige :</b>${Object.entries({proches:"Famille proche",arbre:"Tout ce qu'il voit"}).map(([k,t])=>`<button class="btn ${AP.nv===k?"":"g"}" data-ap="nv-${k}" aria-pressed="${AP.nv===k}">${t}</button>`).join("")}${AP.id?ch?'<button class="btn ok" data-ap="garder">Enregistrer ces droits</button>':"":'<button class="btn ok" data-ap="inviter">Inviter avec ces droits</button>'}</div>
+  <p class="mute">Fiches pâles : il ou elle les voit, sans pouvoir les corriger.</p>`;
   let s=$("#aps");if(!s){s=document.createElement("style");s.id="aps";document.head.append(s)}
-  s.textContent=AP.nv==="arbre"?"":`.apercu :is(.c,.tc,.tn){opacity:.45}.apercu :is(${(D.proches||[]).map(y=>{const q=CSS.escape(y);return`[data-c="${q}"],[data-ta="${q}"],[data-tg="${q}"]`}).join()||"x"}){opacity:1}`;
+  s.textContent=(D.proches||[]).length===P.size?"":`.apercu :is(.c,.tc,.tn){opacity:.45}.apercu :is(${(D.proches||[]).map(y=>{const q=CSS.escape(y);return`[data-c="${q}"],[data-ta="${q}"],[data-tg="${q}"]`}).join()||"x"}){opacity:1}`;
   document.body.style.setProperty("--ap",z.offsetHeight+"px");if(dessin&&!telActif())amener(foyer,true);
 }
 function quitterApercu(){
@@ -78,8 +80,8 @@ document.addEventListener("click",async e=>{
   if(v&&!["arbre","cherche"].includes(v.dataset.v)&&!["moi","menu"].includes(v.dataset.o)){e.stopPropagation();e.preventDefault();dire("Pas disponible dans l'aperçu");return}
   const b=e.target.closest("[data-ap]");if(!b)return;e.stopPropagation();const k=b.dataset.ap;
   if(k==="fin")quitterApercu();
-  else if(k==="br")choisirBranches(AP.x,AP.br,s=>{AP.br=s;chargerApercu()});
-  else if(k==="inviter"){const{x,nv,br}=AP;quitterApercu();inviter(x,nv,br)}
-  else if(k==="garder"){b.disabled=true;try{await rpc("arbre_niveau",{p_id:AP.id,p_niveau:AP.nv,p_branches:[...AP.br]});quitterApercu();if(vue==="invitations")vInvitations();dire("Droits modifiés")}catch(z){b.disabled=false;erreur(z)}}
-  else{AP.nv=k;chargerApercu()}
+  else if(k==="br")choisirBranches();
+  else if(k==="inviter"){const{x,nv,br,vo}=AP;quitterApercu();inviter(x,nv,br,vo)}
+  else if(k==="garder"){b.disabled=true;try{await rpc("arbre_niveau",{p_id:AP.id,p_niveau:AP.nv,p_branches:[...AP.br],p_voit:AP.vo});quitterApercu();if(vue==="invitations")vInvitations();dire("Droits modifiés")}catch(z){b.disabled=false;erreur(z)}}
+  else{const[a,c]=k.split("-");AP[a]=c;chargerApercu()}
 },true);

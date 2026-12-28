@@ -17,9 +17,9 @@ async function inviterGroupe(){
   $("#gl").onchange=e=>{choisis[e.target.checked?"add":"delete"](e.target.dataset.gx);compte()};
   $("#gq").oninput=e=>{$("#gz").innerHTML=chercher(e.target.value).filter(p=>ok(p.id)&&!choisis.has(p.id)).slice(0,5).map(p=>`<button class="p" data-ga="${esc(p.id)}"><b>${esc(nom(p))}</b><small>${esc(filiation(p.id))}</small></button>`).join("")};
   $("#gc").onclick=async()=>{
-    const n=d.querySelector("[name=nv]:checked")?.value,l=langue(),t=[...choisis];$("#gr").querySelectorAll("button,input").forEach(z=>z.disabled=true);
+    const q=lireDroits(d),l=langue(),t=[...choisis];$("#gr").querySelectorAll("button,input").forEach(z=>z.disabled=true);
     envoi={g:l,l:[]};let faute=null;
-    for(const x of t){try{const c=await rpc("arbre_inviter",{p_personne:x,...(n?{p_niveau:n}:{})});envoi.l.push({x,c,ok:0});garderEnvoi();if($("#gc"))$("#gc").textContent=`${envoi.l.length} / ${t.length}`}catch(e){faute=e;break}}
+    for(const x of t){try{const c=await rpc("arbre_inviter",{p_personne:x,...q});envoi.l.push({x,c,ok:0});garderEnvoi();if($("#gc"))$("#gc").textContent=`${envoi.l.length} / ${t.length}`}catch(e){faute=e;break}}
     if(envoi.l.length)envoiGroupe();else{envoi=null;fermerVis()}if(faute)erreur(faute)};
 }
 function envoiGroupe(){

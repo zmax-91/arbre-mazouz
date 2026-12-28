@@ -80,6 +80,20 @@ Aperçu : rien n'est enregistré|معاينة: لا يُحفظ أي شيء|Voorb
 Pas disponible dans l'aperçu|غير متاح في المعاينة|Niet beschikbaar in het voorbeeld
 Voir son aperçu|عرض معاينته|Voorbeeld bekijken
 Notice|دليل الاستعمال|Handleiding
+Sa famille|عائلته|Zijn/haar familie
+Parents, grands-parents, frères et sœurs, oncles et tantes, leurs enfants, conjoint et enfants|الوالدان والأجداد والإخوة والأعمام والأخوال وأبناؤهم والزوج والأبناء|Ouders, grootouders, broers en zussen, ooms en tantes, hun kinderen, partner en kinderen
+Tous ses ancêtres, leurs descendants et les conjoints|جميع أجداده وذريتهم والأزواج|Alle voorouders, hun nakomelingen en de partners
+Tout ce qu'il ou elle voit|كل ما يراه|Alles wat hij of zij ziet
+Tout ce qu'il voit|كل ما يراه|Alles wat hij ziet
+Que peut-il ou elle voir ?|ماذا يمكنه أن يرى؟|Wat mag hij of zij zien?
+Les dates et photos des moins de 18 ans restent cachées, sauf dans sa famille proche. Rien n'est publié sans ta validation.|تبقى تواريخ وصور من هم دون 18 سنة مخفية، إلا في عائلته القريبة. لا يُنشر شيء دون موافقتك.|Data en foto's van minderjarigen blijven verborgen, behalve in de naaste familie. Niets verschijnt zonder jouw goedkeuring.
+Voit :|يرى:|Ziet:
+Corrige :|يصحح:|Verbetert:
+Changer|تغيير|Wijzigen
+Coche les branches à montrer aussi à|حدد الفروع التي ستظهر أيضا لـ|Vink de takken aan die ook zichtbaar worden voor
+. Une branche : la personne, ses descendants et leurs conjoints. Il ou elle pourra aussi les corriger.|. الفرع: الشخص وذريته وأزواجهم. ويمكنه أيضا تصحيحها.|. Een tak: de persoon, de nakomelingen en hun partners. Hij of zij mag ze ook verbeteren.
+Belles-familles des frères et sœurs|أصهار الإخوة والأخوات|Schoonfamilies van broers en zussen
+Fiches pâles : il ou elle les voit, sans pouvoir les corriger.|البطاقات الباهتة: يراها دون إمكانية تصحيحها.|Bleke kaarten: zichtbaar, maar niet te verbeteren.
 Autre photo|صورة أخرى|Andere foto
 Ville de naissance|مدينة الميلاد|Geboorteplaats
 Pays (facultatif)|البلد (اختياري)|Land (optioneel)
