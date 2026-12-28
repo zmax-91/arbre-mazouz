@@ -79,6 +79,7 @@ Fiches pâles : il ou elle les voit, sans pouvoir les corriger. Appui long sur u
 Aperçu : rien n'est enregistré|معاينة: لا يُحفظ أي شيء|Voorbeeld: er wordt niets opgeslagen
 Pas disponible dans l'aperçu|غير متاح في المعاينة|Niet beschikbaar in het voorbeeld
 Voir son aperçu|عرض معاينته|Voorbeeld bekijken
+Notice|دليل الاستعمال|Handleiding
 Autre photo|صورة أخرى|Andere foto
 Ville de naissance|مدينة الميلاد|Geboorteplaats
 Pays (facultatif)|البلد (اختياري)|Land (optioneel)

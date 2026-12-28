@@ -220,25 +220,26 @@ nav{padding:2px 5px calc(2px + env(safe-area-inset-bottom))}nav button{min-heigh
 <header id="haut" hidden></header>
 <div id="menu" hidden></div>
 <div id="msg" role="status" hidden></div>
-<script src="langues.js?v=38"></script>
-<script src="arbre.js?v=38"></script>
-<script src="actions.js?v=38"></script>
-<script src="photos.js?v=38"></script>
-<script src="album.js?v=38"></script>
-<script src="raw.js?v=38"></script>
-<script src="lot5.js?v=38"></script>
-<script src="corbeille.js?v=38"></script>
-<script src="lot6.js?v=38"></script>
-<script src="livre.js?v=38"></script>
-<script src="installer.js?v=38"></script>
-<script src="noms.js?v=38"></script>
-<script src="droits.js?v=38"></script>
-<script src="groupe.js?v=38"></script>
-<script src="saisie.js?v=38"></script>
-<script src="souvenirs.js?v=38"></script>
-<script src="telephone.js?v=38"></script>
-<script src="champs.js?v=38"></script>
-<script src="invites.js?v=38"></script>
+<script src="langues.js?v=39"></script>
+<script src="arbre.js?v=39"></script>
+<script src="actions.js?v=39"></script>
+<script src="photos.js?v=39"></script>
+<script src="album.js?v=39"></script>
+<script src="raw.js?v=39"></script>
+<script src="lot5.js?v=39"></script>
+<script src="corbeille.js?v=39"></script>
+<script src="lot6.js?v=39"></script>
+<script src="livre.js?v=39"></script>
+<script src="installer.js?v=39"></script>
+<script src="noms.js?v=39"></script>
+<script src="droits.js?v=39"></script>
+<script src="groupe.js?v=39"></script>
+<script src="saisie.js?v=39"></script>
+<script src="souvenirs.js?v=39"></script>
+<script src="telephone.js?v=39"></script>
+<script src="champs.js?v=39"></script>
+<script src="invites.js?v=39"></script>
+<script src="notice.js?v=39"></script>
 <script>
 // Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
 const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
@@ -603,7 +604,7 @@ function onglets(){
   document.body.classList.remove("dehors");$("#nav").hidden=$("#haut").hidden=$("#titre").hidden=false;const adm=D.role==="admin",l=ONG.filter(o=>(!["invitations","corbeille"].includes(o[0])||adm)&&(o[0]!=="installer"||!installee()));
   setTimeout(majRetour);pastille();let gr="g1";const b=([v,t,s],k)=>`${k?"":GRP[v]?(gr=GRP[v][0],`<p class="nh">${GRP[v][1]}</p>`):""}<button class="${s&&!k?"sec":""} ${k?"":gr}" ${["imprimer","installer"].includes(v)?`data-o="${v}"`:`data-v="${v}"`} ${v===(SOUS[vue]||vue)?'aria-current="page"':""}>${ic(v)}<span>${v==="valider"&&!adm?"Corrections":t}</span>${v==="valider"&&(adm?D.attente:reponses())?`<span class="n" aria-label="${adm?Number(D.attente)+" en attente":"Nouvelles réponses"}">${Number(adm?D.attente:reponses())}</span>`:""}${v==="nouveautes"&&D.neuf>vuJusqua()?'<span class="pt"></span>':""}</button>`;
   $("#nav div").innerHTML=`<div class="ti"><img src="icones/192.png" alt="" width="38" height="38"><span>Arbre Mazouz</span></div><button class="np" data-o="moi" aria-label="Revenir à moi">${avatar(D.moi)}<span><b class="tx">${esc(prenom(P.get(D.moi)||{}))}</b><small>${P.size} personnes</small></span></button>`+l.map(o=>b(o)).join("")+`<button class="pl" data-o="menu" aria-expanded="false" ${l.some(o=>o[2]&&o[0]===(SOUS[vue]||vue))?'aria-current="page"':""}>${ic("menu")}<span>Plus</span></button>`;
-  if($("#nav .np [data-ph]")&&P.get(D.moi)?.f)setTimeout(chargerPhotos,0);$("#menu").hidden=true;$("#menu").innerHTML=l.filter(o=>o[2]).map(o=>b(o,true)).join("")+`<button data-o="signaler">${ic("anecdotes")}<span>Un problème, une idée ?</span></button>`+drapeaux();bandeau();
+  if($("#nav .np [data-ph]")&&P.get(D.moi)?.f)setTimeout(chargerPhotos,0);$("#menu").hidden=true;$("#menu").innerHTML=l.filter(o=>o[2]).map(o=>b(o,true)).join("")+`<button data-v="notice">${ic("notice")}<span>Notice</span></button><button data-o="signaler">${ic("anecdotes")}<span>Un problème, une idée ?</span></button>`+drapeaux();bandeau();
   if(!$("#qh")){
     $("#haut").innerHTML=`<div class="ch"><input id="qh" class="inp" type="search" autocomplete="off" placeholder="Chercher une personne" aria-label="Chercher une personne"><div id="qr" hidden></div></div><button class="sw" id="fc" role="switch" aria-checked="true" title="Montrer ou cacher les maris et femmes"><i></i><span>Conjoints</span></button>${drapeaux()}<button class="btn g" data-o="retour" aria-label="Retour" title="Revenir à la personne vue juste avant">${ic("retour")}<span>Retour</span></button><button class="btn g" data-o="moi" aria-label="Revenir à moi" title="Revenir à moi">${ic("moi")}<span>Moi</span></button>`;
     const q=$("#qh"),z=$("#qr"),go=()=>{const m=plat(q.value).split(/\s+/).filter(Boolean);if(!m.length){z.hidden=true;return}
@@ -623,7 +624,7 @@ app.addEventListener("pointermove",e=>{const b=$("#bulle");if(!b||e.pointerType!
 function poignee(){const f=$("#fiche");let y0=null;const met=()=>{if(!f.firstElementChild?.classList.contains("poi")){const d=document.createElement("div");d.className="poi";f.prepend(d)}};new MutationObserver(met).observe(f,{childList:true});new MutationObserver(()=>ajuster(f)).observe(f,{childList:true,subtree:true});f.addEventListener("click",e=>{if(e.target.closest("summary"))f.dataset.main=1});
   f.addEventListener("pointerdown",e=>{if(e.target.classList.contains("poi")){y0=e.clientY;e.target.setPointerCapture(e.pointerId)}});
   f.addEventListener("pointerup",e=>{if(y0===null)return;const d=e.clientY-y0;y0=null;if(d<-25||Math.abs(d)<6&&!f.classList.contains("haute"))f.classList.add("haute");else if(f.classList.contains("haute"))f.classList.remove("haute");else if(d>25){ficheOuverte=edite=false;vFiche()}})}
-function rendre(){onglets();if(vue!=="arbre"){document.body.classList.remove("telm");immersif(false)}({arbre:vArbre,cherche:vCherche,completer:vCompleter,valider:vValider,invitations:vInvitations,anniv:vAnniv,import:vImport,export:vExport,anecdotes:vAnecdotes,parente:vParente,nouveautes:vNouveautes,corbeille:vCorbeille,carte:vCarte,quiz:vQuiz,livre:vLivre,decouvrir:vDecouvrir,frise:vFrise,chiffres:vChiffres,traditions:vTraditions,saisie:vSaisie})[vue]();if(vue!=="arbre")app.scrollTop=0}
+function rendre(){onglets();if(vue!=="arbre"){document.body.classList.remove("telm");immersif(false)}({arbre:vArbre,cherche:vCherche,completer:vCompleter,valider:vValider,invitations:vInvitations,anniv:vAnniv,import:vImport,export:vExport,anecdotes:vAnecdotes,parente:vParente,nouveautes:vNouveautes,corbeille:vCorbeille,carte:vCarte,quiz:vQuiz,livre:vLivre,decouvrir:vDecouvrir,frise:vFrise,chiffres:vChiffres,traditions:vTraditions,saisie:vSaisie,notice:()=>vNotice()})[vue]();if(vue!=="arbre")app.scrollTop=0}
 function aller(v,x){
   noter(v,x||foyer,v==="arbre"&&seuleFratrie&&(!x||!!dessin?.pose.has(x)));edite=false;
   if(v==="arbre"&&x){if(vue!=="arbre"){vue=v;if(!dessin?.pose.has(x))foyer=x;rendre()}choisir(x)}else{vue=v;rendre()}
