@@ -35,7 +35,7 @@ const RELS=[["pere","Père","parent","M"],["mere","Mère","parent","F"],["conjoi
 const seuls=x=>famsP(x).filter(f=>FA.get(f).P.length===1);
 function vAjout(f){
   const x=foyer,p=P.get(x),pa=parents(x),pos=RELS.filter(r=>r[2]==="parent"?pa.length<2&&!pa.some(y=>P.get(y).s===r[3]):r[2]==="fratrie"?pa.length:true),R=pos.find(r=>r[0]===relation);
-  if(!R){relation=null;f.innerHTML=`<h1>Ajouter à la famille ${esc(de(prenom(p)))}</h1><p class="mute">Qui veux-tu ajouter ?</p><div class="liste">${pos.map(r=>`<button class="btn g" data-rel="${r[0]}">${r[1]}</button>`).join("")}<button class="btn g" data-o="abandon">Annuler</button></div>${pa.length?"":'<p class="mute">Pour ajouter un frère ou une sœur, ajoute d\'abord un parent.</p>'}`;return}
+  if(!R){relation=null;f.innerHTML=`<div class="ehaut"><h1>Ajouter à la famille ${esc(de(prenom(p)))}</h1><button class="btn g" data-o="abandon">Annuler</button></div><div class="cbs">${pos.map(r=>carre(`data-rel="${r[0]}"`,{pere:"homme",mere:"femme",conjoint:"couple",enfant:"enfant",fratrie:"fratrie"}[r[0]],r[1])).join("")}</div>${pa.length?"":'<p class="mute">Pour ajouter un frère ou une sœur, ajoute d\'abord un parent.</p>'}`;return}
   const rel=R[2],s=seuls(x),noms=l=>l.map(y=>prenom(P.get(y))).join(", "),pere=p.s==="M"?p:conjointsDe(x).map(e=>P.get(e[1])).find(q=>q.s==="M");
   const nomP=rel==="enfant"?pere?.n:R[0]==="pere"||rel==="fratrie"?p.n:"",fr=rel==="parent"?fratrie(x):[];
   let choix="";const mari=rel==="conjoint"?(p.s==="M"&&p.n?p:null):R[0]==="mere"?pa.map(y=>P.get(y)).find(q=>q.s==="M"&&q.n):null;
@@ -43,7 +43,7 @@ function vAjout(f){
   if(rel==="conjoint"&&s.some(u=>FA.get(u).E.length))choix=`<label for="af">Est aussi le parent de…</label><select class="inp" id="af"><option value="">Aucun enfant déjà affiché</option>${s.filter(u=>FA.get(u).E.length).map(u=>`<option value="${esc(u)}">${esc(noms(FA.get(u).E))}</option>`).join("")}</select>`;
   const ch=(id,l,v="",x="")=>`<label for="${id}">${l}</label><input class="inp" id="${id}" maxlength="120" autocomplete="off" value="${esc(v)}" ${x}>`,sx=!R[3],da=champDate("b","Naissance");
   f.innerHTML=`<form>${entete(R[1]+" "+esc(de(prenom(p))),"Ajouter")}${fr.length?`<p class="mute">Sera aussi parent de : ${esc(noms(fr))}</p>`:""}
-  <div class="deux"><div>${ch("ep","Prénom")}</div><div>${ch("en",'<span id="enl">Nom</span>',nomP)}</div><div class="pl" id="dbl"></div>${LG==="ar"?`<div>${ch("ea","Prénom en arabe","",'dir="rtl" lang="ar"')}</div>`:""}${D.lot11?`<div>${ch("ep2","2e prénom")}</div>`:""}${mari&&D.lot10?`<div id="ned" hidden>${ch("ene","Nom d'épouse",mari.n)}</div>`:""}</div>
+  <div class="deux"><div>${ch("ep","Prénom","?",'onfocus="if(this.value===\'?\')this.select()"')}</div><div>${ch("en",'<span id="enl">Nom</span>',nomP)}</div><div class="pl" id="dbl"></div>${LG==="ar"?`<div>${ch("ea","Prénom en arabe","",'dir="rtl" lang="ar"')}</div>`:""}${D.lot11?`<div>${ch("ep2","2e prénom")}</div>`:""}${mari&&D.lot10?`<div id="ned" hidden>${ch("ene","Nom d'épouse",mari.n)}</div>`:""}</div>
   ${choix}${sx?`<div class="dsx">${da}${champSexe(rel==="conjoint"?{M:"F",F:"M"}[p.s]:"")}</div>`:da}${champLieu("","")}
   <label class="coche"><input type="checkbox" id="em"> Personne décédée</label><div id="dec" hidden>${champDate("d","Décès")}</div>
   </form>`;

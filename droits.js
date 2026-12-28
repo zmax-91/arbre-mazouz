@@ -7,17 +7,21 @@ const MESSAGE={
   fr:(p,l)=>`Bonjour ${p}, voici ton accès à l'arbre de la famille.\n\nTu peux compléter ou corriger ta fiche et celles de tes proches : prénoms et deuxièmes prénoms, noms de jeune fille, dates et lieux de naissance, métier, ville. Tu peux aussi ajouter des personnes qui manquent, des photos et des souvenirs.\n\nMême une petite information nous aide. Tout est vérifié avant d'être publié.\n\n${l}\n\nCe lien est personnel, ne le transmets pas.`,
   ar:(p,l)=>`السلام عليكم ${p}، هذا رابط دخولك إلى شجرة العائلة.\n\nيمكنك إكمال أو تصحيح بطاقتك وبطاقات أقاربك: الأسماء الشخصية والأسماء الثانية، أسماء العائلة قبل الزواج، تواريخ وأماكن الميلاد، المهنة، المدينة. ويمكنك أيضا إضافة أشخاص ناقصين وصور وذكريات.\n\nحتى المعلومة الصغيرة تساعدنا. كل شيء يُراجع قبل نشره.\n\n${l}\n\nهذا الرابط شخصي، فلا ترسله لأحد.`,
   nl:(p,l)=>`Hallo ${p}, dit is je toegang tot de familiestamboom.\n\nJe kunt je eigen kaart en die van je naaste familie aanvullen of verbeteren: voornamen en tweede voornamen, meisjesnamen, geboortedata en geboorteplaatsen, beroep, woonplaats. Je kunt ook ontbrekende personen, foto's en herinneringen toevoegen.\n\nZelfs een klein beetje informatie helpt ons. Alles wordt gecontroleerd voordat het verschijnt.\n\n${l}\n\nDeze link is persoonlijk, stuur hem niet door.`};
-const choixInvitation=()=>{const lg=LG||"fr";return`${D.lot9?`<p style="margin:0"><b>Que peut-il ou elle corriger ?</b></p><div class="rad">${Object.entries(NIVEAUX).map(([k,t],i)=>`<label><input type="radio" name="nv" value="${k}" ${i?"":"checked"}><b>${t[0]}</b><small>${t[1]}</small></label>`).join("")}</div><p class="mute">Rien n'est publié sans ta validation.</p>`:""}
+const message=(l,p,u)=>sansNom(p)?MESSAGE[l]("",u).replace(/^(\S+(?: \S+)?) ([,،])/,"$1$2"):MESSAGE[l](prenom(p),u); // prénom pas encore connu : « Bonjour, »
+const choixInvitation=()=>{const lg=LG||"fr";return`${D.lot9?`<p class="bloc" style="margin:0 0 10px"><b>Ce qu'il ou elle voit :</b> <span>tout l'arbre, avec les noms, dates et photos. Seules les dates et photos des moins de 18 ans sont cachées, sauf dans sa famille proche.</span></p><p style="margin:0"><b>Que peut-il ou elle corriger ?</b></p><div class="rad">${Object.entries(NIVEAUX).map(([k,t],i)=>`<label><input type="radio" name="nv" value="${k}" ${i?"":"checked"}><b>${t[0]}</b><small>${t[1]}</small></label>`).join("")}</div><p class="mute">Rien n'est publié sans ta validation.</p>`:""}
   <p style="margin:0"><b>Langue du message</b></p><div class="acts" style="margin-top:8px">${["fr","nl","ar"].map(k=>`<button class="btn g" data-ml="${k}" aria-pressed="${k===lg}">${drap(k)}<span lang="${k}">${LANGUES[k]}</span></button>`).join("")}</div>`};
 function suivreLangue(d){let l=LG||"fr";const maj=()=>d.querySelectorAll("[data-ml]").forEach(b=>{const o=b.dataset.ml===l;b.classList.toggle("g",!o);b.setAttribute("aria-pressed",o)});maj();d.querySelectorAll("[data-ml]").forEach(b=>b.onclick=()=>{l=b.dataset.ml;maj()});return()=>l}
-function inviter(x){
+function inviter(x,nv,br0){
+  let br=new Set(br0||[]);
   const p=P.get(x),d=boite();
   d.innerHTML=`<div class="vt"><b>Inviter ${esc(nom(p))}</b><button data-fx class="btn g" aria-label="Fermer">✕</button></div><div id="iv">
   ${choixInvitation()}
+  ${D.lot15?`<div class="acts" style="margin-top:12px"><button class="btn g" id="iva">Voir l'aperçu et choisir des branches</button>${br.size?`<span class="mute">${nbBr(br.size)}</span>`:""}</div>`:""}
   <div class="acts" style="margin-top:16px"><button class="btn" id="ivc">Créer le lien</button><button class="btn g" data-fx>Annuler</button></div></div>`;
-  const langue=suivreLangue(d);
+  const langue=suivreLangue(d),niv=()=>d.querySelector("[name=nv]:checked")?.value;if(nv)d.querySelector(`[name=nv][value=${nv}]`).checked=true;
+  if($("#iva"))$("#iva").onclick=()=>apercu(x,niv(),br);
   $("#ivc").onclick=async e=>{e.target.disabled=true;
-    try{const n=d.querySelector("[name=nv]:checked")?.value,c=await rpc("arbre_inviter",{p_personne:x,...(n?{p_niveau:n}:{})}),l=langue(),u=location.origin+location.pathname+"?l="+l+"#"+c,t=MESSAGE[l](prenom(p),u);
+    try{const n=d.querySelector("[name=nv]:checked")?.value,c=await rpc("arbre_inviter",{p_personne:x,...(n?{p_niveau:n}:{}),...(br.size?{p_branches:[...br]}:{})}),l=langue(),u=location.origin+location.pathname+"?l="+l+"#"+c,t=message(l,p,u);
       if(!$("#iv"))return;
       $("#iv").innerHTML=`<p style="margin:0 0 6px"><span>Message prêt</span>${n?` · <b>${NIVEAUX[n][0]}</b>`:""}</p><div class="bloc tx" lang="${l}" dir="${l==="ar"?"rtl":"ltr"}">${esc(t)}</div><div class="acts"><a class="btn wa" href="https://wa.me/?text=${esc(encodeURIComponent(t))}" target="_blank" rel="noopener noreferrer">Envoyer par WhatsApp</a>${navigator.share?'<button class="btn g" id="ivp">Autre moyen</button>':""}<button class="btn g" id="ivk">Copier</button></div><p class="mute">WhatsApp s'ouvre : choisis le contact, puis envoie. Ce lien ne s'affichera plus ensuite. Tu peux le retirer dans Invitations.</p>`;
       if($("#ivp"))$("#ivp").onclick=()=>navigator.share({text:t}).catch(()=>{});

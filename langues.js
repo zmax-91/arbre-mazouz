@@ -52,6 +52,33 @@ C'est toi|هذا أنت|Dit ben jij
 Pas de lien direct trouvé avec toi|لم يُعثر على صلة مباشرة بك|Geen directe verwantschap met jou gevonden
 Naissance|الميلاد|Geboorte
 Lieu|المكان|Plaats
+Ce qu'il ou elle voit :|ما يراه أو تراه:|Wat hij of zij ziet:
+tout l'arbre, avec les noms, dates et photos. Seules les dates et photos des moins de 18 ans sont cachées, sauf dans sa famille proche.|الشجرة كلها بالأسماء والتواريخ والصور. تُخفى فقط تواريخ وصور من هم دون 18 سنة، إلا في عائلته القريبة.|de hele stamboom, met namen, data en foto's. Alleen data en foto's van minderjarigen zijn verborgen, behalve in de naaste familie.
+Voir l'aperçu et choisir des branches|عرض المعاينة واختيار الفروع|Voorbeeld bekijken en takken kiezen
+Son arbre|شجرته|Zijn/haar stamboom
+Cet invité peut corriger cette fiche.|يمكن لهذا المدعو تصحيح هذه البطاقة.|Deze gast kan deze kaart verbeteren.
+Cet invité voit cette fiche, sans pouvoir la corriger.|يرى هذا المدعو هذه البطاقة دون إمكانية تصحيحها.|Deze gast ziet deze kaart, maar kan ze niet verbeteren.
+Retirer cette branche|إزالة هذا الفرع|Deze tak verwijderen
+Ajouter cette branche|إضافة هذا الفرع|Deze tak toevoegen
+Une branche : la personne, ses descendants et leurs conjoints.|الفرع: الشخص وذريته وأزواجهم.|Een tak: de persoon, de nakomelingen en hun partners.
+Grands-oncles et grands-tantes|أعمام وأخوال الوالدين|Oudooms en oudtantes
+Belle-famille|عائلة الزوج أو الزوجة|Schoonfamilie
+Autres branches|فروع أخرى|Andere takken
+Une autre personne|شخص آخر|Een andere persoon
+Ajouter des branches|إضافة فروع|Takken toevoegen
+Branches en plus|فروع إضافية|Extra takken
+Coche les branches que|حدد الفروع التي يمكن أن يصححها أيضا|Vink de takken aan die
+pourra aussi corriger. Une branche : la personne, ses descendants et leurs conjoints.|. الفرع: الشخص وذريته وأزواجهم.|ook mag verbeteren. Een tak: de persoon, de nakomelingen en hun partners.
+Aperçu pour|معاينة لـ|Voorbeeld voor
+Quitter|خروج|Sluiten
+Famille proche|العائلة القريبة|Naaste familie
+Sa branche|فرعه|Zijn/haar tak
+Enregistrer ces droits|حفظ هذه الصلاحيات|Deze rechten opslaan
+Inviter avec ces droits|الدعوة بهذه الصلاحيات|Uitnodigen met deze rechten
+Fiches pâles : il ou elle les voit, sans pouvoir les corriger. Appui long sur une fiche pour ajouter sa branche.|البطاقات الباهتة: يراها دون إمكانية تصحيحها. اضغط مطولا على بطاقة لإضافة فرعها.|Bleke kaarten: zichtbaar, maar niet te verbeteren. Druk lang op een kaart om die tak toe te voegen.
+Aperçu : rien n'est enregistré|معاينة: لا يُحفظ أي شيء|Voorbeeld: er wordt niets opgeslagen
+Pas disponible dans l'aperçu|غير متاح في المعاينة|Niet beschikbaar in het voorbeeld
+Voir son aperçu|عرض معاينته|Voorbeeld bekijken
 Autre photo|صورة أخرى|Andere foto
 Ville de naissance|مدينة الميلاد|Geboorteplaats
 Pays (facultatif)|البلد (اختياري)|Land (optioneel)
@@ -756,7 +783,7 @@ const MOTIFS=[
   [/^((?:arrière-)+)(.+)$/,(_,a,b)=>{const n=a.length/8;return AR?T(b)+" (الجيل +"+n+")":"over".repeat(n)+T(b)}],
   [/^(.+) par alliance$/,(_,a)=>T(a)+tr2(" (بالمصاهرة)"," (aangetrouwd)")],[/^(.+) éloignée?$/,(_,a)=>T(a)+tr2(" بعيد"," (ver)")],
   [/^(ex-)?conjointe? (?:de |d')(.+) \((.+)\)$/,(_,x,a,b)=>tr2((x?"زوج سابق لـ":"زوج(ة) ")+a,(x?"ex-":"")+"partner van "+a)+" ("+T(b)+")"],
-  [/^≈ (\d+) ans?$/,(_,n)=>"≈ "+n+tr2(" سنة"," jaar")],[/^Arbre de (.+)$/,(_,a)=>tr2("شجرة ","Stamboom van ")+a],[/^à (\d+) ans$/,(_,n)=>tr2("في سن "+n,"op "+n+" jaar")],[/^vers (\d+) ans?$/,(_,n)=>tr2("حوالي "+n+" سنة","rond "+n+" jaar")],[/^à (\d+) mois$/,(_,n)=>tr2("في عمر "+n+" شهرا","op "+n+" maanden")],[/^(\d+) ans$/,(_,n)=>tr2(n+" سنة",n+" jaar")],
+  [/^(\d+) fiches?$/,(_,n)=>n+tr2(" بطاقة"," kaarten")],[/^(\d+) branches? en plus$/,(_,n)=>n+tr2(" فروع إضافية"," extra takken")],[/^Voit (\d+) fiches$/,(_,n)=>tr2("يرى "+n+" بطاقة","Ziet "+n+" kaarten")],[/^peut en corriger (\d+)$/,(_,n)=>tr2("يمكنه تصحيح "+n,"kan er "+n+" verbeteren")],[/^dates et photos cachées : (\d+) enfants$/,(_,n)=>tr2("تواريخ وصور مخفية: "+n+" أطفال","data en foto's verborgen: "+n+" kinderen")],[/^≈ (\d+) ans?$/,(_,n)=>"≈ "+n+tr2(" سنة"," jaar")],[/^Arbre de (.+)$/,(_,a)=>tr2("شجرة ","Stamboom van ")+a],[/^à (\d+) ans$/,(_,n)=>tr2("في سن "+n,"op "+n+" jaar")],[/^vers (\d+) ans?$/,(_,n)=>tr2("حوالي "+n+" سنة","rond "+n+" jaar")],[/^à (\d+) mois$/,(_,n)=>tr2("في عمر "+n+" شهرا","op "+n+" maanden")],[/^(\d+) ans$/,(_,n)=>tr2(n+" سنة",n+" jaar")],
   [/^(.+), dans (\d+) jours$/,(_,a,n)=>a+tr2("، بعد "+n+" يوما",", over "+n+" dagen")],
   [/^Par (.+), le (.+)$/,(_,a,b)=>tr2("من ","Door ")+a+tr2("، في ",", op ")+b],[/^(.+), le (\d.+)$/,(_,a,b)=>a+tr2("، في ",", op ")+b],
   [/^(\d+) personnes dans l'arbre\.$/,(_,n)=>tr2(n+" شخصا في الشجرة.",n+" personen in de stamboom.")],[/^(\d+) résultats?(, 60 affichés : précise le nom)?$/,(_,n,p)=>tr2(n+" نتيجة",n+" resultaten")+(p?tr2("، تظهر 60: دقّق الاسم",", 60 getoond: verfijn de naam"):"")],

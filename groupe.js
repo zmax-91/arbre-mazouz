@@ -23,7 +23,7 @@ async function inviterGroupe(){
     if(envoi.l.length)envoiGroupe();else{envoi=null;fermerVis()}if(faute)erreur(faute)};
 }
 function envoiGroupe(){
-  const e=envoiEnCours();if(!e)return;const d=boite(),txt=i=>MESSAGE[e.g](prenom(P.get(i.x)||{}),location.origin+location.pathname+"?l="+e.g+"#"+i.c);
+  const e=envoiEnCours();if(!e)return;const d=boite(),txt=i=>message(e.g,P.get(i.x)||{},location.origin+location.pathname+"?l="+e.g+"#"+i.c);
   d.innerHTML=`<div class="vt"><b>Envoyer les invitations</b><button data-fx class="btn g" aria-label="Fermer">✕</button></div><p>Un lien par personne : vérifie bien le contact avant d'envoyer.</p><div id="ge" class="liste"></div><p class="mute">Garde cet onglet ouvert : ces liens ne s'afficheront plus après « Terminé ».</p><div class="acts"><button class="btn g" id="gt">Terminé</button></div>`;
   const dess=()=>{$("#ge").innerHTML=e.l.map((i,k)=>`<div class="bloc gr2" style="margin:0"><span>${i.ok?'<b style="color:#0B7A4B" aria-hidden="true">✓</b> ':""}<span class="tx">${esc(nom(P.get(i.x)||{}))}</span></span><span class="acts" style="margin:0"><a class="btn ${i.ok?"g":"wa"}" data-ge="${k}" href="https://wa.me/?text=${esc(encodeURIComponent(txt(i)))}" target="_blank" rel="noopener noreferrer">${i.ok?"Renvoyer":"WhatsApp"}</a><button class="btn g" data-gk="${k}">Copier</button></span></div>`).join("")};dess();
   $("#ge").onclick=z=>{const a=z.target.closest("[data-ge]"),c=z.target.closest("[data-gk]"),i=e.l[+(a||c)?.dataset[a?"ge":"gk"]];if(!i)return;
