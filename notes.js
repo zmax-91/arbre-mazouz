@@ -31,3 +31,9 @@ async function accesNote(x){
   $("#nak").onclick=async e=>{const ids=[...d.querySelectorAll("input:checked")].flatMap(i=>g.get(i.value).ids);e.target.disabled=true;
     try{await rpc("arbre_note_acces",{p_personne:x,p_ids:ids});fermerVis();lireNote(x);dire(ids.length?"Accès enregistré":"Toi seul peux lire cette note")}catch(z){e.target.disabled=false;erreur(z)}};
 }
+// Export de toutes mes notes dans un fichier texte lisible partout
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-nexp]");if(!b)return;b.disabled=true;
+  try{const l=await rpc("arbre_notes",{});if(!l.length){dire("Aucune note pour l'instant");return}
+    const j=t=>new Date(t).toLocaleDateString("fr-FR"),t=["MES NOTES PERSONNELLES - ARBRE MAZOUZ","Export du "+j(Date.now())+" : "+l.length+" note"+(l.length>1?"s":""),"Fichier privé : à garder pour toi",""].concat(l.flatMap(n=>["----------------------------------------",n.nom||"Sans nom",[n.naissance?"Naissance : "+date(n.naissance):"","Note du "+j(n.maj),n.acces.length?"Visible aussi par : "+n.acces.join(", "):"Visible par toi seul",n.corbeille?"Fiche dans la corbeille":""].filter(Boolean).join(" | "),"",n.texte,""])).join("\n").replace(/\r?\n/g,"\r\n");
+    telecharger(new Blob(["\ufeff"+t],{type:"text/plain;charset=utf-8"}),"mes-notes-arbre-"+new Date().toISOString().slice(0,10)+".txt");dire("Notes exportées")}
+  catch(z){erreur(z)}finally{b.disabled=false}});

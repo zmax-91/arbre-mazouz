@@ -160,6 +160,11 @@ Aucun invité pour l'instant.|لا يوجد مدعوون حاليا.|Nog geen ga
 Note enregistrée|حُفظت الملاحظة|Notitie opgeslagen
 Note supprimée|حُذفت الملاحظة|Notitie verwijderd
 Accès enregistré|حُفظ الوصول|Toegang opgeslagen
+Mes notes personnelles|ملاحظاتي الشخصية|Mijn persoonlijke notities
+Toutes tes notes privées dans un fichier texte. Toi seul as ce bouton.|كل ملاحظاتك الخاصة في ملف نصي. أنت وحدك لديك هذا الزر.|Al je privénotities in een tekstbestand. Alleen jij hebt deze knop.
+Exporter mes notes|تصدير ملاحظاتي|Mijn notities exporteren
+Aucune note pour l'instant|لا توجد ملاحظات حاليا|Nog geen notities
+Notes exportées|صُدّرت الملاحظات|Notities geëxporteerd
 Autre photo|صورة أخرى|Andere foto
 Ville de naissance|مدينة الميلاد|Geboorteplaats
 Pays (facultatif)|البلد (اختياري)|Land (optioneel)
