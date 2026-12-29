@@ -112,6 +112,11 @@ Audio|تسجيل صوتي|Audio
 Pas de lien direct avec toi|لا توجد صلة مباشرة بك|Geen directe band met jou
 Lien :|الصلة:|Band:
 enfants|أبناء|kinderen
+Ajouter Ben / Bent (fils de, fille de)|إضافة بن / بنت|Ben / Bent toevoegen (zoon van, dochter van)
+Fille de (Bent)|بنت|Dochter van (Bent)
+Fils de (Ben)|ابن|Zoon van (Ben)
+Fils de, fille de (Ben / Bent)|ابن أو بنت|Zoon van, dochter van (Ben / Bent)
+Ben / Bent|بن / بنت|Ben / Bent
 Autre photo|صورة أخرى|Andere foto
 Ville de naissance|مدينة الميلاد|Geboorteplaats
 Pays (facultatif)|البلد (اختياري)|Land (optioneel)
@@ -839,7 +844,7 @@ const MOTIFS=[
   [/^Génération \+?(-?\d+)$/,(_,n)=>tr2("الجيل "+n,"Generatie "+n)],
   [/^(\d+) personnes dans l'arbre$/,(_,n)=>tr2(n+" شخصا في الشجرة",n+" personen in de stamboom")],
   [/^p\. (\d+)$/,(_,n)=>tr2("ص "+n,"p. "+n)],[/^Génération (\d+)$/,(_,n)=>tr2("الجيل "+n,"Generatie "+n)],[/^(\d+) foyers$/,(_,n)=>tr2(n+" أسرة",n+" gezinnen")],[/^(\d+) personnes$/,(_,n)=>tr2(n+" شخصا",n+" personen")],[/^Livre prêt : (\d+) pages$/,(_,n)=>tr2("الكتاب جاهز: "+n+" صفحة","Boek klaar: "+n+" pagina's")],[/^Mise en pages (.+)$/,(_,n)=>tr2("ترتيب الصفحات ","Opmaak ")+n],[/^(Photos des albums|Photos|Anecdotes) (\d.*)$/,(_,a,n)=>T(a)+" "+n],[/^(\d+) sur 2000$/,(_,n)=>tr2(n+" من 2000",n+" van 2000")],[/^Optimisée : (.+)$/,(_,a)=>tr2("بعد التحسين: ","Geoptimaliseerd: ")+a],[/^(Naissance|Décès) \(noté « (.+) »\)$/,(_,a,b)=>T(a)+" («"+b+"»)"],[/^fusionnée avec (.+)$/,(_,a)=>tr2("مدمجة مع ","samengevoegd met ")+a],[/^Dernière visite le (.+)$/,(_,a)=>tr2("آخر زيارة ","Laatste bezoek ")+a],
-  [/^(Prénom|Prénom en arabe|Métier|Ville actuelle|Nom|Sexe|Naissance|Lieu de naissance|Pays de naissance|Situation|Décédé\(e\)|Décès|Lieu du décès) :$/,(_,a)=>T(a)+":"],[/^Nouvelle personne :$/,()=>tr2("شخص جديد:","Nieuwe persoon:")],
+  [/^(Prénom|Prénom en arabe|Métier|Ville actuelle|Nom|Sexe|Naissance|Lieu de naissance|Pays de naissance|Situation|Ben \/ Bent|Décédé\(e\)|Décès|Lieu du décès) :$/,(_,a)=>T(a)+":"],[/^Nouvelle personne :$/,()=>tr2("شخص جديد:","Nieuwe persoon:")],
   [/^Voir les parents (?:de |d')(.+)$/,(_,a)=>tr2("عرض والدي ","Toon ouders van ")+a],[/^Ouvrir : (\d+) enfants?$/,(_,n)=>tr2("فتح: "+n+" أبناء","Openen: "+n+" kinderen")],[/^Afficher (.+), masqué\(e\)$/,(_,a)=>tr2("عرض ","Toon ")+a],[/^(\d+) en attente$/,(_,n)=>tr2(n+" في الانتظار",n+" in afwachting")],
   [/^([^\/]+)\/([^\/ ]+)$/,(_,a,b)=>{const x=T(a),y=T(b);return x===a||y===b?null:x+" / "+y}],
   [/^(.+?) (?:de |d')(.+)$/,(_,a,b)=>{const t=T(a);return t===a?null:t+tr2(" لـ"," van ")+b}]

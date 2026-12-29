@@ -43,7 +43,7 @@ function vAjout(f){
   if(rel==="conjoint"&&s.some(u=>FA.get(u).E.length))choix=`<label for="af">Est aussi le parent de…</label><select class="inp" id="af"><option value="">Aucun enfant déjà affiché</option>${s.filter(u=>FA.get(u).E.length).map(u=>`<option value="${esc(u)}">${esc(noms(FA.get(u).E))}</option>`).join("")}</select>`;
   const ch=(id,l,v="",x="")=>`<label for="${id}">${l}</label><input class="inp" id="${id}" maxlength="120" autocomplete="off" value="${esc(v)}" ${x}>`,sx=!R[3],da=champDate("b","Naissance");
   f.innerHTML=`<form>${entete(R[1]+" "+esc(de(prenom(p))),"Ajouter")}${fr.length?`<p class="mute">Sera aussi parent de : ${esc(noms(fr))}</p>`:""}
-  <div class="deux"><div>${ch("ep","Prénom","?",'onfocus="if(this.value===\'?\')this.select()"')}</div><div>${ch("en",'<span id="enl">Nom</span>',nomP)}</div><div class="pl" id="dbl"></div>${LG==="ar"?`<div>${ch("ea","Prénom en arabe","",'dir="rtl" lang="ar"')}</div>`:""}${D.lot11?`<div>${ch("ep2","2e prénom")}</div>`:""}${mari&&D.lot10?`<div id="ned" hidden>${ch("ene","Nom d'épouse",mari.n)}</div>`:""}</div>
+  <div class="deux"><div>${ch("ep","Prénom","?",'onfocus="if(this.value===\'?\')this.select()"')}</div><div>${ch("en",'<span id="enl">Nom</span>',nomP)}</div><div class="pl" id="dbl"></div>${LG==="ar"?`<div>${ch("ea","Prénom en arabe","",'dir="rtl" lang="ar"')}</div>`:""}${D.lot11?`<div>${ch("ep2","2e prénom")}</div>`:""}${mari&&D.lot10?`<div id="ned" hidden>${ch("ene","Nom d'épouse",mari.n)}</div>`:""}${champBen(null,false)}</div>
   ${choix}${sx?`<div class="dsx">${da}${champSexe(rel==="conjoint"?{M:"F",F:"M"}[p.s]:"")}</div>`:da}${champLieu("","")}
   <label class="coche"><input type="checkbox" id="em"> Personne décédée</label><div id="dec" hidden>${champDate("d","Décès")}</div>
   </form>`;
@@ -58,7 +58,7 @@ function vAjout(f){
     agir(b,"lien",x,{rel,autre:b.dataset.ex,famille:fam()},"Lien ajouté")};
   f.querySelector("form").onsubmit=e=>{e.preventDefault();const v=i=>$("#"+i).value.replace(/\s+/g," ").trim(),c={};
     try{if(v("ep"))c.prenom=cp1(v("ep"));if($("#ep2")&&v("ep2"))c.prenom2=cp1(v("ep2"));if(v("en"))c.nom=cpN(v("en"));if($("#ned")&&!$("#ned").hidden&&v("ene"))c.nom_epouse=cpN(v("ene"));if($("#ea")&&v("ea"))c.prenom_ar=v("ea");if(!v("ep"))throw"Indique au moins le prénom";const sx=R[3]||v("es");if(sx)c.sexe=sx;
-      const b=lireDate("b");if(b)c.naissance=b;if(v("ebl"))c.naissance_lieu=v("ebl");if($("#ebp")&&v("ebp"))c.naissance_pays=pays(v("ebp"));
+      const b=lireDate("b");if(b)c.naissance=b;if(v("ebl"))c.naissance_lieu=v("ebl");if($("#efd")&&v("efd"))c.filiation=benNet(v("efd"),R[3]||$("#es")?.value);if($("#ebp")&&v("ebp"))c.naissance_pays=pays(v("ebp"));
       if($("#em").checked){c.decede=true;const d=lireDate("d");if(d)c.deces=d}}catch(t){dire(String(t));return}
     agir($("#ok"),"ajout",x,{rel,famille:fam(),fiche:c},"Personne ajoutée")};
 }
@@ -133,7 +133,7 @@ function gedcom(ex={}){
   const MG=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],n=s=>String(s||"").replace(/[\r\n]+/g," ").replace(/@/g,"@@");
   const dt=(i,b)=>{if(!i)return b?`2 DATE (${n(b)})`:"";const[a,m,j]=i.split("-");return"2 DATE "+[j&&+j,m&&MG[m-1],a].filter(Boolean).join(" ")};
   const l=["0 HEAD","1 SOUR ArbreMazouz","1 GEDC","2 VERS 5.5.1","2 FORM LINEAGE-LINKED","1 CHAR UTF-8","1 SUBM @S1@","0 @S1@ SUBM","1 NAME Arbre Mazouz"],ii=new Map([...P.keys()].map((x,i)=>[x,"@I"+(i+1)+"@"])),ff=new Map([...FA.keys()].map((x,i)=>[x,"@F"+(i+1)+"@"]));
-  for(const p of P.values()){l.push(`0 ${ii.get(p.id)} INDI`,`1 NAME ${n([p.p,p.p2].filter(Boolean).join(" "))} /${n(p.n).replace(/\//g," ")}/`);if(p.ne)l.push("2 _MARNM "+n(p.ne));if(p.s)l.push("1 SEX "+p.s);
+  for(const p of P.values()){l.push(`0 ${ii.get(p.id)} INDI`,`1 NAME ${n([p.p,p.p2,p.fd].filter(Boolean).join(" "))} /${n(p.n).replace(/\//g," ")}/`);if(p.ne)l.push("2 _MARNM "+n(p.ne));if(p.s)l.push("1 SEX "+p.s);
     if(p.b||p.bb||lieuN(p))l.push("1 BIRT",dt(p.b,p.bb),lieuN(p)?"2 PLAC "+n(lieuN(p)):"");
     if(p.m){const d=dt(p.d,p.db);l.push(d||p.dl?"1 DEAT":"1 DEAT Y",d,p.dl?"2 PLAC "+n(p.dl):"")}
     for(const t of ex.notes?.get(p.id)||[]){t.split(/\r?\n/).forEach((g,i)=>{const m=n(g).match(/.{1,200}/gsu)||[""];l.push((i?"2 CONT ":"1 NOTE ")+m[0]);m.slice(1).forEach(r=>l.push("2 CONC "+r))})}
