@@ -224,30 +224,30 @@ nav{padding:2px 5px calc(2px + env(safe-area-inset-bottom))}nav button{min-heigh
 <header id="haut" hidden></header>
 <div id="menu" hidden></div>
 <div id="msg" role="status" hidden></div>
-<script src="langues.js?v=45"></script>
-<script src="arbre.js?v=45"></script>
-<script src="actions.js?v=45"></script>
-<script src="photos.js?v=45"></script>
-<script src="album.js?v=45"></script>
-<script src="raw.js?v=45"></script>
-<script src="lot5.js?v=45"></script>
-<script src="corbeille.js?v=45"></script>
-<script src="lot6.js?v=45"></script>
-<script src="livre.js?v=45"></script>
-<script src="installer.js?v=45"></script>
-<script src="noms.js?v=45"></script>
-<script src="droits.js?v=45"></script>
-<script src="groupe.js?v=45"></script>
-<script src="saisie.js?v=45"></script>
-<script src="souvenirs.js?v=45"></script>
-<script src="telephone.js?v=45"></script>
-<script src="champs.js?v=45"></script>
-<script src="invites.js?v=45"></script>
-<script src="notice.js?v=45"></script>
-<script src="historique.js?v=45"></script>
-<script src="fiche.js?v=45"></script>
-<script src="ben.js?v=45"></script>
-<script src="prudence.js?v=45"></script>
+<script src="langues.js?v=47"></script>
+<script src="arbre.js?v=47"></script>
+<script src="actions.js?v=47"></script>
+<script src="photos.js?v=47"></script>
+<script src="album.js?v=47"></script>
+<script src="raw.js?v=47"></script>
+<script src="lot5.js?v=47"></script>
+<script src="corbeille.js?v=47"></script>
+<script src="lot6.js?v=47"></script>
+<script src="livre.js?v=47"></script>
+<script src="installer.js?v=47"></script>
+<script src="noms.js?v=47"></script>
+<script src="droits.js?v=47"></script>
+<script src="groupe.js?v=47"></script>
+<script src="saisie.js?v=47"></script>
+<script src="souvenirs.js?v=47"></script>
+<script src="telephone.js?v=47"></script>
+<script src="champs.js?v=47"></script>
+<script src="invites.js?v=47"></script>
+<script src="notice.js?v=47"></script>
+<script src="historique.js?v=47"></script>
+<script src="fiche.js?v=47"></script>
+<script src="ben.js?v=47"></script>
+<script src="prudence.js?v=47"></script>
 <script>
 // Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
 const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
@@ -434,7 +434,7 @@ function dessiner(){
   }
   $("#plan").innerHTML=`<svg class="tr">${tr}${tr2}</svg>`+h;if($("#rev"))$("#rev").hidden=!seuleFratrie;legende();chargerPhotos();
 }
-function court(p){const n=esc(date(p.b,p.bb)||(p.k?"date masquée":""));return p.m?(n||"?")+"<br>† "+esc(date(p.d,p.db)||"?"):n}
+function court(p){const n=esc(date(p.b,p.bb)||(p.k?"date masquée":""));const d=esc(date(p.d,p.db));return p.m&&d?(n||"?")+(n.length+d.length<11?" – ":" –<br>")+d:n}
 const premier=p=>(pn(p)||p.n||"?").split(/[ ,]/)[0];
 // Plus grande taille de lettre qui tient dans la carte
 function taille(t,gras){let l=t.length*.62;if(regle){regle.font=(gras?"700":"400")+" 20px "+police();l=regle.measureText(t).width/20}return Math.min(46,Math.floor(1100/Math.max(l,.5))/10)}
@@ -501,7 +501,7 @@ function vFiche(){
   if(edite)return({ajout:vAjout,photo:vPhoto,liens:vLiens,album:vAlbum,anecdote:vAnecdote,contact:vContact,audio:vAudio}[edite]||vEdition)(f);
   const x=foyer,p=P.get(x),li=lienAff(D.moi,x),manque='<span class="vide">à compléter</span>',grp=(t,l)=>l.length?`<details class="grp" open><summary><span>${t}</span>${l.length>2?` (${l.length})`:""}</summary><div class="gr">${l.join("")}</div></details>`:"";f.dataset.main="";
   f.innerHTML=`<button class="x" data-o="fermer" aria-label="Fermer la fiche">✕</button><div class="tete">${p.f?`<button class="av gd" data-o="album" data-ph="${esc(x)}" aria-label="Ouvrir l'album">${image(x)}</button>`:""}<div><h1>${nomFiche(p)}</h1>${p.pa&&LG!=="ar"?`<p class="ara" dir="rtl" lang="ar" style="margin:0;text-align:start">${esc(p.pa)}</p>`:""}${dua(p)?`${duaImg(p,"duag")}`:""}
-  <p class="mute" style="margin:0">${x===D.moi?"<span>C'est toi</span>":li?`<span>Lien :</span> <span>${esc(li)}</span>`:"<span>Pas de lien direct avec toi</span>"}${ageDe(p)?` · ${p.m?"<span>†</span> ":""}<span>${ageDe(p)}</span>`:""}${rang(x)?` · <span>${rang(x)}</span> <span>enfants</span>`:""}</p></div></div>
+  <p class="mute" style="margin:0">${x===D.moi?"<span>C'est toi</span>":li?`<span>Lien :</span> <span>${esc(li)}</span>`:"<span>Pas de lien direct avec toi</span>"}${ageDe(p)?` · ${p.m?`<span class="tx">${{ar:p.s==="F"?"توفيت":"توفي",nl:"overleden"}[LG]||(p.s==="F"?"décédée":p.s==="M"?"décédé":"décédé(e)")}</span> `:""}<span>${ageDe(p)}</span>`:""}${rang(x)?` · <span>${rang(x)}</span> <span>enfants</span>`:""}</p></div></div>
   ${phrases(p)}
   <div class="ba"><div class="acts">${peutModifier(x)?'<button class="btn" data-o="modifier">Modifier</button><button class="btn g" data-o="ajout">Ajouter</button>':""}${p.fn||peutModifier(x)?`<button class="btn g" data-o="album">Photos${p.fn?" ("+Number(p.fn)+")":""}</button>`:""}${!fratrie(x).length?"":seuleFratrie?`<button class="btn g" data-o="toutarbre">Revenir à l'arbre</button>`:`<button class="btn g" data-o="fratrie">Fratrie</button>`}</div>
   <details class="plus"><summary class="btn g">Plus…</summary><div class="acts">${x!==D.moi?'<button class="btn g" data-o="parente">Comment on est liés ?</button>':""}${origine(x)&&origine(x).k!==origine(famRef)?.k?`<button class="btn g" data-o="safamille">Voir sa famille en couleur</button>`:""}${x!==racine?'<button class="btn g" data-o="centrer">Son arbre seul</button>':""}${D.role==="admin"?'<button class="btn g" data-o="liens">Corriger les liens</button>':""}${D.role==="admin"&&x!==D.moi?'<button class="btn g sup" data-o="supprimer">Supprimer</button>':""}${D.role==="admin"&&!p.m&&x!==D.moi?'<button class="btn g" data-o="inviter">Inviter</button>':""}${trous(p).length?'<button class="btn g" data-o="demander">Demander à la famille</button>':""}${x===D.moi&&D.role!=="admin"?'<button class="btn g" data-o="accueil">Questions guidées</button>':""}</div></details></div>

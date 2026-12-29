@@ -6,7 +6,7 @@ let telNav=false,telU=null,telPivot=null,telRoot=null,telO=new Set(),telLarge=fa
 const modeDe={t:"famille",o:"arbre"},ecran=()=>TEL.matches?"t":"o",mode=()=>modeDe[ecran()],cleMode=()=>TEL.matches?"arbre_mode":"arbre_mode_ordi";
 try{for(const[k,c]of[["t","arbre_mode"],["o","arbre_mode_ordi"]]){const m=localStorage.getItem(c);if(MODES.some(e=>e[0]===m))modeDe[k]=m}}catch{}
 const telActif=()=>mode()!=="arbre";
-const annee=p=>{const a=an(p.b,p.bb)||"";return p.m?(a||"?")+" †":a};
+const annee=p=>{const a=an(p.b,p.bb)||"";const d=an(p.d,p.db);return p.m&&d?(a||"?")+" – "+d:a};
 const tcell=(x,o={})=>{const p=P.get(x),go=o.go&&famsP(x).length,k=couleur(x);return`<button class="tc ${x===foyer?"sel":""} ${p.m?"dc":""}" ${go?"data-tg":"data-ta"}="${esc(x)}" ${k?`style="--fa:${k}"`:""}>${avatar(x)}<b class="tx">${esc(o.nom?nom(p):prenom(p))}</b>${o.an===0?"":`<small>${esc(annee(p))||"&nbsp;"}</small>`}${go?`<em aria-label="Voir sa famille">${enfantsDe(x).length||""}›</em>`:""}</button>`};
 function vTel(){
   document.body.classList.toggle("telm",vue==="arbre");app.classList.toggle("tel",telActif());
@@ -43,7 +43,7 @@ function telListe(){
   let vis=foyer,c=telRoot&&P.has(telRoot)?descendDe(telRoot,vis)||conjointsDe(vis).map(([,y])=>descendDe(telRoot,y)).find(Boolean):null;
   if(!c){telRoot=aine(vis);telO=new Set([telRoot]);c=descendDe(telRoot,vis)}
   if(telVu!=="liste"&&c?.has(vis))for(let y=c.get(vis);y;y=c.get(y))telO.add(y);
-  const vus=new Set(),b=(y,av=true)=>`<button class="tn ${y===foyer?"sel":""}" data-ta="${esc(y)}">${av?avatar(y):""}<span class="tx">${esc(prenom(P.get(y)))}${P.get(y).m?" †":""}</span></button>`;
+  const vus=new Set(),b=(y,av=true)=>`<button class="tn ${y===foyer?"sel":""}" data-ta="${esc(y)}">${av?avatar(y):""}<span class="tx">${esc(prenom(P.get(y)))}</span></button>`;
   const lg=(x,p)=>{if(vus.has(x))return"";vus.add(x);const E=enfantsDe(x),o=telO.has(x),k=couleur(x);
     return`<div class="tl" style="padding-inline-start:${Math.min(p,9)*13}px;${k?`--fa:${k}`:""}">${E.length?`<button class="tch" data-to="${esc(x)}" aria-expanded="${o}" aria-label="${o?"Fermer":"Ouvrir"}">${o?"▾":"▸"}</button>`:'<i class="tch"></i>'}${b(x)}${conjointsDe(x).filter(([,y])=>!cache(y)).map(([,y],i,l)=>`<i class="tpl">+</i>${b(y,l.length<2)}`).join("")}<small>${E.length&&!o?E.length+" ›":esc(annee(P.get(x)))}</small></div>${o?E.map(y=>lg(y,p+1)).join(""):""}`};
   return`<div class="tbar">${parents(telRoot).length?`<button data-tz="haut"><span>▲</span> <span class="tx">${esc(parents(telRoot).map(y=>prenom(P.get(y))).join(" + "))}</span></button>`:""}<button data-tz="tout">Tout ouvrir</button><button data-tz="rien">Tout fermer</button></div>${lg(telRoot,0)}`;

@@ -79,7 +79,7 @@ function ageDe(p){
   const[a,m,j]=b.split("-").map(Number),[A,M,J]=f.split("-").map(Number);let q=A-a,sur=!!(m&&M&&(m!==M||j&&J));
   if(sur&&(M<m||M===m&&J<j))q--;if(q<0||!p.m&&q>115)return"";
   const t=q<1?"moins d'un an":q+(q>1?" ans":" an");
-  return q<1?t:sur?(p.m?"à ":"")+t:"≈ "+t;
+  return q<1?t:sur?(p.m?"à ":"")+t:(p.m?"vers ":"≈ ")+t;
 }
 /* ---- Allah yarhamou / yarhamha : petite bulle en image ---- */
 const duaImg=(p,c="dua")=>dua(p)?`<img class="${c}" src="icones/dua-${p.s==="F"?"f":"m"}.svg" alt="${p.s==="F"?"رحمها الله":"رحمه الله"}">`:"";
