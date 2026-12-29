@@ -195,8 +195,9 @@ body.livre main{overflow:visible;height:auto}body.livre .nonimp{display:none}bod
 .bt{font-weight:600;margin:12px 0 2px!important}.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 12px}
 #ap{position:fixed;z-index:9;top:0;left:0;right:0;box-sizing:border-box;background:#FFF4CC;color:#3D2E00;border-bottom:2px solid #E0B100;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top));font-size:13px}#ap p{margin:2px 0}#ap .mute{color:#5C4700;font-size:11.5px}.a1{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px}.a2{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}#ap .btn{min-height:28px;padding:2px 9px;font-size:12.5px;border-radius:7px}#ap .btn.g{background:#fff}#ap .btn.ok{background:#0B7A4B;color:#fff}body.apercu{box-sizing:border-box;padding-top:var(--ap,110px)}
 #hi{margin-top:10px;border-top:1px solid var(--line);padding-top:6px;font-size:12.5px;min-height:20px}#hi p{margin:1px 0;font-size:12.5px;overflow-wrap:anywhere}#hi summary{cursor:pointer;color:var(--mute);padding:3px 0}#hi summary b{color:var(--ink)}.hl{border-top:1px solid var(--line);padding:5px 0}#hi s{color:var(--mute)}
-.phr{margin:4px 0 0}#fiche .phr p{margin:1px 0;overflow-wrap:anywhere}.vide{color:#6B46C1}.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:7px}.duo .btn{display:flex;align-items:center;justify-content:center;gap:5px}.duo .ic{width:15px;height:15px;flex:none}#fiche .ba{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}#fiche .ba>.acts{display:contents}#fiche .ba>.plus{margin:0}#fiche .ba>.plus[open]{flex-basis:100%}
+.phr{margin:4px 0 0}#fiche .phr p{margin:1px 0;overflow-wrap:anywhere}.vide{color:#6B46C1}.duo{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:7px}.duo .btn{display:flex;align-items:center;justify-content:center;gap:5px}.duo .ic{width:15px;height:15px;flex:none}#fiche .ba{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}#fiche .ba>.acts{display:contents}#fiche .ba>.plus{margin:0}#fiche .ba>.plus[open]{flex-basis:100%}
 .ban{display:flex;gap:9px;align-items:flex-start;border-radius:10px;padding:8px 10px;margin:6px 0 8px;font-size:13px;line-height:1.4}.ban .ic{width:20px;height:20px;flex:none}.ban>div{flex:1;min-width:0}.ban p{margin:3px 0 0!important;font-size:12.5px}.ban.aj{background:#DDF7EA;color:#0B4A30}.ban.mo{background:#DBEAFE;color:#1E3A8A}.ban.al{background:#FFF0C2;color:#4A3500}.ban .mute{color:inherit}.puces{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.puces .btn{background:#fff!important;min-height:26px!important;padding:2px 8px!important;font-size:12.5px!important}.gros{font-size:15.5px;margin:8px 0}.jum{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}.jum small{display:block;color:var(--mute)}
+#fiche .nb{background:#fff;color:#B42318;border:1.5px solid #E5A19A}#fiche .nb.a{background:#C62828;border-color:#C62828;color:#fff}.nr{background:#FDECEA;border:1.5px solid #D9534A;border-radius:10px;padding:8px 10px;margin:7px 0 0;color:#5F1410}.nr p{margin:2px 0}.nr .nt{font-size:12px;color:#B42318}.nr .nt.pa{background:#C62828;color:#fff;border-radius:7px;padding:3px 7px}.nr .nx{font-size:14px;margin:5px 0}.nr .mute{color:#8A4A45;font-size:11.5px}#fiche .nr .btn.g{background:#fff;color:#B42318}#fiche .nr .btn:not(.g){background:#C62828;color:#fff}.nr textarea{width:100%;box-sizing:border-box}.pn{position:absolute;top:7px;left:6px;width:9px;height:9px;border-radius:50%;background:#C62828;pointer-events:none}@media print{.pn,.nr,.nb{display:none!important}}
 .lib{border:0;background:none;color:var(--vert);font:inherit;font-size:12.5px;text-decoration:underline;padding:4px 0;min-height:26px;cursor:pointer}.benl{display:flex;flex-wrap:wrap;gap:0 6px;align-items:center}.benl .inp{flex:1 1 130px;width:auto;min-width:0}.benl .btn{margin-bottom:6px}
 /* Téléphone debout : affichage compact, une seule barre en haut */
 #menu .mt{display:none}
@@ -224,30 +225,31 @@ nav{padding:2px 5px calc(2px + env(safe-area-inset-bottom))}nav button{min-heigh
 <header id="haut" hidden></header>
 <div id="menu" hidden></div>
 <div id="msg" role="status" hidden></div>
-<script src="langues.js?v=47"></script>
-<script src="arbre.js?v=47"></script>
-<script src="actions.js?v=47"></script>
-<script src="photos.js?v=47"></script>
-<script src="album.js?v=47"></script>
-<script src="raw.js?v=47"></script>
-<script src="lot5.js?v=47"></script>
-<script src="corbeille.js?v=47"></script>
-<script src="lot6.js?v=47"></script>
-<script src="livre.js?v=47"></script>
-<script src="installer.js?v=47"></script>
-<script src="noms.js?v=47"></script>
-<script src="droits.js?v=47"></script>
-<script src="groupe.js?v=47"></script>
-<script src="saisie.js?v=47"></script>
-<script src="souvenirs.js?v=47"></script>
-<script src="telephone.js?v=47"></script>
-<script src="champs.js?v=47"></script>
-<script src="invites.js?v=47"></script>
-<script src="notice.js?v=47"></script>
-<script src="historique.js?v=47"></script>
-<script src="fiche.js?v=47"></script>
-<script src="ben.js?v=47"></script>
-<script src="prudence.js?v=47"></script>
+<script src="langues.js?v=48"></script>
+<script src="arbre.js?v=48"></script>
+<script src="actions.js?v=48"></script>
+<script src="photos.js?v=48"></script>
+<script src="album.js?v=48"></script>
+<script src="raw.js?v=48"></script>
+<script src="lot5.js?v=48"></script>
+<script src="corbeille.js?v=48"></script>
+<script src="lot6.js?v=48"></script>
+<script src="livre.js?v=48"></script>
+<script src="installer.js?v=48"></script>
+<script src="noms.js?v=48"></script>
+<script src="droits.js?v=48"></script>
+<script src="groupe.js?v=48"></script>
+<script src="saisie.js?v=48"></script>
+<script src="souvenirs.js?v=48"></script>
+<script src="telephone.js?v=48"></script>
+<script src="champs.js?v=48"></script>
+<script src="invites.js?v=48"></script>
+<script src="notice.js?v=48"></script>
+<script src="historique.js?v=48"></script>
+<script src="fiche.js?v=48"></script>
+<script src="ben.js?v=48"></script>
+<script src="prudence.js?v=48"></script>
+<script src="notes.js?v=48"></script>
 <script>
 // Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
 const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
@@ -429,7 +431,7 @@ function dessiner(){
   const kr=couleur(famRef);
   for(const c of cartes){
     const p=P.get(c.id),k=couleur(c.id),cp=premier(p),cn=p.n||p.ne||"?";
-    h+=`<button class="c ${p.s==="M"||p.s==="F"?p.s:""} ${membres.has(c.id)?"fam":""} ${c.id===foyer?"sel":""} ${c.id===D.moi?"moi":""} ${p.m?"dc":""} ${c.dup?"dup":""}" data-c="${esc(c.id)}" style="left:${c.x}px;top:${c.y}px;height:${c.h}px;--tp:${taille(cp,true)}px;--tn:${taille(cn)}px${k?`;--fa:${k}`:""}${kr?`;--ff:${clair(kr,p.m?.93:.82)}`:""}">${avatar(c.id)}${p.a?'<em class="bul" title="Anecdotes">💬</em>':""}<b class="lo">${esc(pn2(p)||"prénom ?")}</b><span class="lo">${esc(p.n||p.ne||"nom ?")}</span><b class="co cp">${esc(cp)}</b><span class="co cn">${esc(cn)}</span><small>${c.dup?"↗ déjà affiché":court(p)}</small>${!c.dup&&dua(p)?`${duaImg(p)}`:""}</button>`;
+    h+=`<button class="c ${p.s==="M"||p.s==="F"?p.s:""} ${membres.has(c.id)?"fam":""} ${c.id===foyer?"sel":""} ${c.id===D.moi?"moi":""} ${p.m?"dc":""} ${c.dup?"dup":""}" data-c="${esc(c.id)}" style="left:${c.x}px;top:${c.y}px;height:${c.h}px;--tp:${taille(cp,true)}px;--tn:${taille(cn)}px${k?`;--fa:${k}`:""}${kr?`;--ff:${clair(kr,p.m?.93:.82)}`:""}">${avatar(c.id)}${p.a?'<em class="bul" title="Anecdotes">💬</em>':""}${aNote(c.id)?'<i class="pn" title="Note personnelle"></i>':""}<b class="lo">${esc(pn2(p)||"prénom ?")}</b><span class="lo">${esc(p.n||p.ne||"nom ?")}</span><b class="co cp">${esc(cp)}</b><span class="co cn">${esc(cn)}</span><small>${c.dup?"↗ déjà affiché":court(p)}</small>${!c.dup&&dua(p)?`${duaImg(p)}`:""}</button>`;
     if(!c.dup&&!dessin.barre&&famsE(c.id).some(f=>!vus.has(f)&&FA.get(f).P.length))h+=`<button class="t ht" data-m="${esc(c.id)}" style="left:${c.x+W/2}px;top:${c.y-3}px" aria-label="Voir les parents ${esc(de(nom(p)))}">▲</button>`;
   }
   $("#plan").innerHTML=`<svg class="tr">${tr}${tr2}</svg>`+h;if($("#rev"))$("#rev").hidden=!seuleFratrie;legende();chargerPhotos();
@@ -506,7 +508,7 @@ function vFiche(){
   <div class="ba"><div class="acts">${peutModifier(x)?'<button class="btn" data-o="modifier">Modifier</button><button class="btn g" data-o="ajout">Ajouter</button>':""}${p.fn||peutModifier(x)?`<button class="btn g" data-o="album">Photos${p.fn?" ("+Number(p.fn)+")":""}</button>`:""}${!fratrie(x).length?"":seuleFratrie?`<button class="btn g" data-o="toutarbre">Revenir à l'arbre</button>`:`<button class="btn g" data-o="fratrie">Fratrie</button>`}</div>
   <details class="plus"><summary class="btn g">Plus…</summary><div class="acts">${x!==D.moi?'<button class="btn g" data-o="parente">Comment on est liés ?</button>':""}${origine(x)&&origine(x).k!==origine(famRef)?.k?`<button class="btn g" data-o="safamille">Voir sa famille en couleur</button>`:""}${x!==racine?'<button class="btn g" data-o="centrer">Son arbre seul</button>':""}${D.role==="admin"?'<button class="btn g" data-o="liens">Corriger les liens</button>':""}${D.role==="admin"&&x!==D.moi?'<button class="btn g sup" data-o="supprimer">Supprimer</button>':""}${D.role==="admin"&&!p.m&&x!==D.moi?'<button class="btn g" data-o="inviter">Inviter</button>':""}${trous(p).length?'<button class="btn g" data-o="demander">Demander à la famille</button>':""}${x===D.moi&&D.role!=="admin"?'<button class="btn g" data-o="accueil">Questions guidées</button>':""}</div></details></div>
   ${!AP&&(p.c||x===D.moi&&!mineur(p))?`<h2>${x===D.moi?"Mes coordonnées":"Coordonnées"}</h2><div id="cont" data-x="${esc(x)}"><p class="mute">Chargement…</p></div>`:""}
-  ${p.k||AP?"":`<div class="duo"><button class="btn g" data-o="anecdote">${ic("modifier")}<span>Anecdote</span>${p.a?` (${Number(p.a)})`:""}</button><button class="btn g" data-o="audio">${ic("micro")}<span>Audio</span>${p.au?` (${Number(p.au)})`:""}</button></div><div id="anec" data-x="${esc(x)}"></div><div id="sons" data-x="${esc(x)}"></div>`}
+  ${p.k||AP?boutonNote(x)?`<div class="duo">${boutonNote(x)}</div><div id="note" data-x="${esc(x)}"></div>`:"":`<div class="duo"><button class="btn g" data-o="anecdote">${ic("modifier")}<span>Anecdote</span>${p.a?` (${Number(p.a)})`:""}</button><button class="btn g" data-o="audio">${ic("micro")}<span>Audio</span>${p.au?` (${Number(p.au)})`:""}</button>${boutonNote(x)}</div><div id="note" data-x="${esc(x)}"></div><div id="anec" data-x="${esc(x)}"></div><div id="sons" data-x="${esc(x)}"></div>`}
   ${grp("Parents",parents(x).map(y=>carte(y)))}
   ${grp("Unions",conjointsDe(x).sort((a,b)=>exU(b[0])-exU(a[0])).map(([u,y])=>carte(y,[exU(u)?(D.unions[u]==="divorces"?"Divorcé":"Séparé")+(p.s==="F"?"e":p.s==="M"?"":"(e)")+" "+de(prenom(P.get(y))):STATUT[D.unions?.[u]],vie(P.get(y))].filter(Boolean).join(" · "))))}
   ${grp("Enfants",enfantsDe(x).map(y=>{const o=parents(y).find(z=>z!==x);return carte(y,[vie(P.get(y)),conjointsDe(x).length>1&&o?"avec "+prenom(P.get(o)):""].filter(Boolean).join(" · "))}))}

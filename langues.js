@@ -145,6 +145,21 @@ Mère de|أم|Moeder van
 Conjoint(e) de|زوج(ة)|Partner van
 Frère ou sœur de|أخ أو أخت|Broer of zus van
 « Tout accepter » laisse de côté les doublons possibles.|«قبول الكل» يترك التكرارات المحتملة جانبا.|"Alles goedkeuren" slaat mogelijke dubbels over.
+Note|ملاحظة|Notitie
+Note personnelle|ملاحظة شخصية|Persoonlijke notitie
+Note partagée avec toi par|ملاحظة شاركها معك|Notitie met jou gedeeld door
+Visible par toi et|تراها أنت و|Zichtbaar voor jou en
+Toi seul peux lire cette note|أنت وحدك من يقرأ هذه الملاحظة|Alleen jij kunt deze notitie lezen
+Toi seul pourras lire cette note|أنت وحدك من سيقرأ هذه الملاحظة|Alleen jij kunt deze notitie straks lezen
+Donner accès|منح الوصول|Toegang geven
+Donner accès à cette note|منح الوصول إلى هذه الملاحظة|Toegang geven tot deze notitie
+Personne n'est coché : toi seul peux la lire. Ceux que tu coches pourront la lire, sans la modifier.|إن لم تحدد أحدا فأنت وحدك من يقرؤها. من تحددهم يمكنهم قراءتها دون تعديلها.|Niemand aangevinkt: alleen jij kunt ze lezen. Wie je aanvinkt, kan ze lezen maar niet wijzigen.
+ne voit pas cette fiche|لا يرى هذه البطاقة|ziet deze kaart niet
+administrateur|مشرف|beheerder
+Aucun invité pour l'instant.|لا يوجد مدعوون حاليا.|Nog geen gasten.
+Note enregistrée|حُفظت الملاحظة|Notitie opgeslagen
+Note supprimée|حُذفت الملاحظة|Notitie verwijderd
+Accès enregistré|حُفظ الوصول|Toegang opgeslagen
 Autre photo|صورة أخرى|Andere foto
 Ville de naissance|مدينة الميلاد|Geboorteplaats
 Pays (facultatif)|البلد (اختياري)|Land (optioneel)
