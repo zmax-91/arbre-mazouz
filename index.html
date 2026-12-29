@@ -195,6 +195,7 @@ body.livre main{overflow:visible;height:auto}body.livre .nonimp{display:none}bod
 .bt{font-weight:600;margin:12px 0 2px!important}.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 12px}
 #ap{position:fixed;z-index:9;top:0;left:0;right:0;box-sizing:border-box;background:#FFF4CC;color:#3D2E00;border-bottom:2px solid #E0B100;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top));font-size:13px}#ap p{margin:2px 0}#ap .mute{color:#5C4700;font-size:11.5px}.a1{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px}.a2{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}#ap .btn{min-height:28px;padding:2px 9px;font-size:12.5px;border-radius:7px}#ap .btn.g{background:#fff}#ap .btn.ok{background:#0B7A4B;color:#fff}body.apercu{box-sizing:border-box;padding-top:var(--ap,110px)}
 #hi{margin-top:10px;border-top:1px solid var(--line);padding-top:6px;font-size:12.5px;min-height:20px}#hi p{margin:1px 0;font-size:12.5px;overflow-wrap:anywhere}#hi summary{cursor:pointer;color:var(--mute);padding:3px 0}#hi summary b{color:var(--ink)}.hl{border-top:1px solid var(--line);padding:5px 0}#hi s{color:var(--mute)}
+.phr{margin:4px 0 0}#fiche .phr p{margin:1px 0;overflow-wrap:anywhere}.vide{color:#6B46C1}.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:7px}.duo .btn{display:flex;align-items:center;justify-content:center;gap:5px}.duo .ic{width:15px;height:15px;flex:none}#fiche .ba{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}#fiche .ba>.acts{display:contents}#fiche .ba>.plus{margin:0}#fiche .ba>.plus[open]{flex-basis:100%}
 /* Téléphone debout : affichage compact, une seule barre en haut */
 #menu .mt{display:none}
 @media screen and (max-width:760px) and (orientation:portrait){
@@ -221,27 +222,28 @@ nav{padding:2px 5px calc(2px + env(safe-area-inset-bottom))}nav button{min-heigh
 <header id="haut" hidden></header>
 <div id="menu" hidden></div>
 <div id="msg" role="status" hidden></div>
-<script src="langues.js?v=41"></script>
-<script src="arbre.js?v=41"></script>
-<script src="actions.js?v=41"></script>
-<script src="photos.js?v=41"></script>
-<script src="album.js?v=41"></script>
-<script src="raw.js?v=41"></script>
-<script src="lot5.js?v=41"></script>
-<script src="corbeille.js?v=41"></script>
-<script src="lot6.js?v=41"></script>
-<script src="livre.js?v=41"></script>
-<script src="installer.js?v=41"></script>
-<script src="noms.js?v=41"></script>
-<script src="droits.js?v=41"></script>
-<script src="groupe.js?v=41"></script>
-<script src="saisie.js?v=41"></script>
-<script src="souvenirs.js?v=41"></script>
-<script src="telephone.js?v=41"></script>
-<script src="champs.js?v=41"></script>
-<script src="invites.js?v=41"></script>
-<script src="notice.js?v=41"></script>
-<script src="historique.js?v=41"></script>
+<script src="langues.js?v=42"></script>
+<script src="arbre.js?v=42"></script>
+<script src="actions.js?v=42"></script>
+<script src="photos.js?v=42"></script>
+<script src="album.js?v=42"></script>
+<script src="raw.js?v=42"></script>
+<script src="lot5.js?v=42"></script>
+<script src="corbeille.js?v=42"></script>
+<script src="lot6.js?v=42"></script>
+<script src="livre.js?v=42"></script>
+<script src="installer.js?v=42"></script>
+<script src="noms.js?v=42"></script>
+<script src="droits.js?v=42"></script>
+<script src="groupe.js?v=42"></script>
+<script src="saisie.js?v=42"></script>
+<script src="souvenirs.js?v=42"></script>
+<script src="telephone.js?v=42"></script>
+<script src="champs.js?v=42"></script>
+<script src="invites.js?v=42"></script>
+<script src="notice.js?v=42"></script>
+<script src="historique.js?v=42"></script>
+<script src="fiche.js?v=42"></script>
 <script>
 // Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
 const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
@@ -493,15 +495,13 @@ function vFiche(){
   vTel();const f=$("#fiche");if(!f)return;f.hidden=!ficheOuverte;f.classList.toggle("photo",ficheOuverte&&edite==="photo");f.classList.toggle("edit",!!(ficheOuverte&&edite&&edite!=="photo"));f.classList.remove("pris");app.classList.toggle("fiche-ouverte",ficheOuverte);if(!ficheOuverte)f.classList.remove("haute");if(!ficheOuverte)return;f.scrollTop=0;
   if(edite)return({ajout:vAjout,photo:vPhoto,liens:vLiens,album:vAlbum,anecdote:vAnecdote,contact:vContact,audio:vAudio}[edite]||vEdition)(f);
   const x=foyer,p=P.get(x),li=lienAff(D.moi,x),manque='<span class="vide">à compléter</span>',grp=(t,l)=>l.length?`<details class="grp" open><summary><span>${t}</span>${l.length>2?` (${l.length})`:""}</summary><div class="gr">${l.join("")}</div></details>`:"";f.dataset.main="";
-  f.innerHTML=`<button class="x" data-o="fermer" aria-label="Fermer la fiche">✕</button><div class="tete">${p.f?`<button class="av gd" data-o="album" data-ph="${esc(x)}" aria-label="Ouvrir l'album">${image(x)}</button>`:""}<div><h1>${esc(nom(p))}${ageDe(p)?` <span class="age">${p.m?"<span>†</span> ":""}<span>${ageDe(p)}</span></span>`:""}</h1>${p.pa&&LG!=="ar"?`<p class="ara" dir="rtl" lang="ar" style="margin:0;text-align:start">${esc(p.pa)}</p>`:""}${dua(p)?`${duaImg(p,"duag")}`:""}
-  <p class="mute" style="margin:0">${x===D.moi?"C'est toi":li?"Lien avec toi : "+esc(li):"Pas de lien direct trouvé avec toi"}</p></div></div>
-  <dl>${mariee(p)?`<dt>Nom de jeune fille</dt><dd>${p.n?`<span class="tx">${esc(p.n)}</span>`:manque}</dd>${p.ne?`<dt>Nom d'épouse</dt><dd class="tx">${esc(p.ne)}</dd>`:""}`:""}<dt>Naissance</dt><dd>${p.k?'<span class="mute">masquée (moins de 18 ans)</span>':esc(date(p.b,p.bb))||manque}</dd>
-  <dt>Lieu</dt><dd>${p.k?'<span class="mute">masqué</span>':esc(lieuN(p))||manque}</dd>
-  ${p.m?`<dt>Décès</dt><dd>${esc(date(p.d,p.db))||manque}</dd><dt>Lieu décès</dt><dd>${esc(p.dl)||manque}</dd>`:""}${rang(x)?`<dt>Fratrie</dt><dd>${rang(x)}</dd>`:""}${p.mt||p.si?`<dt>Métier</dt><dd>${p.mt?`<span class="tx">${esc(p.mt)}</span>`:""}${p.mt&&p.si?" · ":""}${p.si?`<span>${situation(p)}</span>`:""}</dd>`:""}${p.vi?`<dt>Vit à</dt><dd class="tx">${esc(p.vi)}</dd>`:""}</dl>
-  <div class="ba"><div class="acts">${peutModifier(x)?'<button class="btn" data-o="modifier">Modifier</button><button class="btn g" data-o="ajout">Ajouter</button>':""}${p.fn||peutModifier(x)?`<button class="btn g" data-o="album">Photos${p.fn?" ("+Number(p.fn)+")":""}</button>`:""}${!fratrie(x).length?"":seuleFratrie?`<button class="btn g" data-o="toutarbre">Revenir à l'arbre</button>`:`<button class="btn g" data-o="fratrie">${x===D.moi?"Voir mes frères et sœurs":"Voir ses frères et sœurs"}</button>`}</div>
+  f.innerHTML=`<button class="x" data-o="fermer" aria-label="Fermer la fiche">✕</button><div class="tete">${p.f?`<button class="av gd" data-o="album" data-ph="${esc(x)}" aria-label="Ouvrir l'album">${image(x)}</button>`:""}<div><h1>${nomFiche(p)}</h1>${p.pa&&LG!=="ar"?`<p class="ara" dir="rtl" lang="ar" style="margin:0;text-align:start">${esc(p.pa)}</p>`:""}${dua(p)?`${duaImg(p,"duag")}`:""}
+  <p class="mute" style="margin:0">${x===D.moi?"<span>C'est toi</span>":li?`<span>Lien :</span> <span>${esc(li)}</span>`:"<span>Pas de lien direct avec toi</span>"}${ageDe(p)?` · ${p.m?"<span>†</span> ":""}<span>${ageDe(p)}</span>`:""}${rang(x)?` · <span>${rang(x)}</span> <span>enfants</span>`:""}</p></div></div>
+  ${phrases(p)}
+  <div class="ba"><div class="acts">${peutModifier(x)?'<button class="btn" data-o="modifier">Modifier</button><button class="btn g" data-o="ajout">Ajouter</button>':""}${p.fn||peutModifier(x)?`<button class="btn g" data-o="album">Photos${p.fn?" ("+Number(p.fn)+")":""}</button>`:""}${!fratrie(x).length?"":seuleFratrie?`<button class="btn g" data-o="toutarbre">Revenir à l'arbre</button>`:`<button class="btn g" data-o="fratrie">Fratrie</button>`}</div>
   <details class="plus"><summary class="btn g">Plus…</summary><div class="acts">${x!==D.moi?'<button class="btn g" data-o="parente">Comment on est liés ?</button>':""}${origine(x)&&origine(x).k!==origine(famRef)?.k?`<button class="btn g" data-o="safamille">Voir sa famille en couleur</button>`:""}${x!==racine?'<button class="btn g" data-o="centrer">Son arbre seul</button>':""}${D.role==="admin"?'<button class="btn g" data-o="liens">Corriger les liens</button>':""}${D.role==="admin"&&x!==D.moi?'<button class="btn g sup" data-o="supprimer">Supprimer</button>':""}${D.role==="admin"&&!p.m&&x!==D.moi?'<button class="btn g" data-o="inviter">Inviter</button>':""}${trous(p).length?'<button class="btn g" data-o="demander">Demander à la famille</button>':""}${x===D.moi&&D.role!=="admin"?'<button class="btn g" data-o="accueil">Questions guidées</button>':""}</div></details></div>
   ${!AP&&(p.c||x===D.moi&&!mineur(p))?`<h2>${x===D.moi?"Mes coordonnées":"Coordonnées"}</h2><div id="cont" data-x="${esc(x)}"><p class="mute">Chargement…</p></div>`:""}
-  ${p.k||AP?"":`<div class="sect"><h2>Anecdotes</h2><div id="anec" data-x="${esc(x)}"><p class="mute">Chargement…</p></div><button class="btn g" data-o="anecdote">Écrire une anecdote</button></div><div class="sect"><h2>Souvenirs audio</h2><div id="sons" data-x="${esc(x)}"></div><button class="btn g" data-o="audio">Enregistrer un souvenir</button></div>`}
+  ${p.k||AP?"":`<div class="duo"><button class="btn g" data-o="anecdote">${ic("modifier")}<span>Anecdote</span>${p.a?` (${Number(p.a)})`:""}</button><button class="btn g" data-o="audio">${ic("micro")}<span>Audio</span>${p.au?` (${Number(p.au)})`:""}</button></div><div id="anec" data-x="${esc(x)}"></div><div id="sons" data-x="${esc(x)}"></div>`}
   ${grp("Parents",parents(x).map(y=>carte(y)))}
   ${grp("Unions",conjointsDe(x).sort((a,b)=>exU(b[0])-exU(a[0])).map(([u,y])=>carte(y,[exU(u)?(D.unions[u]==="divorces"?"Divorcé":"Séparé")+(p.s==="F"?"e":p.s==="M"?"":"(e)")+" "+de(prenom(P.get(y))):STATUT[D.unions?.[u]],vie(P.get(y))].filter(Boolean).join(" · "))))}
   ${grp("Enfants",enfantsDe(x).map(y=>{const o=parents(y).find(z=>z!==x);return carte(y,[vie(P.get(y)),conjointsDe(x).length>1&&o?"avec "+prenom(P.get(o)):""].filter(Boolean).join(" · "))}))}

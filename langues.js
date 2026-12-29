@@ -107,6 +107,11 @@ Recette ou tradition ajoutée|أضيفت وصفة أو تقليد|Recept of trad
 Recette ou tradition supprimée|حُذفت وصفة أو تقليد|Recept of traditie verwijderd
 Modification|تعديل|Wijziging
 Union :|الارتباط:|Relatie:
+Anecdote|ذكرى|Anekdote
+Audio|تسجيل صوتي|Audio
+Pas de lien direct avec toi|لا توجد صلة مباشرة بك|Geen directe band met jou
+Lien :|الصلة:|Band:
+enfants|أبناء|kinderen
 Autre photo|صورة أخرى|Andere foto
 Ville de naissance|مدينة الميلاد|Geboorteplaats
 Pays (facultatif)|البلد (اختياري)|Land (optioneel)
@@ -487,7 +492,7 @@ Revenir à l'arbre|العودة إلى الشجرة|Terug naar de stamboom
 ← Revenir à l'arbre|العودة إلى الشجرة|← Terug naar de stamboom
 Voir ses frères et sœurs|عرض إخوته وأخواته|Broers en zussen tonen
 Voir mes frères et sœurs|عرض إخوتي وأخواتي|Mijn broers en zussen tonen
-Fratrie|الترتيب بين الإخوة|Plaats in het gezin
+Fratrie|الإخوة|Broers/zussen
 Statut non précisé|الحالة غير محددة|Status niet opgegeven
 montrer le conjoint|إظهار الزوج(ة)|partner tonen
 cacher le conjoint|إخفاء الزوج(ة)|partner verbergen

@@ -118,7 +118,7 @@ const blocAnec=(a,avec)=>`<div class="bloc an">${avec?`<b>${esc(P.has(a.personne
 async function chargerAnecdotes(x){
   const z=$("#anec");if(!z)return;
   try{const l=await rpc("arbre_anecdotes",{p_personne:x});const q=$("#anec");if(!q||q.dataset.x!==x)return;
-    q.innerHTML=l.map(a=>blocAnec(a)).join("")||'<p class="mute">Aucune pour l\'instant. Un souvenir à raconter ?</p>';
+    q.innerHTML=l.map(a=>blocAnec(a)).join("");
     q.onclick=async e=>{const m=e.target.closest("[data-ae]"),s=e.target.closest("[data-as]");
       if(m){anecEdit=l.find(a=>a.id===+m.dataset.ae);edite="anecdote";vFiche()}
       if(s){if(!s.dataset.ok){s.dataset.ok=1;s.textContent="Confirmer ?";return}envAnec(s,"supprimer",x,+s.dataset.as)}}}

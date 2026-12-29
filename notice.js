@@ -7,7 +7,7 @@ fr:["Notice",[
 ["Modifier une fiche","1. Touche la fiche, puis *Modifier*.","2. Complète ou corrige. Pour une date, écris par exemple 20-06-77.","3. Touche *Enregistrer*, en haut.","Tu ne sais pas ? Laisse la case vide."],
 ["Ajouter une personne","1. Ouvre la fiche d'un proche, puis *Ajouter*.","2. Choisis : père, mère, conjoint, enfant, frère ou sœur.","3. Écris ce que tu sais, puis touche *Ajouter*."],
 ["Photos","Ouvre la fiche, puis *Photos* pour en ajouter une.","Touche une photo pour changer sa date ou sa légende, ou pour la *Supprimer*."],
-["Souvenirs","*Écrire une anecdote* pour raconter une histoire, *Enregistrer un souvenir* pour laisser ta voix."],
+["Souvenirs","*Anecdote* pour raconter une histoire, *Audio* pour laisser ta voix."],
 ["Supprimer une personne","Seuls les administrateurs peuvent le faire. Si quelqu'un est en double ou mal placé, écris à Rachid."],
 ["Et après ?","Tout est vérifié avant d'être publié. Dans *Corrections*, tu vois si ta modification est acceptée.","Pas de bouton *Modifier* sur une fiche ? Tu peux la voir, mais pas la corriger. Demande à Rachid.","Tu ne peux rien casser. Merci pour ton aide !"]]],
 ar:["دليل الاستعمال",[
@@ -17,7 +17,7 @@ ar:["دليل الاستعمال",[
 ["تعديل بطاقة","1. اضغط على البطاقة ثم *تعديل*.","2. أكمل المعلومات أو صححها. يمكن كتابة التاريخ هكذا: 20-06-77.","3. اضغط على *حفظ* في الأعلى.","لا تعرف المعلومة؟ اترك الخانة فارغة."],
 ["إضافة شخص","1. افتح بطاقة أحد الأقارب ثم *إضافة*.","2. اختر: الأب، الأم، الزوج أو الزوجة، ابن أو ابنة، أخ أو أخت.","3. اكتب ما تعرفه ثم اضغط على *إضافة*."],
 ["الصور","افتح البطاقة ثم *الصور* لإضافة صورة.","اضغط على صورة لتغيير تاريخها أو وصفها أو من أجل *حذف* الصورة."],
-["الذكريات","*كتابة ذكرى* لتحكي قصة، و*تسجيل ذكرى صوتية* لتترك صوتك."],
+["الذكريات","*ذكرى* لتحكي قصة، و*تسجيل صوتي* لتترك صوتك."],
 ["حذف شخص","المشرفون فقط يمكنهم ذلك. إذا كان شخص مكررا أو في غير مكانه، فراسل رشيد."],
 ["وبعد ذلك؟","كل شيء يُراجع قبل نشره. في *التصحيحات* ترى هل قُبل تعديلك.","لا يوجد زر *تعديل* في بطاقة؟ يمكنك رؤيتها دون تصحيحها. اسأل رشيد.","لا يمكنك إفساد أي شيء. شكرا على مساعدتك!"]]],
 nl:["Handleiding",[
@@ -27,7 +27,7 @@ nl:["Handleiding",[
 ["Een kaart wijzigen","1. Tik op de kaart en dan op *Wijzigen*.","2. Vul aan of verbeter. Een datum mag je typen als 20-06-77.","3. Tik bovenaan op *Opslaan*.","Weet je iets niet? Laat het vak leeg."],
 ["Iemand toevoegen","1. Open de kaart van een familielid en tik op *Toevoegen*.","2. Kies: vader, moeder, partner, kind, broer of zus.","3. Vul in wat je weet en tik op *Toevoegen*."],
 ["Foto's","Open de kaart en tik op *Foto's* om een foto toe te voegen.","Tik op een foto om de datum of het onderschrift te wijzigen, of om hem te *Verwijderen*."],
-["Herinneringen","*Een anekdote schrijven* om een verhaal te vertellen, *Herinnering opnemen* om je stem achter te laten."],
+["Herinneringen","*Anekdote* om een verhaal te vertellen, *Audio* om je stem achter te laten."],
 ["Een persoon verwijderen","Dat kunnen alleen de beheerders. Staat iemand dubbel of verkeerd? Stuur Rachid een bericht."],
 ["En daarna?","Alles wordt gecontroleerd voordat het verschijnt. Onder *Correcties* zie je of je wijziging is goedgekeurd.","Geen knop *Wijzigen* op een kaart? Je mag die kaart bekijken, maar niet verbeteren. Vraag het aan Rachid.","Je kunt niets kapotmaken. Bedankt voor je hulp!"]]]};
 const gras=t=>esc(t).replace(/\*([^*\n]+)\*/g,"<b>$1</b>");
