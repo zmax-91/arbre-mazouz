@@ -117,6 +117,34 @@ Fille de (Bent)|بنت|Dochter van (Bent)
 Fils de (Ben)|ابن|Zoon van (Ben)
 Fils de, fille de (Ben / Bent)|ابن أو بنت|Zoon van, dochter van (Ben / Bent)
 Ben / Bent|بن / بنت|Ben / Bent
+Tu ajoutes une nouvelle personne dans l'arbre.|أنت تضيف شخصا جديدا إلى الشجرة.|Je voegt een nieuwe persoon toe aan de stamboom.
+Vérifie d'abord qu'elle n'y est pas déjà.|تأكد أولا أنه غير موجود فيها.|Kijk eerst of die er niet al in staat.
+Déjà enregistrés :|مسجلون من قبل:|Staan er al in:
+C'est l'une de ces personnes ? Touche son nom pour ouvrir sa fiche, sans rien ajouter.|هل هو أحد هؤلاء؟ اضغط على اسمه لفتح بطاقته دون إضافة أي شيء.|Is het een van deze personen? Tik op de naam om de kaart te openen, zonder iets toe te voegen.
+Tu modifies la fiche de|أنت تعدل بطاقة|Je wijzigt de kaart van
+Pour une autre personne, annule et choisis Ajouter.|لشخص آخر، ألغِ واختر «إضافة».|Gaat het om iemand anders? Annuleer en kies Toevoegen.
+Revenir|رجوع|Terug
+Tu ajoutes une nouvelle personne|أنت تضيف شخصا جديدا|Je voegt een nieuwe persoon toe
+Elle n'existe pas encore dans l'arbre ?|هل هو غير موجود بعد في الشجرة؟|Staat die nog niet in de stamboom?
+Oui, ajouter|نعم، أضف|Ja, toevoegen
+Cette personne existe peut-être déjà|ربما يوجد هذا الشخص من قبل|Deze persoon bestaat misschien al
+Tu veux ajouter :|تريد إضافة:|Je wilt toevoegen:
+Fiches qui lui ressemblent :|بطاقات مشابهة:|Kaarten die erop lijken:
+C'est elle, ouvrir sa fiche|هو نفسه، افتح بطاقته|Dat is dezelfde, kaart openen
+C'est elle, la relier|هو نفسه، اربطه|Dat is dezelfde, verbinden
+Non, c'est une autre personne : ajouter|لا، شخص آخر: أضف|Nee, iemand anders: toevoegen
+Attention, tu changes le prénom|انتبه، أنت تغير الاسم|Let op, je verandert de voornaam
+Tu modifies une fiche|أنت تعدل بطاقة|Je wijzigt een kaart
+Fiche de|بطاقة|Kaart van
+C'est bien la même personne ?|هل هو الشخص نفسه؟|Is het echt dezelfde persoon?
+Si tu veux ajouter quelqu'un d'autre, reviens et choisis Ajouter. Sinon cette fiche serait remplacée.|إذا أردت إضافة شخص آخر، فارجع واختر «إضافة». وإلا فستُستبدل هذه البطاقة.|Wil je iemand anders toevoegen? Ga terug en kies Toevoegen. Anders wordt deze kaart vervangen.
+Oui, c'est la même personne|نعم، هو الشخص نفسه|Ja, dezelfde persoon
+Envoyer|إرسال|Versturen
+Père de|أب|Vader van
+Mère de|أم|Moeder van
+Conjoint(e) de|زوج(ة)|Partner van
+Frère ou sœur de|أخ أو أخت|Broer of zus van
+« Tout accepter » laisse de côté les doublons possibles.|«قبول الكل» يترك التكرارات المحتملة جانبا.|"Alles goedkeuren" slaat mogelijke dubbels over.
 Autre photo|صورة أخرى|Andere foto
 Ville de naissance|مدينة الميلاد|Geboorteplaats
 Pays (facultatif)|البلد (اختياري)|Land (optioneel)

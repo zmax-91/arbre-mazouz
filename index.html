@@ -196,6 +196,7 @@ body.livre main{overflow:visible;height:auto}body.livre .nonimp{display:none}bod
 #ap{position:fixed;z-index:9;top:0;left:0;right:0;box-sizing:border-box;background:#FFF4CC;color:#3D2E00;border-bottom:2px solid #E0B100;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top));font-size:13px}#ap p{margin:2px 0}#ap .mute{color:#5C4700;font-size:11.5px}.a1{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px}.a2{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}#ap .btn{min-height:28px;padding:2px 9px;font-size:12.5px;border-radius:7px}#ap .btn.g{background:#fff}#ap .btn.ok{background:#0B7A4B;color:#fff}body.apercu{box-sizing:border-box;padding-top:var(--ap,110px)}
 #hi{margin-top:10px;border-top:1px solid var(--line);padding-top:6px;font-size:12.5px;min-height:20px}#hi p{margin:1px 0;font-size:12.5px;overflow-wrap:anywhere}#hi summary{cursor:pointer;color:var(--mute);padding:3px 0}#hi summary b{color:var(--ink)}.hl{border-top:1px solid var(--line);padding:5px 0}#hi s{color:var(--mute)}
 .phr{margin:4px 0 0}#fiche .phr p{margin:1px 0;overflow-wrap:anywhere}.vide{color:#6B46C1}.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:7px}.duo .btn{display:flex;align-items:center;justify-content:center;gap:5px}.duo .ic{width:15px;height:15px;flex:none}#fiche .ba{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}#fiche .ba>.acts{display:contents}#fiche .ba>.plus{margin:0}#fiche .ba>.plus[open]{flex-basis:100%}
+.ban{display:flex;gap:9px;align-items:flex-start;border-radius:10px;padding:8px 10px;margin:6px 0 8px;font-size:13px;line-height:1.4}.ban .ic{width:20px;height:20px;flex:none}.ban>div{flex:1;min-width:0}.ban p{margin:3px 0 0!important;font-size:12.5px}.ban.aj{background:#DDF7EA;color:#0B4A30}.ban.mo{background:#DBEAFE;color:#1E3A8A}.ban.al{background:#FFF0C2;color:#4A3500}.ban .mute{color:inherit}.puces{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.puces .btn{background:#fff!important;min-height:26px!important;padding:2px 8px!important;font-size:12.5px!important}.gros{font-size:15.5px;margin:8px 0}.jum{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}.jum small{display:block;color:var(--mute)}
 .lib{border:0;background:none;color:var(--vert);font:inherit;font-size:12.5px;text-decoration:underline;padding:4px 0;min-height:26px;cursor:pointer}.benl{display:flex;flex-wrap:wrap;gap:0 6px;align-items:center}.benl .inp{flex:1 1 130px;width:auto;min-width:0}.benl .btn{margin-bottom:6px}
 /* Téléphone debout : affichage compact, une seule barre en haut */
 #menu .mt{display:none}
@@ -223,29 +224,30 @@ nav{padding:2px 5px calc(2px + env(safe-area-inset-bottom))}nav button{min-heigh
 <header id="haut" hidden></header>
 <div id="menu" hidden></div>
 <div id="msg" role="status" hidden></div>
-<script src="langues.js?v=43"></script>
-<script src="arbre.js?v=43"></script>
-<script src="actions.js?v=43"></script>
-<script src="photos.js?v=43"></script>
-<script src="album.js?v=43"></script>
-<script src="raw.js?v=43"></script>
-<script src="lot5.js?v=43"></script>
-<script src="corbeille.js?v=43"></script>
-<script src="lot6.js?v=43"></script>
-<script src="livre.js?v=43"></script>
-<script src="installer.js?v=43"></script>
-<script src="noms.js?v=43"></script>
-<script src="droits.js?v=43"></script>
-<script src="groupe.js?v=43"></script>
-<script src="saisie.js?v=43"></script>
-<script src="souvenirs.js?v=43"></script>
-<script src="telephone.js?v=43"></script>
-<script src="champs.js?v=43"></script>
-<script src="invites.js?v=43"></script>
-<script src="notice.js?v=43"></script>
-<script src="historique.js?v=43"></script>
-<script src="fiche.js?v=43"></script>
-<script src="ben.js?v=43"></script>
+<script src="langues.js?v=44"></script>
+<script src="arbre.js?v=44"></script>
+<script src="actions.js?v=44"></script>
+<script src="photos.js?v=44"></script>
+<script src="album.js?v=44"></script>
+<script src="raw.js?v=44"></script>
+<script src="lot5.js?v=44"></script>
+<script src="corbeille.js?v=44"></script>
+<script src="lot6.js?v=44"></script>
+<script src="livre.js?v=44"></script>
+<script src="installer.js?v=44"></script>
+<script src="noms.js?v=44"></script>
+<script src="droits.js?v=44"></script>
+<script src="groupe.js?v=44"></script>
+<script src="saisie.js?v=44"></script>
+<script src="souvenirs.js?v=44"></script>
+<script src="telephone.js?v=44"></script>
+<script src="champs.js?v=44"></script>
+<script src="invites.js?v=44"></script>
+<script src="notice.js?v=44"></script>
+<script src="historique.js?v=44"></script>
+<script src="fiche.js?v=44"></script>
+<script src="ben.js?v=44"></script>
+<script src="prudence.js?v=44"></script>
 <script>
 // Adresse et clé PUBLIQUE du projet Supabase (jamais la clé secrète / service_role)
 const URL_BASE="https://tpvqewrbfjrgfityhxka.supabase.co", CLE_PUBLIQUE="sb_publishable_Zmf2KuKht32ijrZ_1zKsHw_OyKsgIvH";
@@ -514,7 +516,7 @@ const serre=matchMedia("(min-width:761px) and (pointer:fine)");
 function ajuster(f){if(!serre.matches||edite||f.hidden||f.dataset.main)return;for(const d of[...f.querySelectorAll(".grp[open]")].reverse()){if(f.scrollHeight<=f.clientHeight+1)break;if(d.querySelectorAll(".p").length>2)d.open=false}}
 function vEdition(f){
   const p=P.get(foyer),t=(id,l,v)=>`<div><label for="${id}">${l}</label><input class="inp" id="${id}" maxlength="120" autocomplete="off" value="${esc(v)}"></div>`,ep=D.lot10&&mariee(p),un=conjointsDe(foyer);
-  f.innerHTML=`<form>${entete("Modifier")}<div class="deux">${t("ep","Prénom",sansNom(p)?"":p.p)}${t("en",mariee(p)?"Nom de jeune fille":"Nom",p.n)}${reprendreNom(p.id)}${LG==="ar"?t("ea","Prénom en arabe",p.pa).replace("<input","<input dir='rtl' lang='ar'"):""}${D.lot11?t("ep2","2e prénom",p.p2):""}${champEpouse(p,t)}${ep?"":champSexe(p.s)}${champBen(p)}</div>
+  f.innerHTML=`<form>${entete("Modifier")}${bandeauModif(p)}<div class="deux">${t("ep","Prénom",sansNom(p)?"":p.p)}${t("en",mariee(p)?"Nom de jeune fille":"Nom",p.n)}${reprendreNom(p.id)}${LG==="ar"?t("ea","Prénom en arabe",p.pa).replace("<input","<input dir='rtl' lang='ar'"):""}${D.lot11?t("ep2","2e prénom",p.p2):""}${champEpouse(p,t)}${ep?"":champSexe(p.s)}${champBen(p)}</div>
   ${ep?`<div class="dsx">${champDate("b","Naissance",p.b,p.bb)}${champSexe(p.s)}</div>`:champDate("b","Naissance",p.b,p.bb)}${champLieu(p.bl,p.bp)}<div class="deux">${t("emt","Métier",p.mt)}${t("evi","Ville actuelle",p.vi)}</div><p class="mute">Métier et ville : visibles par la famille proche seulement.</p>
   <div class="lm">${champSituation(p)}<label class="coche"><input type="checkbox" id="em" ${p.m?"checked":""}> Personne décédée</label></div>
   <div id="dec" ${p.m?"":"hidden"}><div class="deux">${champDate("d","Décès",p.d,p.db)}${t("edl","Lieu du décès",p.dl)}</div>${D.dua?`<label class="coche"><input type="checkbox" id="edu" ${p.sd?"":"checked"}> <span><span>Afficher</span> ${duaImg({...p,m:true,sd:false,s:p.s==="F"?"F":"M"},"duag")}</span></label>`:""}</div>
@@ -532,6 +534,7 @@ async function enregistrer(p){
   }catch(t){dire(String(t));return}
   const u={};document.querySelectorAll("[data-un]").forEach(s=>{if(s.value!==(D.unions?.[s.dataset.un]||""))u[s.dataset.un]=s.value});if(Object.keys(u).length)c.unions=u;
   if(!Object.keys(c).length){edite=false;vFiche();dire("Rien n'a changé");return}
+  if(!await verifierModif(p,c)||!$("#ok"))return;
   $("#ok").disabled=true;
   try{const r=await rpc("arbre_modifier",{p_personne:p.id,p_champs:c});edite=false;await recharger();if(vue==="arbre"){refaire(foyer);vFiche()}dire(r==="publie"?"Fiche enregistrée":"Envoyé pour validation")}
   catch(e){if($("#ok"))$("#ok").disabled=false;erreur(e)}

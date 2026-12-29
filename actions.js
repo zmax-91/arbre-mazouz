@@ -35,14 +35,14 @@ const RELS=[["pere","Père","parent","M"],["mere","Mère","parent","F"],["conjoi
 const seuls=x=>famsP(x).filter(f=>FA.get(f).P.length===1);
 function vAjout(f){
   const x=foyer,p=P.get(x),pa=parents(x),pos=RELS.filter(r=>r[2]==="parent"?pa.length<2&&!pa.some(y=>P.get(y).s===r[3]):r[2]==="fratrie"?pa.length:true),R=pos.find(r=>r[0]===relation);
-  if(!R){relation=null;f.innerHTML=`<div class="ehaut"><h1>Ajouter à la famille ${esc(de(prenom(p)))}</h1><button class="btn g" data-o="abandon">Annuler</button></div><div class="cbs">${pos.map(r=>carre(`data-rel="${r[0]}"`,{pere:"homme",mere:"femme",conjoint:"couple",enfant:"enfant",fratrie:"fratrie"}[r[0]],r[1])).join("")}</div>${pa.length?"":'<p class="mute">Pour ajouter un frère ou une sœur, ajoute d\'abord un parent.</p>'}`;return}
+  if(!R){relation=null;f.innerHTML=`<div class="ehaut"><h1>Ajouter à la famille ${esc(de(prenom(p)))}</h1><button class="btn g" data-o="abandon">Annuler</button></div>${bandeauAjout(x)}<p style="margin:12px 0 0"><b>Qui veux-tu ajouter ?</b></p><div class="cbs">${pos.map(r=>carre(`data-rel="${r[0]}"`,{pere:"homme",mere:"femme",conjoint:"couple",enfant:"enfant",fratrie:"fratrie"}[r[0]],r[1])).join("")}</div>${pa.length?"":'<p class="mute">Pour ajouter un frère ou une sœur, ajoute d\'abord un parent.</p>'}`;return}
   const rel=R[2],s=seuls(x),noms=l=>l.map(y=>prenom(P.get(y))).join(", "),pere=p.s==="M"?p:conjointsDe(x).map(e=>P.get(e[1])).find(q=>q.s==="M");
   const nomP=rel==="enfant"?pere?.n:R[0]==="pere"||rel==="fratrie"?p.n:"",fr=rel==="parent"?fratrie(x):[];
   let choix="";const mari=rel==="conjoint"?(p.s==="M"&&p.n?p:null):R[0]==="mere"?pa.map(y=>P.get(y)).find(q=>q.s==="M"&&q.n):null;
   if(rel==="enfant"&&conjointsDe(x).length)choix=`<label for="af">Avec qui ?</label><select class="inp" id="af">${conjointsDe(x).map(([u,y])=>`<option value="${esc(u)}">${esc(nom(P.get(y)))}</option>`).join("")}<option value="">Autre parent inconnu</option></select>`;
   if(rel==="conjoint"&&s.some(u=>FA.get(u).E.length))choix=`<label for="af">Est aussi le parent de…</label><select class="inp" id="af"><option value="">Aucun enfant déjà affiché</option>${s.filter(u=>FA.get(u).E.length).map(u=>`<option value="${esc(u)}">${esc(noms(FA.get(u).E))}</option>`).join("")}</select>`;
   const ch=(id,l,v="",x="")=>`<label for="${id}">${l}</label><input class="inp" id="${id}" maxlength="120" autocomplete="off" value="${esc(v)}" ${x}>`,sx=!R[3],da=champDate("b","Naissance");
-  f.innerHTML=`<form>${entete(R[1]+" "+esc(de(prenom(p))),"Ajouter")}${fr.length?`<p class="mute">Sera aussi parent de : ${esc(noms(fr))}</p>`:""}
+  f.innerHTML=`<form>${entete(R[1]+" "+esc(de(prenom(p))),"Ajouter")}${bandeauAjout(x,R[0])}${fr.length?`<p class="mute">Sera aussi parent de : ${esc(noms(fr))}</p>`:""}
   <div class="deux"><div>${ch("ep","Prénom","?",'onfocus="if(this.value===\'?\')this.select()"')}</div><div>${ch("en",'<span id="enl">Nom</span>',nomP)}</div><div class="pl" id="dbl"></div>${LG==="ar"?`<div>${ch("ea","Prénom en arabe","",'dir="rtl" lang="ar"')}</div>`:""}${D.lot11?`<div>${ch("ep2","2e prénom")}</div>`:""}${mari&&D.lot10?`<div id="ned" hidden>${ch("ene","Nom d'épouse",mari.n)}</div>`:""}${champBen(null,false)}</div>
   ${choix}${sx?`<div class="dsx">${da}${champSexe(rel==="conjoint"?{M:"F",F:"M"}[p.s]:"")}</div>`:da}${champLieu("","")}
   <label class="coche"><input type="checkbox" id="em"> Personne décédée</label><div id="dec" hidden>${champDate("d","Décès")}</div>
@@ -56,11 +56,11 @@ function vAjout(f){
   $("#ep").oninput=$("#en").oninput=cher;
   $("#dbl").onclick=e=>{const b=e.target.closest("[data-ex]");if(!b)return;if(!b.dataset.ok){b.dataset.ok=1;b.querySelector("small").textContent="Touche encore pour confirmer le lien";return}
     agir(b,"lien",x,{rel,autre:b.dataset.ex,famille:fam()},"Lien ajouté")};
-  f.querySelector("form").onsubmit=e=>{e.preventDefault();const v=i=>$("#"+i).value.replace(/\s+/g," ").trim(),c={};
+  f.querySelector("form").onsubmit=async e=>{e.preventDefault();const v=i=>$("#"+i).value.replace(/\s+/g," ").trim(),c={};
     try{if(v("ep"))c.prenom=cp1(v("ep"));if($("#ep2")&&v("ep2"))c.prenom2=cp1(v("ep2"));if(v("en"))c.nom=cpN(v("en"));if($("#ned")&&!$("#ned").hidden&&v("ene"))c.nom_epouse=cpN(v("ene"));if($("#ea")&&v("ea"))c.prenom_ar=v("ea");if(!v("ep"))throw"Indique au moins le prénom";const sx=R[3]||v("es");if(sx)c.sexe=sx;
       const b=lireDate("b");if(b)c.naissance=b;if(v("ebl"))c.naissance_lieu=v("ebl");if($("#efd")&&v("efd"))c.filiation=benNet(v("efd"),R[3]||$("#es")?.value);if($("#ebp")&&v("ebp"))c.naissance_pays=pays(v("ebp"));
       if($("#em").checked){c.decede=true;const d=lireDate("d");if(d)c.deces=d}}catch(t){dire(String(t));return}
-    agir($("#ok"),"ajout",x,{rel,famille:fam(),fiche:c},"Personne ajoutée")};
+    const fa=fam();if(await verifierAjout(c,x,R[1]+" de",rel,fa)&&$("#ok"))agir($("#ok"),"ajout",x,{rel,famille:fa,fiche:c},"Personne ajoutée")};
 }
 function trouver(t,sauf){const m=plat(t).split(/\s+/).filter(Boolean);return m.length?[...P.values()].filter(q=>q.id!==sauf&&m.every((w,i)=>i||/[\u0600-\u06ff]/.test(w)?plat(tous(q)).includes(w):plat(q.p).startsWith(w))).slice(0,5).map(q=>q.id):[]}
 
@@ -87,7 +87,7 @@ function agirLien(b){
 /* ---- Texte d'une demande, pour « À valider » ---- */
 function texteDemande(i){
   const c=i.champs,qui=`<b>${esc(i.nom||"?")}</b>`,rel={parent:"parent",enfant:"enfant",conjoint:"conjoint(e)",fratrie:"frère ou sœur"}[c.rel];
-  if(i.type==="ajout"){const f=c.fiche||{},a=FA.get(c.famille)?.P.filter(y=>y!==i.personne).map(y=>nom(P.get(y)));return`<p><span>Nouvelle personne :</span> <b>${esc([f.prenom,f.prenom2,f.nom].filter(Boolean).join(" "))}</b>${f.naissance?", "+esc(date(f.naissance)):""}${f.naissance_lieu?", "+esc(f.naissance_lieu):""}${f.decede?", <span>décédé(e)</span>":""}</p><p>Lien : ${rel} ${"de "+qui}${a?.length?" et "+esc(a.join(", ")):""}</p>`}
+  if(i.type==="ajout"){const f=c.fiche||{},a=FA.get(c.famille)?.P.filter(y=>y!==i.personne).map(y=>nom(P.get(y)));return`<p><span>Nouvelle personne :</span> <b>${esc([f.prenom,f.prenom2,f.nom].filter(Boolean).join(" "))}</b>${f.naissance?", "+esc(date(f.naissance)):""}${f.naissance_lieu?", "+esc(f.naissance_lieu):""}${f.decede?", <span>décédé(e)</span>":""}</p><p>Lien : ${rel} ${"de "+qui}${a?.length?" et "+esc(a.join(", ")):""}</p>${alerteDoublon(i)}`}
   if(i.type==="lien")return`<p><b>${esc(i.autre_nom)}</b> relié(e) comme ${rel} de ${qui}</p>`;
   if(i.type==="retrait")return`<p>${qui} : lien retiré</p>`;
   if(i.type==="suppression")return`<p>Fiche supprimée</p>`;

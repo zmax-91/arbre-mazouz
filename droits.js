@@ -52,7 +52,7 @@ async function vValider(){
       return`<div class="bloc"><b>${esc(P.has(i.personne)?nm(i.personne):i.nom||"?")}</b><p class="mute">Par ${esc(nm(i.auteur))}, le ${new Date(i.cree_le).toLocaleDateString(LOC)}${i.statut!=="attente"?" · "+{acceptee:"publiée",refusee:"refusée",annulee:"annulée"}[i.statut]:""}</p>${li}${i.motif?`<p class="res bloc"><span>Réponse :</span> <span class="tx">${esc(i.motif)}</span></p>`:""}<div class="acts">${adm&&i.statut==="attente"?b("accepter","Accepter","")+b("refuser","Refuser","g"):adm&&i.statut==="acceptee"?b("annuler","Revenir en arrière","g"):""}${P.has(i.personne)?`<button class="btn g" data-p="${esc(i.personne)}">Voir la fiche</button>`:""}</div></div>`};
     const at=l.filter(i=>i.statut==="attente"),hi=l.filter(i=>i.statut!=="attente"),g=new Map();aValider=at;
     at.forEach(i=>{if(!g.has(i.auteur))g.set(i.auteur,[]);g.get(i.auteur).push(i)});
-    const groupes=[...g].map(([a,q])=>`<div class="gr2"><h2><span class="tx">${esc(nm(a))}</span> · <span>${q.length} à valider</span></h2>${q.length>1?`<button class="btn" data-lot="${esc(a)}">Tout accepter</button>`:""}</div>`+q.map(une).join("")).join("");
+    const groupes=[...g].map(([a,q])=>`<div class="gr2"><h2><span class="tx">${esc(nm(a))}</span> · <span>${q.length} à valider</span></h2>${q.length>1?`<button class="btn" data-lot="${esc(a)}">Tout accepter</button>`:""}</div>${q.length>1&&q.some(alerteDoublon)?`<p class="mute">« Tout accepter » laisse de côté les doublons possibles.</p>`:""}`+q.map(une).join("")).join("");
     $("#res").innerHTML=(at.length?adm?groupes:at.map(une).join(""):`<p>${adm?"Aucune correction à valider.":"Aucune correction en attente."}</p>`)+(hi.length?`<details class="hist" ${histOuvert()?"open":""}><summary><span>Historique</span><small>${hi.length}</small></summary><div class="liste">${hi.map(une).join("")}</div></details>`:"");
     const h=$(".hist");if(h)h.ontoggle=()=>histOuvert(h.open);
     if(!adm&&D.reponses){D.reponses=null;onglets()}
@@ -70,7 +70,7 @@ async function traiter(b){
 }
 async function toutAccepter(b){
   if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmer : tout publier ?";return}
-  const l=aValider.filter(i=>String(i.auteur)===b.dataset.lot).sort((x,y)=>x.id-y.id);b.disabled=true;let ok=0,non=0;
+  const l=aValider.filter(i=>String(i.auteur)===b.dataset.lot&&!alerteDoublon(i)).sort((x,y)=>x.id-y.id);b.disabled=true;let ok=0,non=0;
   for(const i of l){b.textContent=`${ok+non+1} / ${l.length}`;try{await rpc("arbre_traiter",{p_id:i.id,p_action:"accepter"});ok++}catch(e){if(e.message==="refus"||e.message==="reseau"){erreur(e);break}non++}}
   try{await recharger();majArbre();if(vue==="valider")vValider();if(ok)dire(non?`${ok} publiées, ${non} à vérifier une par une`:"Tout est publié")}catch(e){erreur(e)}
 }
